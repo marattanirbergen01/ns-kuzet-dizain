@@ -1205,29 +1205,19 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
   function renderKin(c){
     const k=$('#kin'), all=c.contracts||[];
     k.hidden=all.length<2; if(k.hidden){ k.innerHTML=''; return; }
-    /* Сумма по каждому договору — без «долг/переплата». Общие платежи клиента
-       бухгалтерия проводит на один договор; их показываем отдельной строкой,
-       а долг или переплату — только в итоге. */
-    /* Платёж больше месячной платы договора, на котором стоит переплата, —
-       это общая оплата за несколько договоров. Её выносим в отдельную строку,
-       а договору оставляем его собственные неоплаченные месяцы. */
-    let pool=0; const poolOn=[];
-    const own=all.map(x=>{
-      if(x.debt>=0 || !(x.fee>0)) return Math.max(x.debt,0);
-      const lump=(x.payments||[]).reduce((t,p)=>p.amount>x.fee?t+p.amount:t,0);
-      const o=Math.max(r2(x.debt+lump),0), pooled=r2(o-x.debt);
-      if(pooled>0){ pool=r2(pool+pooled); poolOn.push(x.number); }
-      return o;
-    });
-    const sum=d=>`<span class="s"><b>${tenge(d)}</b></span>`;
+    /* По каждому договору — только плата в месяц. Сальдо по отдельным
+       договорам не показываем: клиент часто платит одной суммой за все,
+       и бухгалтерия проводит её на один договор. Долг или переплата —
+       одной строкой по всем договорам вместе. */
+    const fee=v=>`<span class="s"><b>${v>0?tenge(v):'—'}</b></span>`;
     const tot= c.debt>0 ? `<span class="s owe"><b>${tenge(c.debt)}</b><span>долг</span></span>`
       : c.debt<0 ? `<span class="s"><b>${tenge(-c.debt)}</b><em>переплата</em></span>` : `<span class="s"><b>0${NB}₸</b><span>без долга</span></span>`;
-    k.innerHTML=`<h2 id="kinH">Договоры клиента</h2><p class="sub">Сколько не оплачено по каждому договору. Если клиент платил одной суммой за все договоры, такие платежи — отдельной строкой.</p>
+    k.innerHTML=`<h2 id="kinH">Договоры клиента</h2><p class="sub">Плата в месяц по каждому договору. Долг или переплата — по всем договорам вместе.</p>
       <div class="ktab" role="table" aria-labelledby="kinH">
-        <div class="kr th" role="row"><span role="columnheader">Договор</span><span role="columnheader">Плата в месяц</span><span role="columnheader">Не оплачено по договору</span></div>
-        ${all.map((x,i)=>`<div class="kr" role="row"><span role="cell"><b class="no">№ ${esc(x.number)}</b>${x.signedOn?`<small>от ${dateLong(x.signedOn)}</small>`:''}${i===0?'<small class="in">вы вошли по нему</small>':''}</span><span role="cell" class="f">${x.fee>0?tenge(x.fee):'—'}</span><span role="cell">${sum(own[i])}</span></div>`).join('')}
-        ${pool>0?`<div class="kr" role="row"><span role="cell"><b class="no">Оплачено общими платежами</b><small>одной суммой за все договоры, бухгалтерия провела на № ${poolOn.map(esc).join(', № ')}</small></span><span role="cell" class="f"></span><span role="cell"><span class="s"><b>−${tenge(pool)}</b></span></span></div>`:''}
-        <div class="kr tot" role="row"><span role="cell"><b>Итого</b></span><span role="cell" class="f">${tenge(c.fee)}</span><span role="cell">${tot}</span></div>
+        <div class="kr th" role="row"><span role="columnheader">Договор</span><span role="columnheader"></span><span role="columnheader">Плата в месяц</span></div>
+        ${all.map((x,i)=>`<div class="kr" role="row"><span role="cell"><b class="no">№ ${esc(x.number)}</b>${x.signedOn?`<small>от ${dateLong(x.signedOn)}</small>`:''}${i===0?'<small class="in">вы вошли по нему</small>':''}</span><span role="cell"></span><span role="cell">${fee(x.fee)}</span></div>`).join('')}
+        <div class="kr tot" role="row"><span role="cell"><b>Итого в месяц</b></span><span role="cell"></span><span role="cell">${fee(c.fee)}</span></div>
+        <div class="kr tot" role="row"><span role="cell"><b>По всем договорам</b><small>на ${dateLong(AS_OF)}</small></span><span role="cell"></span><span role="cell">${tot}</span></div>
       </div>`;
   }
 
