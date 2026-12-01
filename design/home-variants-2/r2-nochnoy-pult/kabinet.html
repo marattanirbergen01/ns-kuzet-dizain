@@ -1205,13 +1205,20 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
   function renderKin(c){
     const k=$('#kin'), all=c.contracts||[];
     k.hidden=all.length<2; if(k.hidden){ k.innerHTML=''; return; }
-    const saldo=d=> d>0 ? `<span class="s owe"><b>${tenge(d)}</b><span>долг</span></span>`
-      : d<0 ? `<span class="s"><b>${tenge(-d)}</b><em>переплата</em></span>` : `<span class="s"><b>0${NB}₸</b><span>без долга</span></span>`;
-    k.innerHTML=`<h2 id="kinH">Договоры клиента</h2><p class="sub">Оплата могла быть проведена на один договор — поэтому считаем по всем вместе.</p>
+    /* Сумма по каждому договору — без «долг/переплата». Общие платежи клиента
+       бухгалтерия проводит на один договор; их показываем отдельной строкой,
+       а долг или переплату — только в итоге. */
+    let pool=0; const poolOn=[];
+    all.forEach(x=>{ if(x.debt<0){ pool+=-x.debt; poolOn.push(x.number); } });
+    const sum=d=>`<span class="s"><b>${tenge(Math.max(d,0))}</b></span>`;
+    const tot= c.debt>0 ? `<span class="s owe"><b>${tenge(c.debt)}</b><span>долг</span></span>`
+      : c.debt<0 ? `<span class="s"><b>${tenge(-c.debt)}</b><em>переплата</em></span>` : `<span class="s"><b>0${NB}₸</b><span>без долга</span></span>`;
+    k.innerHTML=`<h2 id="kinH">Договоры клиента</h2><p class="sub">Сумма к оплате по каждому договору и общий итог.</p>
       <div class="ktab" role="table" aria-labelledby="kinH">
-        <div class="kr th" role="row"><span role="columnheader">Договор</span><span role="columnheader">Плата в месяц</span><span role="columnheader">Сальдо по договору</span></div>
-        ${all.map((x,i)=>`<div class="kr" role="row"><span role="cell"><b class="no">№ ${esc(x.number)}</b>${x.signedOn?`<small>от ${dateLong(x.signedOn)}</small>`:''}${i===0?'<small class="in">вы вошли по нему</small>':''}</span><span role="cell" class="f">${x.fee>0?tenge(x.fee):'—'}</span><span role="cell">${saldo(x.debt)}</span></div>`).join('')}
-        <div class="kr tot" role="row"><span role="cell"><b>Итого</b></span><span role="cell" class="f">${tenge(c.fee)}</span><span role="cell">${saldo(c.debt)}</span></div>
+        <div class="kr th" role="row"><span role="columnheader">Договор</span><span role="columnheader">Плата в месяц</span><span role="columnheader">Сумма по договору</span></div>
+        ${all.map((x,i)=>`<div class="kr" role="row"><span role="cell"><b class="no">№ ${esc(x.number)}</b>${x.signedOn?`<small>от ${dateLong(x.signedOn)}</small>`:''}${i===0?'<small class="in">вы вошли по нему</small>':''}</span><span role="cell" class="f">${x.fee>0?tenge(x.fee):'—'}</span><span role="cell">${sum(x.debt)}</span></div>`).join('')}
+        ${pool>0?`<div class="kr" role="row"><span role="cell"><b class="no">Общие оплаты клиента</b><small>проведены на № ${poolOn.map(esc).join(', № ')}</small></span><span role="cell" class="f"></span><span role="cell"><span class="s"><b>−${tenge(pool)}</b></span></span></div>`:''}
+        <div class="kr tot" role="row"><span role="cell"><b>Итого</b></span><span role="cell" class="f">${tenge(c.fee)}</span><span role="cell">${tot}</span></div>
       </div>`;
   }
 
