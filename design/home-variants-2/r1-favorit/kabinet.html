@@ -831,7 +831,9 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
     }
     var payK=b.debt>0?'К оплате':noFee?'К оплате':'Следующий платёж';
     var payBtn=KASPI
-      ?'<a class="btn btn-kaspi" href="'+esc(KASPI)+'" target="_blank" rel="noopener">Оплатить в Kaspi.kz</a>'
+      ?'<a class="btn btn-kaspi" href="'+esc(KASPI)+'" target="_blank" rel="noopener">Оплатить в Kaspi.kz</a>'+
+       '<p class="kaspi-note">В Kaspi введите сумму <span class="nb">'+tenge(b.payNow)+'</span> и номер договора <span class="nb">'+esc(c.number)+'</span>.</p>'+
+       '<div class="cnum"><div><span>Сумма к оплате</span><b>'+num(b.payNow)+' ₸</b></div>'+copyBtn(String(Math.round(b.payNow)),'сумма к оплате')+'</div>'
       :'<button class="btn btn-kaspi" type="button" id="kaspi" aria-expanded="false" aria-controls="kaspi-note">Оплатить в Kaspi.kz</button>'+
        '<p class="kaspi-note" id="kaspi-note" hidden>В демо оплата не проводится. На сайте кнопка откроет Kaspi с суммой <span class="nb">'+tenge(b.payNow)+'</span> и номером договора <span class="nb">'+esc(c.number)+'</span>.</p>';
     var canInvoice=b.debt>0||b.next.amount>0;

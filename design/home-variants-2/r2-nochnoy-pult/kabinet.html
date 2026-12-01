@@ -1109,10 +1109,16 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
         : nothing ? (b.credit>0?`На договоре переплата ${tenge(b.credit)}`:'') : `Срок до ${dateLong(b.next.due)}`;
     }
     const payK = b.debt>0||noFee ? 'К оплате' : 'Следующий платёж';
+    // Kaspi у каждого ТОО свой: ссылка из карточки ТОО, только с домена kaspi.kz
+    const KASPI = /^https:\/\/([a-z0-9-]+\.)*kaspi\.kz\//i.test(ENT.kaspiPayUrl||'') ? ENT.kaspiPayUrl : null;
     $('#pay').innerHTML=`
       <div>${lead}<p class="k">${payK}</p><p class="sum num">${num(b.payNow)}<small>₸</small></p><p class="cap">${cap}</p>${when?`<p class="when">${when}</p>`:''}${chip}</div>
-      ${nothing?'':`<a class="pbtn pbtn-kaspi" href="#" id="kaspi" aria-controls="kaspiNote" aria-expanded="false">Оплатить в Kaspi.kz</a>
-      <p class="kaspi-note" id="kaspiNote" hidden>Это макет: в рабочем кабинете кнопка откроет оплату Kaspi для ${esc(ENT.name)}. Введите там сумму <b class="nowrap">${tenge(b.payNow)}</b> и номер договора.</p>`}
+      ${nothing?'':(KASPI
+        ? `<a class="pbtn pbtn-kaspi" href="${esc(KASPI)}" target="_blank" rel="noopener">Оплатить в Kaspi.kz</a>
+      <p class="kaspi-note">В Kaspi введите сумму <b class="nowrap">${tenge(b.payNow)}</b> и номер договора <b class="nowrap">${esc(c.number)}</b>.</p>
+      <div class="cnum"><div><span>Сумма к оплате</span><b class="num">${num(b.payNow)} ₸</b></div>${copyBtn(String(Math.round(b.payNow)),'сумма к оплате')}</div>`
+        : `<a class="pbtn pbtn-kaspi" href="#" id="kaspi" aria-controls="kaspiNote" aria-expanded="false">Оплатить в Kaspi.kz</a>
+      <p class="kaspi-note" id="kaspiNote" hidden>Это макет: в рабочем кабинете кнопка откроет оплату Kaspi для ${esc(ENT.name)}. Введите там сумму <b class="nowrap">${tenge(b.payNow)}</b> и номер договора.</p>`)}
       <div class="cnum"><div><span>Номер договора</span><b>${esc(c.number)}</b></div>${copyBtn(c.number,'номер договора')}</div>
       ${nothing?'':`<div class="alt">
         <button type="button" class="pbtn pbtn-line" data-inv="${b.debt>0?'debt':'next'}">
@@ -1121,7 +1127,7 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
         ${b.debt>0&&b.next.amount>0?`<button type="button" class="more" data-inv="next">Счёт за ${monthLabel(b.next.month)} — ${tenge(b.next.amount)}</button>`:''}
       </div>`}
       <p class="fine">Оплата появится в кабинете, когда бухгалтерия проведёт её в учёте.</p>`;
-    if(!nothing) $('#kaspi').addEventListener('click',ev=>{ ev.preventDefault(); const n=$('#kaspiNote'), o=n.hidden; n.hidden=!o; ev.currentTarget.setAttribute('aria-expanded',o); });
+    if(!nothing&&!KASPI) $('#kaspi').addEventListener('click',ev=>{ ev.preventDefault(); const n=$('#kaspiNote'), o=n.hidden; n.hidden=!o; ev.currentTarget.setAttribute('aria-expanded',o); });
 
     renderMonths(c,b,noFee);
 
