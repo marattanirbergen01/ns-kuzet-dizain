@@ -161,6 +161,7 @@ h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:700;letter-spacing:-.
 .demo-try{margin:22px 0 0;max-width:520px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:13.5px;color:rgba(242,242,234,.5);animation:fade 1s .7s both}
 .demo-try button{border:0;cursor:pointer;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(242,242,234,.05);box-shadow:inset 0 0 0 1px var(--line-d);color:rgba(242,242,234,.78);font-size:13.5px;transition:box-shadow .2s,color .2s}
 .demo-try button:hover{box-shadow:inset 0 0 0 1px rgba(204,180,108,.6);color:var(--milk)}
+.demo-try .off{flex-basis:100%;font-size:12.5px;color:rgba(242,242,234,.4)}
 
 .inside{animation:fade 1.1s .5s both}
 .inside h2{font:600 15px/1.2 var(--f-text);letter-spacing:0;color:var(--gold)}
@@ -484,11 +485,6 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
           <input class="fld num" id="k-num" name="number" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Д-42/26" aria-describedby="k-num-note k-msg">
           <span class="note" id="k-num-note">Номер можно без буквы: 42/26. ИИН/БИН —&nbsp;12&nbsp;цифр</span>
         </div>
-        <div class="step2" id="k-step2" hidden>
-          <label for="k-iin">ИИН или БИН</label>
-          <input class="fld iin tnum" id="k-iin" name="iin" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="12 цифр" aria-describedby="k-iin-note k-msg">
-          <span class="note" id="k-iin-note">Того, на кого заключён договор</span>
-        </div>
         <p class="msg" id="k-msg" role="status" aria-live="polite"></p>
         <div class="row">
           <button class="btn btn-gold" type="submit" id="k-go">Войти</button>
@@ -502,7 +498,7 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
         <button class="back" type="button" id="pick-back">Ввести другой номер</button>
       </div>
 
-      <p class="demo-try" id="demo-try"><span>Для проверки:</span></p>
+      <p class="demo-try" id="demo-try"><span class="off" id="demo-off" hidden>Демо-режим, сервер недоступен</span><span>Для проверки:</span></p>
     </div>
 
     <div class="inside">
@@ -620,11 +616,13 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
   <article class="sheet" id="sheet"></article>
 </dialog>
 
-<!-- Обезличенные данные Safe House с сервера кабинета (одобрено Маратом 02.12.2026); без сервера — демо -->
-<script src="https://83-141-100-88.sslip.io/api/cabinet/demo/kabinet-data.js"></script>
-<script>window.KABINET_DATA || document.write('<script src="kabinet-data.js"><\/script>')</script>
+<!-- Данные кабинета — только по запросу к серверу (одобрено Маратом 02.12.2026):
+     сервер проверяет вход и отдаёт один договор или список на выбор.
+     Сервер недоступен — страница работает на локальном демо kabinet-data.js. -->
 <script>
 (function(){
+  var API='https://83-141-100-88.sslip.io/api/cabinet/demo';
+  var TIMEOUT=6000;
   var shot=/shot/.test(location.search);
   if(shot){document.documentElement.classList.add('shot')}
   var reduce=shot||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -651,22 +649,29 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
   }
 
   /* ══════════════════════════════════════════════════════════
-     ДАННЫЕ — из kabinet-data.js, в форме выгрузки из 1С.
-     Правило оплаты одно для всех договоров: до 5 числа
-     следующего месяца за прошедший месяц (lib/cabinet/billing.ts).
+     ДАННЫЕ — из ответа сервера на вход: дата выгрузки, исполнитель
+     и один договор в форме выгрузки из 1С. Правило оплаты одно для
+     всех договоров: до 5 числа следующего месяца за прошедший месяц
+     (lib/cabinet/billing.ts).
      ══════════════════════════════════════════════════════════ */
-  var DATA=window.KABINET_DATA||{asOf:new Date().toISOString().slice(0,10),entity:{},contracts:[]};
-  var AS_OF=DATA.asOf,ENTITY=DATA.entity||{},MODE=ENTITY.mode==='advance'?'advance':'arrears',DUE_DAY=Number(ENTITY.dueDay)||5;
-  /* выгрузка с сервера помечена syncedAt и source */
-  var LIVE=!!DATA.syncedAt;
-  var KASPI=/^https:\/\/([a-z0-9-]+\.)*kaspi\.kz\//i.test(ENTITY.kaspiPayUrl||'')?ENTITY.kaspiPayUrl:null;
-  var CONTRACTS=(DATA.contracts||[]).map(function(c){
+  var AS_OF=new Date().toISOString().slice(0,10),ENTITY={},MODE='arrears',DUE_DAY=5,KASPI=null,LIVE=false,SOURCE='';
+  function setCtx(d){
+    if(d.asOf)AS_OF=d.asOf;
+    if(d.entity){
+      ENTITY=d.entity;MODE=ENTITY.mode==='advance'?'advance':'arrears';DUE_DAY=Number(ENTITY.dueDay)||5;
+      KASPI=/^https:\/\/([a-z0-9-]+\.)*kaspi\.kz\//i.test(ENTITY.kaspiPayUrl||'')?ENTITY.kaspiPayUrl:null;
+      /* выгрузка с сервера помечена syncedAt и source */
+      LIVE=!!d.syncedAt;SOURCE=d.source||'';
+    }
+  }
+  function norm(c){
+    if(!c)return null;
     var t=parseTitle(c.title),number=c.number||(t&&t.number);if(!number)return null;
     var pays=(c.payments||[]).slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
     var iin=c.iin?String(c.iin).replace(/\D/g,''):'';
-    return{number:number,key:contractKey(number),signedOn:c.signedOn||(t&&t.signedOn)||null,client:c.client||'',
+    return{number:number,key:contractKey(number),title:c.title||'',signedOn:c.signedOn||(t&&t.signedOn)||null,client:c.client||'',
       iin:iin.length===12?iin:null,fee:Number(c.monthlyFee)||0,debt:Number(c.debt)||0,payments:pays,lastPayment:pays.length?pays[pays.length-1]:null};
-  }).filter(Boolean);
+  }
 
   /* ── форматы: как в lib/cabinet/format.ts ── */
   var NB=' ';
@@ -879,6 +884,8 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
     $('wire').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd'+(r[3]?' class="code"':'')+'>'+esc(r[1]||'—')+'</dd>'+(r[2]?copyBtn(r[1]||'',r[0]):'<span></span>')+'</div>'}).join('');
 
     $('asof').textContent='Данные бухгалтерии '+ENTITY.name+' на '+dateLong(AS_OF)+'.';
+    $('wire-stub').textContent=LIVE?'Данные: '+(SOURCE||'сервер кабинета')+'.':'Реквизиты в макете — заглушки.';
+    $('demo-mark').textContent=LIVE?'Макет на обезличенных данных':'Демо-данные';
   }
   function row(t,dd){return '<div><dt>'+t+'</dt>'+dd+'</div>'}
 
@@ -893,7 +900,7 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
       :{no:no,d:'Услуги охраны '+contract+' за '+monthLabel(b.next.m),u:'мес.',sum:b.next.amount};
     var E=ENTITY;
     $('sheet').innerHTML=
-      '<p class="wm">'+(LIVE?'Макет: '+esc(DATA.source||'данные с сервера'):'Демо-данные, реквизиты-заглушки')+'</p>'+
+      '<p class="wm">'+(LIVE?'Макет: '+esc(SOURCE||'данные с сервера'):'Демо-данные, реквизиты-заглушки')+'</p>'+
       '<div class="tbl-x"><table><caption>Образец платёжного поручения</caption><tbody>'+
       '<tr><td style="width:55%"><b>Бенефициар:</b><br>'+esc(E.name)+'<br>БИН: '+esc(E.bin)+'</td><td><b>ИИК</b><br>'+esc(E.iik)+'</td><td class="c" style="width:70px"><b>Кбе</b><br>'+esc(E.kbe)+'</td></tr>'+
       '<tr><td><b>Банк бенефициара:</b><br>'+esc(E.bank)+'</td><td><b>БИК</b><br>'+esc(E.bik)+'</td><td class="c"><b>КНП</b><br>'+esc(E.knp)+'</td></tr></tbody></table></div>'+
@@ -917,18 +924,95 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
   $('inv-print').addEventListener('click',function(){print()});
   $('inv').addEventListener('click',function(e){if(e.target===this)this.close()});
 
+  /* ══════════ сервер кабинета ══════════
+     POST /login {query, pick?} — вход проверяет сервер и отдаёт
+     один договор (kind:'contract') или список на выбор (kind:'choose');
+     404 и 429 приходят с готовым текстом в message.
+     GET /examples — номера для кнопок «Для проверки».
+     Нет сети, 6 секунд без ответа или ответ не JSON — демо-режим. */
+  var srv=null; /* 'live' | 'demo' */
+  function api(path,body){
+    var ctl=window.AbortController?new AbortController():null,timer;
+    var opt={cache:'no-store'};
+    if(body){opt.method='POST';opt.headers={'Content-Type':'application/json'};opt.body=JSON.stringify(body)}
+    if(ctl)opt.signal=ctl.signal;
+    var req=fetch(API+path,opt).then(function(r){
+      return r.json().then(function(d){if(!d||typeof d!=='object')throw new Error('not json');return{status:r.status,data:d}});
+    });
+    var late=new Promise(function(_,no){timer=setTimeout(function(){if(ctl)ctl.abort();no(new Error('timeout'))},TIMEOUT)});
+    return Promise.race([req,late]).then(function(r){clearTimeout(timer);return r},function(e){clearTimeout(timer);throw e});
+  }
+  function wait(ms){return new Promise(function(ok){setTimeout(ok,ms)})}
+
+  /* ── демо без сервера: kabinet-data.js, тот же ответ, что у сервера ── */
+  var DEMO=null;
+  function loadDemo(){
+    if(DEMO)return Promise.resolve(DEMO);
+    return new Promise(function(ok){
+      function done(){
+        var d=window.KABINET_DATA||{};
+        DEMO={asOf:d.asOf||AS_OF,paymentsSince:d.paymentsSince||null,entity:d.entity||{},list:(d.contracts||[]).map(norm).filter(Boolean)};
+        ok(DEMO);
+      }
+      if(window.KABINET_DATA)return done();
+      var s=document.createElement('script');s.src='kabinet-data.js';s.onload=done;s.onerror=done;document.head.appendChild(s);
+    });
+  }
+  function demoLogin(q,pickNo){
+    return loadDemo().then(function(D){
+      var iin=asIin(q),key=contractKey(q);
+      var found=D.list.filter(function(c){return iin?c.iin===iin:!!key&&c.key===key});
+      if(pickNo)found=found.filter(function(c){return c.number===pickNo});
+      if(!found.length)return{status:404,data:{ok:false,message:iin
+        ?'По этому ИИН/БИН договоров не найдено. Попробуйте номер договора или позвоните на 1456.'
+        :'Договор № '+q+' не найден. Проверьте номер в договоре или позвоните на 1456.'}};
+      if(found.length>1)return{status:200,data:{ok:true,kind:'choose',asOf:D.asOf,contracts:found.map(function(c){
+        return{number:c.number,signedOn:c.signedOn,monthlyFee:c.fee,debt:c.debt}})}};
+      var c=found[0];
+      return{status:200,data:{ok:true,kind:'contract',asOf:D.asOf,paymentsSince:D.paymentsSince,entity:D.entity,
+        contract:{number:c.number,title:c.title,signedOn:c.signedOn,client:c.client,iin:c.iin,monthlyFee:c.fee,debt:c.debt,payments:c.payments}}};
+    });
+  }
+  /* примеры для проверки из демо: с долгом, без долга, ИИН с несколькими договорами */
+  function demoExamples(D){
+    var dolg=null,chisto=null,by={},pair=null;
+    setCtx({asOf:D.asOf,entity:D.entity});
+    D.list.forEach(function(c){var b=billing(c);
+      if(!dolg&&c.fee>0&&b.state==='overdue'&&!b.carried&&b.owedList.length>1)dolg=c.number;
+      if(!chisto&&c.fee>0&&b.state==='clear'&&!b.credit)chisto=c.number;
+      if(c.iin)(by[c.iin]=by[c.iin]||[]).push(c)});
+    var ids=Object.keys(by).filter(function(k){return by[k].length>1});
+    ids.sort(function(a,b){function sc(k){return(by[k].length===2?0:10)+(by[k].every(function(c){return c.fee>0})?0:5)}return sc(a)-sc(b)});
+    if(ids.length)pair={iin:ids[0],count:by[ids[0]].length};
+    return{dolg:dolg,chisto:chisto,pair:pair};
+  }
+  var demoOn=null;
+  function goDemo(){
+    if(demoOn)return demoOn;
+    srv='demo';
+    demoOn=loadDemo().then(function(D){EX=demoExamples(D);$('demo-off').hidden=false;showExamples();return D});
+    return demoOn;
+  }
+  function request(q,pickNo){
+    if(srv==='demo')return wait(reduce?0:450).then(function(){return demoLogin(q,pickNo)});
+    var body={query:q};if(pickNo)body.pick=pickNo;
+    return api('/login',body).then(function(r){
+      if(r.status>=500&&r.data.ok!==false)throw new Error('server');
+      return r;
+    }).catch(function(){return goDemo().then(function(){return demoLogin(q,pickNo)})});
+  }
+
   /* ══════════ вход и выход ══════════
-     Одно поле. 12 цифр — это ИИН/БИН: все договоры клиента, один
-     открывается сразу, несколько — на выбор. Иначе — номер договора;
-     если у договора в 1С есть ИИН/БИН, он спрашивается вторым шагом.
-     Отказ один и тот же — «не найден» (как resolveLogin в login.ts). */
-  var form=$('door'),inNum=$('k-num'),inIin=$('k-iin'),step2=$('k-step2'),msg=$('k-msg'),go=$('k-go');
-  var gate=$('gate'),acc=$('acc'),pick=$('pick'),askedFor=null;
+     Одно поле: номер договора в любом написании или 12 цифр ИИН/БИН.
+     Что открыть — решает сервер: один договор сразу, несколько — на выбор. */
+  var form=$('door'),inNum=$('k-num'),msg=$('k-msg'),go=$('k-go');
+  var gate=$('gate'),acc=$('acc'),pick=$('pick'),tryP=$('demo-try');
+  var EX={dolg:null,chisto:null,pair:null},busy=false;
   var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function say(text,kind){msg.textContent=text;msg.className='msg '+(kind||'')}
   function asIin(raw){var d=String(raw).replace(/[\s-]/g,'');return /^\d{12}$/.test(d)?d:null}
   function bad(input,text){input.setAttribute('aria-invalid','true');say(text,'err');input.focus()}
-  function hideStep2(){askedFor=null;step2.hidden=true;inIin.value='';inIin.removeAttribute('aria-invalid')}
+  function toForm(){pick.hidden=true;form.hidden=false}
 
   function summary(c){
     var b=billing(c);
@@ -936,106 +1020,102 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
     if(b.state==='due')return{cls:'wait',sum:tenge(b.debt),note:'к оплате до '+dateNear(b.firstUnpaid.due)};
     return{cls:'ok',sum:'Долга нет',note:b.paidThrough!==null?'оплачено по '+monthLabel(b.paidThrough):'оплат пока нет'};
   }
-  function showPick(list,iin){
-    var names=list.map(function(c){return c.client}).filter(function(v,i,a){return a.indexOf(v)===i});
+  function showPick(list,iin,q){
+    var names=list.map(function(c){return c.client}).filter(function(v,i,a){return v&&a.indexOf(v)===i});
     $('pick-h').textContent=names.length===1?names[0]:'Ваши договоры';
     $('pick-sub').textContent=list.length+' '+plural(list.length,'договор','договора','договоров')+(iin?' · ИИН/БИН '+iinFmt(iin):'');
     $('pick-list').innerHTML=list.map(function(c,i){var s=summary(c);
       return '<li><button type="button" class="pick-it '+s.cls+'" data-pick="'+i+'">'+
-        '<span><b>№ '+esc(c.number)+'</b><span class="d">'+(c.signedOn?'от '+dateLong(c.signedOn):'')+(names.length>1?' · '+esc(c.client):'')+'</span></span>'+
+        '<span><b>№ '+esc(c.number)+'</b><span class="d">'+(c.signedOn?'от '+dateLong(c.signedOn):'')+(names.length>1&&c.client?' · '+esc(c.client):'')+'</span></span>'+
         '<span class="sum"><b>'+s.sum+'</b><span class="d">'+s.note+'</span></span>'+ARROW+'</button></li>'}).join('');
-    pick._list=list;
+    pick._list=list;pick._q=q;
     form.hidden=true;pick.hidden=false;$('pick-h').focus();
   }
-  $('pick-list').addEventListener('click',function(e){var b=e.target.closest('[data-pick]');if(b)open(pick._list[+b.getAttribute('data-pick')],true)});
-  $('pick-back').addEventListener('click',function(){pick.hidden=true;form.hidden=false;say('');inNum.select();inNum.focus()});
+  $('pick-list').addEventListener('click',function(e){var b=e.target.closest('[data-pick]');if(b)enter(pick._q,pick._list[+b.getAttribute('data-pick')].number,true)});
+  $('pick-back').addEventListener('click',function(){toForm();say('');inNum.select();inNum.focus()});
 
-  function login(){
-    var raw=inNum.value.trim(),iin=asIin(raw);
-    if(!raw)return bad(inNum,'Введите номер договора или ИИН/БИН.');
-    if(iin){
-      hideStep2();
-      var mine=CONTRACTS.filter(function(c){return c.iin===iin});
-      if(!mine.length)return bad(inNum,'По этому ИИН/БИН договоров не найдено. Попробуйте номер договора или позвоните на 1456.');
-      return mine.length===1?open(mine[0],true):showPick(mine,iin);
-    }
-    var key=contractKey(raw);
-    if(!key)return bad(inNum,'Введите номер договора, например Д-42/26, или 12 цифр ИИН/БИН.');
-    var found=CONTRACTS.filter(function(c){return c.key===key});
-    var notFound='Договор № '+raw+' не найден. Проверьте номер в договоре или позвоните на 1456.';
-    if(!found.length)return bad(inNum,notFound);
-    var withIin=found.some(function(c){return c.iin});
-    if(withIin&&askedFor!==key){
-      askedFor=key;step2.hidden=false;
-      var demo=found.filter(function(c){return c.iin})[0].iin;
-      say('Для этого договора нужен ИИН или БИН. В макете: '+iinFmt(demo)+'.','info');inIin.focus();return;
-    }
-    if(withIin){
-      var id=inIin.value.replace(/\D/g,'');
-      if(id.length!==12)return bad(inIin,'ИИН или БИН — 12 цифр.');
-      var exact=found.filter(function(c){return c.iin===id});
-      found=exact.length?exact:found.filter(function(c){return !c.iin});
-      if(!found.length)return bad(inIin,'Договор с таким номером и ИИН/БИН не найден. Проверьте данные или позвоните на 1456.');
-    }
-    return found.length===1?open(found[0],true):showPick(found,id||'');
+  function setBusy(on){
+    busy=on;go.disabled=on;go.textContent=on?'Ищем…':'Войти';
+    [].forEach.call(document.querySelectorAll('[data-pick]'),function(b){b.disabled=on});
   }
+  function enter(q,pickNo,focus){
+    if(busy)return;
+    setBusy(true);say('');
+    request(q,pickNo).then(function(r){setBusy(false);answer(r,q,focus)},function(){
+      setBusy(false);toForm();bad(inNum,'Не удалось проверить договор. Попробуйте ещё раз или позвоните на 1456.')});
+  }
+  function answer(r,q,focus){
+    var d=r.data||{};
+    if(d.ok===true&&d.kind==='contract'){var c=norm(d.contract);if(c){setCtx(d);return open(c,focus)}}
+    if(d.ok===true&&d.kind==='choose'){
+      var list=(d.contracts||[]).map(norm).filter(Boolean);
+      if(list.length){if(d.asOf)AS_OF=d.asOf;return showPick(list,asIin(q),q)}
+    }
+    toForm();
+    bad(inNum,d.message||(r.status===429?'Слишком много попыток. Попробуйте позже или позвоните на 1456.':'Договор не найден. Проверьте номер в договоре или позвоните на 1456.'));
+  }
+  function login(){
+    var raw=inNum.value.trim();
+    if(!raw)return bad(inNum,'Введите номер договора или ИИН/БИН.');
+    if(!asIin(raw)&&!contractKey(raw))return bad(inNum,'Введите номер договора, например Д-42/26, или 12 цифр ИИН/БИН.');
+    enter(raw,null,true);
+  }
+  function aliasOf(c){return EX.dolg&&contractKey(EX.dolg)===c.key?'dolg':EX.chisto&&contractKey(EX.chisto)===c.key?'chisto':null}
   function open(c,focus){
     render(c);gate.hidden=true;acc.hidden=false;
-    var alias=c===EX.dolg?'dolg':c===EX.chisto?'chisto':null;
-    var q='?demo='+(alias||encodeURIComponent(c.key))+(shot?'&shot':'');
+    var q='?demo='+(aliasOf(c)||encodeURIComponent(c.key))+(shot?'&shot':'');
     try{history.replaceState(null,'',location.pathname+q)}catch(e){}
     scrollTo(0,0);if(focus)$('h-acc').focus();
   }
   function close(){
-    acc.hidden=true;gate.hidden=false;pick.hidden=true;form.hidden=false;current=null;
-    form.reset();hideStep2();say('');inNum.removeAttribute('aria-invalid');
+    acc.hidden=true;gate.hidden=false;toForm();current=null;
+    form.reset();say('');inNum.removeAttribute('aria-invalid');
     document.title='Личный кабинет — Фаворит Секьюрити';
     try{history.replaceState(null,'',location.pathname+(shot?'?shot':''))}catch(e){}
     scrollTo(0,0);inNum.focus();
   }
-  inNum.addEventListener('input',function(){
-    inNum.removeAttribute('aria-invalid');if(/err/.test(msg.className))say('');
-    if(askedFor&&contractKey(inNum.value)!==askedFor){hideStep2();say('')}
-  });
-  inIin.addEventListener('input',function(){inIin.removeAttribute('aria-invalid')});
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    go.disabled=true;go.textContent='Ищем…';
-    setTimeout(function(){go.disabled=false;go.textContent='Войти';say('');login()},reduce?0:450);
-  });
-  /* примеры для проверки — из тех данных, что загрузились */
-  var EX=(function(){
-    var dolg=null,chisto=null,by={},pair=null;
-    CONTRACTS.forEach(function(c){var b=billing(c);
-      if(!dolg&&c.fee>0&&b.state==='overdue'&&!b.carried&&b.owedList.length>1)dolg=c;
-      if(!chisto&&c.fee>0&&b.state==='clear'&&!b.credit)chisto=c;
-      if(c.iin)(by[c.iin]=by[c.iin]||[]).push(c)});
-    var ids=Object.keys(by).filter(function(k){return by[k].length>1});
-    ids.sort(function(a,b){function sc(k){return(by[k].length===2?0:10)+(by[k].every(function(c){return c.fee>0})?0:5)}return sc(a)-sc(b)});
-    if(ids.length)pair={iin:ids[0],list:by[ids[0]]};
-    return{dolg:dolg,chisto:chisto,pair:pair};
-  })();
-  var tryP=$('demo-try');
-  [[EX.dolg,EX.dolg&&EX.dolg.number,'с долгом'],[EX.chisto,EX.chisto&&EX.chisto.number,'без долга'],[EX.pair,EX.pair&&EX.pair.iin,EX.pair?EX.pair.list.length+' '+plural(EX.pair.list.length,'договор','договора','договоров'):'']].forEach(function(x){
-    if(!x[0])return;var bt=document.createElement('button');bt.type='button';bt.textContent=(x[0]===EX.pair?'ИИН ':'')+x[1]+', '+x[2];
-    bt.addEventListener('click',function(){inNum.value=x[1];inNum.dispatchEvent(new Event('input'));inNum.focus()});tryP.appendChild(bt)});
-  if(LIVE){$('wire-stub').textContent='Данные: '+(DATA.source||'сервер кабинета')+'.';$('demo-mark').textContent='Макет на обезличенных данных'}
+  inNum.addEventListener('input',function(){inNum.removeAttribute('aria-invalid');if(/err/.test(msg.className))say('')});
+  form.addEventListener('submit',function(e){e.preventDefault();if(!busy)login()});
+
+  /* кнопки «Для проверки»: подставляют номер и сразу входят */
+  function showExamples(){
+    [].slice.call(tryP.querySelectorAll('button')).forEach(function(b){b.remove()});
+    [[EX.dolg,'с долгом'],[EX.chisto,'без долга'],[EX.pair&&EX.pair.iin,EX.pair?EX.pair.count+' '+plural(EX.pair.count,'договор','договора','договоров'):'']].forEach(function(x){
+      if(!x[0])return;var q=x[0],bt=document.createElement('button');bt.type='button';
+      bt.textContent=(EX.pair&&q===EX.pair.iin?'ИИН ':'')+q+', '+x[1];
+      bt.addEventListener('click',function(){if(busy)return;inNum.value=q;inNum.dispatchEvent(new Event('input'));toForm();enter(q,null,true)});
+      tryP.appendChild(bt)});
+    tryP.hidden=!tryP.querySelector('button');
+  }
+  tryP.hidden=true;
   $('logout').addEventListener('click',close);
   $('crumb-out').addEventListener('click',function(e){e.preventDefault();close()});
 
-  /* прямые ссылки для показа макета: ?demo=dolg, ?demo=chisto, ?demo=vybor, ?demo=3%2F26.
-     На настоящем сайте договор открывается только после входа. */
-  var m=location.search.match(/demo=([^&]+)/);
-  if(m){
-    var v=decodeURIComponent(m[1]);
-    if(v==='vybor'){if(EX.pair){inNum.value=EX.pair.iin;showPick(EX.pair.list,EX.pair.iin)}}
-    else{
-      var c=v==='dolg'?EX.dolg:v==='chisto'?EX.chisto:CONTRACTS.filter(function(x){return x.key===contractKey(v)})[0];
-      if(c)open(c,false);
-    }
+  /* при загрузке: жив ли сервер и какие номера показать для проверки */
+  function start(){
+    return api('/examples').then(function(r){
+      var d=r.data;if(r.status!==200||!('withDebt' in d||'clear' in d))throw new Error('no examples');
+      if(srv==='demo')return;
+      srv='live';EX={dolg:d.withDebt?String(d.withDebt):null,chisto:d.clear?String(d.clear):null,pair:null};showExamples();
+    }).catch(function(){return goDemo()});
   }
 
-  if(shot)addEventListener('load',function(){setTimeout(function(){document.documentElement.setAttribute('data-h',document.documentElement.scrollHeight)},300)});
+  /* прямые ссылки для показа макета: ?demo=dolg, ?demo=chisto, ?demo=vybor (демо), ?demo=3%2F26.
+     Договор всё равно открывается только через вход на сервере. */
+  var m=location.search.match(/demo=([^&]+)/);
+  start().then(function(){
+    if(!m)return;
+    var v=decodeURIComponent(m[1]);
+    var q=v==='dolg'?EX.dolg:v==='chisto'?EX.chisto:v==='vybor'?(EX.pair&&EX.pair.iin):v;
+    if(!q)return;
+    inNum.value=q;
+    return new Promise(function(ok){
+      var t=setInterval(function(){if(!busy){clearInterval(t);ok()}},50);
+      enter(q,null,false);
+    });
+  }).then(function(){
+    if(shot)setTimeout(function(){document.documentElement.setAttribute('data-h',document.documentElement.scrollHeight)},300);
+  });
 })();
 </script>
 </body>
