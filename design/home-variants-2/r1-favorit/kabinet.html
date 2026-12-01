@@ -620,7 +620,9 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
   <article class="sheet" id="sheet"></article>
 </dialog>
 
-<script src="kabinet-data.js"></script>
+<!-- Обезличенные данные Safe House с сервера кабинета (одобрено Маратом 02.12.2026); без сервера — демо -->
+<script src="https://83-141-100-88.sslip.io/api/cabinet/demo/kabinet-data.js"></script>
+<script>window.KABINET_DATA || document.write('<script src="kabinet-data.js"><\/script>')</script>
 <script>
 (function(){
   var shot=/shot/.test(location.search);
