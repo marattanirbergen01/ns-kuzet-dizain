@@ -210,6 +210,23 @@ h1,h2,h3,p{margin:0}
 .terms dd.owe{color:var(--owe)}
 .terms dd.owe .when{color:var(--black)}
 .terms dd.owe .when strong{color:var(--owe);font-weight:600;white-space:nowrap}
+.facts .also{display:block;margin-top:4px;font-size:15px;color:rgba(255,255,255,.78)}
+.pays td.no{font-size:14.5px;color:var(--black-2);white-space:nowrap}
+.pays .pno{display:none}
+.kin{padding-bottom:20px}
+.ktab{margin-top:16px}
+.kr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line-l)}
+.kr.th{padding:0 0 8px;border-top:0;font-size:13.5px;color:var(--black-2)}
+.kr .no{font:700 17px/1.2 var(--display);letter-spacing:-.01em}
+.kr small{display:block;margin-top:3px;font-size:13.5px;color:var(--black-2)}
+.kr small.in{color:var(--g);font-weight:600}
+.kr .f{font-size:16px;font-variant-numeric:tabular-nums}
+.kr .s{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px;color:var(--black-2)}
+.kr .s b{font:600 16px/1.2 var(--display);letter-spacing:-.01em;color:var(--black);white-space:nowrap;font-variant-numeric:tabular-nums}
+.kr .s em{font-style:normal;font-weight:600;font-size:12.5px;line-height:1;padding:5px 9px;border-radius:999px;background:rgba(1,76,68,.1);color:var(--g)}
+.kr .s.owe,.kr .s.owe b{color:var(--owe)}
+.kr.tot{border-top:1.5px solid var(--black)}
+.kr.tot b{font:700 16px/1.2 var(--display)}
 .pays table{width:100%;margin-top:14px;border-collapse:collapse;font-size:16px}
 .pays th{padding:0 0 10px;text-align:left;font-size:13.5px;font-weight:500;color:var(--black-2)}
 .pays th:last-child,.pays td:last-child{text-align:right}
@@ -428,6 +445,14 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
   .m .mh{font-size:14px}
   .m.now .mh::after{display:none}
   .m svg{width:58%;margin:8px 0 10px}
+  .kr{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}
+  .kr.th{display:none}
+  .kr .f{grid-column:1;grid-row:2;font-size:14px;color:var(--black-2)}
+  .kr .f::after{content:" в месяц"}
+  .kr>span:last-child{grid-column:2;grid-row:1/3;text-align:right}
+  .kr .s{flex-direction:column;align-items:flex-end;gap:5px}
+  .pays .no{display:none}
+  .pays .pno{display:block;margin-top:2px;font-size:13.5px;color:var(--black-2)}
   .m .t{font-size:12px}
   .m .a{font-size:12.5px}
   .status .n{font-size:46px}
@@ -599,8 +624,10 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
         <div class="col">
           <div class="card terms rv" style="--d:.28s">
             <h2 id="rowsT"></h2>
+            <p class="sub" id="rowsSub" hidden></p>
             <dl id="rows"></dl>
           </div>
+          <section class="card kin rv" id="kin" style="--d:.34s" aria-labelledby="kinH" hidden></section>
           <div class="card pays rv" id="pays" style="--d:.36s"></div>
         </div>
         <aside class="pay rv" id="pay" style="--d:.32s" aria-label="Оплата" aria-live="polite"></aside>
@@ -749,6 +776,23 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
       payments:(r.payments||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)))};
   }
 
+  /* ---------- итог по клиенту: viewOf(account, siblings) из view.ts ----------
+     Клиент платит одной суммой за все договоры, бухгалтерия проводит её
+     на один: по нему переплата, по соседним «долг». Верен только общий
+     итог: плата и сальдо складываются, начало — самый ранний договор,
+     оплаты — все вместе, свежие 12. Номер для Kaspi — договор входа. */
+  function withSiblings(c,sibs){
+    const others=(sibs||[]).filter(s=>s&&s.number&&s.number!==c.number);
+    if(!others.length) return c;
+    const all=[c,...others], sum=f=>r2(all.reduce((t,a)=>t+a[f],0));
+    const signedOn=all.every(a=>a.signedOn) ? all.map(a=>a.signedOn).sort()[0] : null;
+    const payments=all.flatMap(a=>a.payments.map(p=>({date:p.date,amount:p.amount,no:a.number})))
+      .sort((x,y)=>String(y.date).localeCompare(String(x.date))).slice(0,12);
+    return Object.assign({},c,{fee:sum('fee'),debt:sum('debt'),signedOn,payments,self:c,contracts:all});
+  }
+  /* «№Д-1/26, №Д-3/26» — как contractNumbers */
+  const contractNumbers = c => (c.contracts||[c]).map(x=>`№${x.number}`).join(', ');
+
   /* ---------- billing.ts ---------- */
   const r2 = n => Math.round(n*100)/100;
   const dueOf = m => { const t = ENT.mode==='advance'?m:m+1; return `${yearOf(t)}-${pad(mnum(t)+1)}-${pad(ENT.dueDay)}`; };
@@ -891,6 +935,7 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
       return {D,list,byKey,byIin:iin=>list.filter(c=>c.iin && c.iin===iin)};
     }));
   }
+  const siblingsOf=(L,c)=> c.iin ? L.list.filter(s=>s.iin===c.iin && s.number!==c.number).sort((a,b)=>a.key.localeCompare(b.key)) : [];
   async function localLogin(query,pick){
     const L=await loadLocal();
     if(!L) return {status:503,j:{ok:false,message:'Данные кабинета не загрузились. Позвоните на 1456, это бесплатно.'}};
@@ -901,7 +946,9 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
     const D=L.D;
     if(found.length>1) return {status:200,j:{ok:true,kind:'choose',asOf:D.asOf,entity:D.entity,
       contracts:found.map(c=>({number:c.number,signedOn:c.signedOn,monthlyFee:c.fee,debt:c.debt,client:c.client}))}};
-    return {status:200,j:{ok:true,kind:'contract',asOf:D.asOf,paymentsSince:D.paymentsSince||null,syncedAt:D.syncedAt||null,source:D.source||'',entity:D.entity,contract:found[0].raw}};
+    /* siblings — остальные договоры того же клиента (тот же ИИН/БИН), как demoSiblings на сервере */
+    const siblings=siblingsOf(L,found[0]).map(s=>({number:s.number,title:s.title,signedOn:s.signedOn,monthlyFee:s.fee,debt:s.debt,payments:s.payments}));
+    return {status:200,j:{ok:true,kind:'contract',asOf:D.asOf,paymentsSince:D.paymentsSince||null,syncedAt:D.syncedAt||null,source:D.source||'',entity:D.entity,contract:found[0].raw,siblings}};
   }
 
   /* Примеры для кнопок «Для показа»: в живом режиме — с сервера (/examples),
@@ -913,13 +960,16 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
   demoBox.hidden=true;
   function localSamples(L){
     setCtx(L.D);
-    const withB=L.list.map(c=>({c,b:billing(c)}));
+    /* «с долгом» и «без долга» — у клиентов с одним договором; клиент с несколькими —
+       отдельно (itog): входим по договору, на который бухгалтерия провела переплату */
+    const withB=L.list.filter(c=>!siblingsOf(L,c).length).map(c=>({c,b:billing(c)}));
+    const itog=L.list.find(c=>siblingsOf(L,c).length && c.debt<0);
     const dolg=(withB.find(x=>x.b.state==='overdue'&&!x.b.carriedOver&&x.b.owedList.length>=2)||withB.find(x=>x.b.debt>0)||{}).c;
     const chisto=(withB.find(x=>x.b.debt<=0&&x.b.credit===0&&x.c.fee>0)||withB.find(x=>x.b.debt<=0&&x.c.fee>0)||{}).c;
     const srok=(withB.find(x=>x.b.state==='due')||{}).c;
     const groups={}; L.list.forEach(c=>{ if(c.iin) (groups[c.iin]=groups[c.iin]||[]).push(c); });
     const multi=Object.entries(groups).filter(([,v])=>v.length>1).sort((a,b)=>Math.abs(a[1].length-2)-Math.abs(b[1].length-2))[0];
-    return {dolg:dolg&&dolg.number, chisto:chisto&&chisto.number, srok:srok&&srok.number,
+    return {dolg:dolg&&dolg.number, chisto:chisto&&chisto.number, srok:srok&&srok.number, itog:itog&&itog.number,
       vybor:multi?multi[0]:null, vyborN:multi?multi[1].length:0};
   }
   function renderSamples(){
@@ -980,7 +1030,7 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
       return openPick(all,{iin,query,ctx:j,focus});
     }
     if(j.ok && j.kind==='contract' && j.contract)
-      return openContract(toContract(j.contract),{iin,query,ctx:j,list,pickCtx,focus});
+      return openContract(withSiblings(toContract(j.contract),(j.siblings||[]).map(toContract)),{iin,query,ctx:j,list,pickCtx,focus});
     // ошибка: показываем на экране входа
     if(views.out.hidden) show('out','');
     if(!fKey.value) fKey.value=query;
@@ -1023,15 +1073,18 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
     session={iin, query, list, pickCtx:ctx};
     const clients=[...new Set(list.map(c=>c.client))];
     const client=clients.length===1&&clients[0]?clients[0]:'Выберите договор', bs=list.map(c=>({c,b:billing(c)}));
-    const total=r2(bs.reduce((s,x)=>s+x.b.debt,0));
+    /* по ИИН/БИН — все договоры одного клиента: итог по всем вместе, как внутри договора */
+    const kin = iin && clients.length<=1 && list.length>1 ? billing(withSiblings(list[0],list.slice(1))) : null;
+    const total = kin ? kin.debt : r2(bs.reduce((s,x)=>s+x.b.debt,0));
     document.title=`${client} — договоры — Личный кабинет NS-Kuzet`;
     const h=$('#pickName'); h.textContent=client; h.classList.toggle('long', Math.max(...client.split(/\s+/).map(w=>w.length))>11);
     $('#pickMeta').innerHTML=(iin?`<span>ИИН/БИН <b class="num">${esc(iin)}</b></span>`:'')+`<span>${list.length} ${plural(list.length,'договор','договора','договоров')}${ENT.name?` с ${esc(ENT.name)}`:''}</span>`;
     // самый ранний срок среди долгов — от него и считается просрочка
     const worst=bs.filter(x=>x.b.debt>0).sort((a,b)=>(a.b.carriedOver>0?-1:b.b.carriedOver>0?1:a.b.firstUnpaid.due.localeCompare(b.b.firstUnpaid.due)))[0];
+    const kinNote = kin ? `<p class="s">${kin.credit>0?`Переплата ${tenge(kin.credit)}. `:''}Оплата могла быть проведена на один договор — поэтому считаем по всем вместе.</p>` : '';
     $('#pickStatus').innerHTML = total>0
-      ? `<p class="k">Задолженность по всем договорам</p><p class="n num">${num(total)}<small>₸</small></p>${flag(worst.b)}`
-      : `<p class="flag ok"><i aria-hidden="true"></i>Задолженности нет</p><p class="k">Задолженность по всем договорам</p><p class="n word">нет</p>`;
+      ? `<p class="k">Задолженность по всем договорам</p><p class="n num">${num(total)}<small>₸</small></p>${flag(kin||worst.b)}${kinNote}`
+      : `<p class="flag ok"><i aria-hidden="true"></i>Задолженности нет</p><p class="k">Задолженность по всем договорам</p><p class="n word">нет</p>${kinNote}`;
     $('#ptable').innerHTML=`<div class="prow th" aria-hidden="true"><span>Договор</span><span>Абонентская плата</span><span>Задолженность</span><span></span></div>`+
       bs.map(({c,b})=>{
         let dbt;
@@ -1067,23 +1120,27 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
     session={iin,query,list:siblings,pickCtx};
     const b=billing(c); cur={c,b};
     const period=debtPeriod(b);
+    /* own — договор входа; c — итог по всем договорам клиента (или он же) */
+    const own=c.self||c, all=c.contracts||[c], many=all.length>1, more=all.length-1;
     document.title = `Договор № ${c.number} — Личный кабинет NS-Kuzet`;
 
     $('#crumbs').innerHTML=`<a href="index.html">Главная</a>${CHEV}<button type="button" data-logout>Личный кабинет</button>${CHEV}`+
       (siblings.length>1?`<button type="button" id="toPick">${new Set(siblings.map(x=>x.client)).size===1?'Договоры '+esc(c.client):'Выбор договора'}</button>${CHEV}`:'')+`<span>Договор № ${esc(c.number)}</span>`;
     const h=$('#accName'); h.textContent=c.client||`Договор № ${c.number}`; h.classList.toggle('long', Math.max(...(c.client||c.number).split(/\s+/).map(w=>w.length))>11);
-    $('#accMeta').innerHTML=`<p><span class="k">Договор</span><b class="nowrap">№ ${esc(c.number)}</b>${c.signedOn?` <span class="nowrap">от ${dateLong(c.signedOn)}</span>`:''}</p>`+
+    $('#accMeta').innerHTML=`<p><span class="k">${many?`${all.length} ${plural(all.length,'договор','договора','договоров')} клиента`:'Договор'}</span><b class="nowrap">№ ${esc(c.number)}</b>${own.signedOn?` <span class="nowrap">от ${dateLong(own.signedOn)}</span>`:''}${many?`<span class="also">и ещё ${more} ${plural(more,'договор','договора','договоров')}</span>`:''}</p>`+
       `<p><span class="k">Исполнитель</span><span class="who">${esc(ENT.name)}</span></p>`;
 
     const noFee=c.fee<=0;
 
     // расчёты
     $('#rowsT').textContent=`Расчёты на ${dateLong(AS_OF)}`;
+    $('#rowsSub').hidden=!many; $('#rowsSub').textContent=many?`по всем договорам клиента (${all.length})`:'';
+    renderKin(c);
     const debtCell = b.debt>0
       ? `<dd class="owe"><b>${tenge(b.debt)}</b> ${period?`за ${period}`:noFee?'по договору':'включая остаток прошлых периодов'} <span class="when">· ${dueText(b)}</span></dd>`
       : b.credit>0 ? `<dd>нет, переплата <b>${tenge(b.credit)}</b></dd>` : '<dd>нет</dd>';
     $('#rows').innerHTML=[
-      ['Абонентская плата',noFee?'<dd>в учёте не указана</dd>':`<dd><b>${tenge(c.fee)}</b> в месяц</dd>`],
+      ['Абонентская плата',noFee?'<dd>в учёте не указана</dd>':`<dd><b>${tenge(c.fee)}</b> в месяц${many?' за все договоры':''}</dd>`],
       ['Срок оплаты',`<dd>${dueRule()}<span class="rule">${ruleExample()}</span></dd>`],
       ['Оплачено по',`<dd>${noFee?'по месяцам не разложить: нет абонентской платы':paidThroughLabel(b)}</dd>`],
       ['Задолженность',debtCell],
@@ -1092,7 +1149,7 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
 
     const pays=c.payments.slice(0,5);
     $('#pays').hidden=!pays.length;
-    $('#pays').innerHTML=`<h2>Последние оплаты</h2><table><thead><tr><th scope="col">Дата</th><th scope="col">Сумма</th></tr></thead><tbody>${pays.map(p=>`<tr><td>${dateLong(p.date)}</td><td><b>${tenge(p.amount)}</b></td></tr>`).join('')}</tbody></table>`;
+    $('#pays').innerHTML=`<h2>Последние оплаты</h2>${many?'<p class="sub">По всем договорам клиента</p>':''}<table><thead><tr><th scope="col">Дата</th>${many?'<th scope="col" class="no">Проведена по</th>':''}<th scope="col">Сумма</th></tr></thead><tbody>${pays.map(p=>`<tr><td>${dateLong(p.date)}${many?`<small class="pno">по № ${esc(p.no||c.number)}</small>`:''}</td>${many?`<td class="no">№ ${esc(p.no||c.number)}</td>`:''}<td><b>${tenge(p.amount)}</b></td></tr>`).join('')}</tbody></table>`;
 
     // оплата
     const nothing = b.payNow<=0;
@@ -1108,7 +1165,7 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
       when = noFee ? `${b.credit>0?`На договоре переплата ${tenge(b.credit)}. `:''}Абонентская плата в учёте не указана — уточните на 1456.`
         : nothing ? (b.credit>0?`На договоре переплата ${tenge(b.credit)}`:'') : `Срок до ${dateLong(b.next.due)}`;
     }
-    const payK = b.debt>0||noFee ? 'К оплате' : 'Следующий платёж';
+    const payK = (b.debt>0||noFee ? 'К оплате' : 'Следующий платёж')+(many?' по всем договорам':'');
     // Kaspi у каждого ТОО свой: ссылка из карточки ТОО, только с домена kaspi.kz
     const KASPI = /^https:\/\/([a-z0-9-]+\.)*kaspi\.kz\//i.test(ENT.kaspiPayUrl||'') ? ENT.kaspiPayUrl : null;
     $('#pay').innerHTML=`
@@ -1134,7 +1191,7 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
     $('#dataNote').textContent=`Данные бухгалтерии ${ENT.name} на ${dateLong(AS_OF)}.${mode==='demo'?' Демо-режим: сервер недоступен.':''}`;
 
     // перевод по реквизитам
-    const purpose=`Оплата за услуги охраны по договору №${c.number}${b.debt>0?(period?` за ${period}`:''):nothing?'':` за ${monthLabel(b.next.month)}`}`;
+    const purpose=`Оплата за услуги охраны ${many?`по договорам ${contractNumbers(c)}`:`по договору №${c.number}`}${b.debt>0?(period?` за ${period}`:''):nothing?'':` за ${monthLabel(b.next.month)}`}`;
     $('#req').innerHTML=[
       ['Получатель',ENT.name],['БИН',ENT.bin,1,1],['ИИК',ENT.iik,1,1],['Банк',ENT.bank],['БИК',ENT.bik,1,1],['Кбе',ENT.kbe,0,1],['КНП',ENT.knp,0,1],['Назначение платежа',purpose,1]
     ].map(([t,v,cp,code])=>`<div><dt>${t}</dt><dd class="${code?'code':''}">${esc(v)}</dd>${cp?copyBtn(v,t):'<span></span>'}</div>`).join('');
@@ -1142,6 +1199,20 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
     show('in','?n='+encodeURIComponent(c.key));
     const tp=$('#toPick'); if(tp) tp.addEventListener('click',()=>openPick(siblings,{iin,query,ctx:pickCtx,focus:true}));
     if(focus) $('#accName').focus({preventScroll:true});
+  }
+
+  /* ---------- договоры клиента: из чего сложился итог ---------- */
+  function renderKin(c){
+    const k=$('#kin'), all=c.contracts||[];
+    k.hidden=all.length<2; if(k.hidden){ k.innerHTML=''; return; }
+    const saldo=d=> d>0 ? `<span class="s owe"><b>${tenge(d)}</b><span>долг</span></span>`
+      : d<0 ? `<span class="s"><b>${tenge(-d)}</b><em>переплата</em></span>` : `<span class="s"><b>0${NB}₸</b><span>без долга</span></span>`;
+    k.innerHTML=`<h2 id="kinH">Договоры клиента</h2><p class="sub">Оплата могла быть проведена на один договор — поэтому считаем по всем вместе.</p>
+      <div class="ktab" role="table" aria-labelledby="kinH">
+        <div class="kr th" role="row"><span role="columnheader">Договор</span><span role="columnheader">Плата в месяц</span><span role="columnheader">Сальдо по договору</span></div>
+        ${all.map((x,i)=>`<div class="kr" role="row"><span role="cell"><b class="no">№ ${esc(x.number)}</b>${x.signedOn?`<small>от ${dateLong(x.signedOn)}</small>`:''}${i===0?'<small class="in">вы вошли по нему</small>':''}</span><span role="cell" class="f">${x.fee>0?tenge(x.fee):'—'}</span><span role="cell">${saldo(x.debt)}</span></div>`).join('')}
+        <div class="kr tot" role="row"><span role="cell"><b>Итого</b></span><span role="cell" class="f">${tenge(c.fee)}</span><span role="cell">${saldo(c.debt)}</span></div>
+      </div>`;
   }
 
   /* ---------- полоса месяцев (как в r1, знак — щит NS-Kuzet) ---------- */
@@ -1198,7 +1269,8 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
     const t=ev.target.closest('[data-inv]'); if(!t||!cur) return;
     const {c,b}=cur, e=ENT, kind=t.dataset.inv;
     const yymm=`${String(yearOf(b.lastCharged)).slice(2)}${pad(mnum(b.lastCharged)+1)}`;
-    const base=`ЛК-${c.key}-${yymm}`, contract=`по договору №${c.number}${c.signedOn?` от ${dateLong(c.signedOn)}`:''}`;
+    const many=(c.contracts||[]).length>1;
+    const base=`ЛК-${c.key}-${yymm}`, contract=many?`по договорам ${contractNumbers(c)}`:`по договору №${c.number}${c.signedOn?` от ${dateLong(c.signedOn)}`:''}`;
     const period=debtPeriod(b);
     const line = kind==='debt'
       ? {number:base+'-Д',desc: period?`Услуги охраны ${contract} за ${period} (задолженность)`:`Задолженность за услуги охраны ${contract} на ${dateLong(AS_OF)}`,unit:'усл.',total:b.debt}
@@ -1212,7 +1284,7 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
       <dl class="sides">
         <dt>Поставщик:</dt><dd>БИН / ИИН ${esc(e.bin)}, ${esc(e.name)}${e.address?', '+esc(e.address):''}</dd>
         <dt>Покупатель:</dt><dd>${c.iin?`БИН / ИИН ${c.iin}, `:''}${esc(c.client)}</dd>
-        <dt>Договор:</dt><dd class="reg">Договор №${esc(c.number)}${c.signedOn?` от ${dateShort(c.signedOn)}г`:''}</dd>
+        <dt>${many?'Договоры:':'Договор:'}</dt><dd class="reg">${many?esc(c.contracts.map(x=>`Договор №${x.number}${x.signedOn?` от ${dateShort(x.signedOn)}г`:''}`).join(', ')):`Договор №${esc(c.number)}${c.signedOn?` от ${dateShort(c.signedOn)}г`:''}`}</dd>
       </dl>
       <div class="ox" style="margin-top:18px"><table><thead><tr><th class="c" style="width:32px">№</th><th>Наименование</th><th class="c" style="width:64px">Кол-во</th><th class="c" style="width:48px">Ед.</th><th class="r" style="width:110px">Цена</th><th class="r" style="width:110px">Сумма</th></tr></thead>
         <tbody><tr><td class="c">1</td><td>${esc(line.desc)}</td><td class="c">1</td><td class="c">${line.unit}</td><td class="r">${amount2(line.total)}</td><td class="r">${amount2(line.total)}</td></tr></tbody></table></div>
@@ -1231,7 +1303,8 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
      ?demo=dolg — договор с долгом, ?demo=chisto — без долга. В живом режиме
      номера берутся с сервера (/examples), в демо — из локальных данных
      (Д-1/26, Д-2/26); в демо работают ещё ?demo=srok — срок не прошёл
-     и ?demo=vybor — выбор договора по ИИН/БИН 123456789012.
+     и ?demo=vybor — выбор договора по ИИН/БИН 123456789012, ?demo=itog — вход
+     в договор клиента с несколькими договорами (итог по всем, siblings).
      &shot — без анимации */
   const d=q.get('demo');
   if(d) boot.then(()=>{

@@ -214,6 +214,27 @@ h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:700;letter-spacing:-.
 .terms dd .dates{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:var(--ink)}
 .terms dd .dates .late{color:var(--alarm-ink);font-weight:600}
 
+/* итог по клиенту: подпись к «Расчётам» и список договоров */
+.acc-main{display:grid;gap:28px;min-width:0}
+.terms-sub{margin:6px 0 0;font-size:15px;color:var(--ink-2)}
+.meta .also{display:block;margin-top:4px;font-size:15px;color:rgba(242,242,234,.74)}
+.kin{background:var(--white);border-radius:28px;padding:30px 40px 22px;box-shadow:0 1px 0 var(--line-l)}
+.kin-h h2{font-size:20px;letter-spacing:-.015em}
+.kin-h p{margin:6px 0 0;font-size:15px;line-height:1.45;color:var(--ink-2);max-width:60ch}
+.kin-t{margin-top:16px}
+.kr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line-l)}
+.kr.th{padding:0 0 8px;border-top:0;font-size:13.5px;color:var(--ink-2)}
+.kr .no{font:600 17px/1.2 var(--f-display);letter-spacing:-.01em}
+.kr small{display:block;margin-top:3px;font-size:13.5px;color:var(--ink-2)}
+.kr small.in{color:#8a7433;font-weight:600}
+.kr .f{font-variant-numeric:tabular-nums;font-size:16px}
+.kr .s{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px;color:var(--ink-2)}
+.kr .s b{font:600 16px/1.2 var(--f-display);letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kr .s em{font-style:normal;font-weight:600;font-size:12.5px;line-height:1;padding:5px 9px;border-radius:999px;background:rgba(204,180,108,.2);color:#6f5d26}
+.kr .s.owe,.kr .s.owe b{color:var(--alarm-ink)}
+.kr.tot{border-top:1.5px solid var(--ink)}
+.kr.tot b{font:700 16px/1.2 var(--f-display)}
+
 .pay{position:sticky;top:104px;border-radius:28px;padding:34px;color:var(--milk);background:var(--brand);display:grid;gap:22px}
 .pay .k{font-size:15px;color:rgba(242,242,234,.66);margin:0}
 .pay .sum{margin:8px 0 0;font:800 clamp(48px,4.4vw,66px)/1 var(--f-display);letter-spacing:-.045em;white-space:nowrap}
@@ -393,6 +414,14 @@ h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:700;letter-spacing:-.
   .acc-head h1.long{font-size:30px}
   .terms dl>div{grid-template-columns:1fr;gap:2px;padding:14px 0}
   .terms dt{font-size:14px}
+  .kin{padding:24px 22px 14px;border-radius:22px}
+  .kr{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}
+  .kr .f{grid-column:1;grid-row:2;font-size:14px;color:var(--ink-2)}
+  .kr .f::after{content:" в месяц"}
+  .kr.th .f::after{content:""}
+  .kr.th{display:none}
+  .kr>span:last-child{grid-column:2;grid-row:1/3;text-align:right}
+  .kr .s{flex-direction:column;align-items:flex-end;gap:5px}
   .book{padding:26px 14px 20px;border-radius:22px}
   .book-h{padding:0 8px}
   .months{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;row-gap:8px;margin-top:22px}
@@ -530,9 +559,13 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
   <section class="acc-body" aria-label="Расчёты по договору">
     <div class="wrap">
       <div class="acc-grid">
-        <div class="terms">
-          <h2 id="terms-h"></h2>
-          <dl id="terms"></dl>
+        <div class="acc-main">
+          <div class="terms">
+            <h2 id="terms-h"></h2>
+            <p class="terms-sub" id="terms-sub" hidden></p>
+            <dl id="terms"></dl>
+          </div>
+          <section class="kin" id="kin" aria-labelledby="kin-h" hidden></section>
         </div>
         <aside class="pay" id="pay" aria-label="Оплата" aria-live="polite"></aside>
       </div>
@@ -670,6 +703,24 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
     return{number:number,key:contractKey(number),title:c.title||'',signedOn:c.signedOn||(t&&t.signedOn)||null,client:c.client||'',
       iin:iin.length===12?iin:null,fee:Number(c.monthlyFee)||0,debt:Number(c.debt)||0,payments:pays,lastPayment:pays.length?pays[pays.length-1]:null};
   }
+  /* ── итог по клиенту: как viewOf(account, siblings) в lib/cabinet/view.ts ──
+     Клиент платит одной суммой за все договоры, бухгалтерия проводит её
+     на один: по нему переплата, по соседним «долг». Верен только общий
+     итог: плата и сальдо складываются, начало — самый ранний договор,
+     оплаты — все вместе, свежие 12. Номер для Kaspi — договор входа. */
+  function withSiblings(c,sibs){
+    var others=(sibs||[]).filter(function(s){return s&&s.number!==c.number});
+    if(!others.length)return c;
+    var all=[c].concat(others);
+    var sum=function(f){return r2(all.reduce(function(s,a){return s+a[f]},0))};
+    var signedOn=all.every(function(a){return a.signedOn})?all.map(function(a){return a.signedOn}).sort()[0]:null;
+    var pays=[];all.forEach(function(a){a.payments.forEach(function(p){pays.push({date:p.date,amount:p.amount,no:a.number})})});
+    pays.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});pays=pays.slice(0,12).reverse();
+    return{number:c.number,key:c.key,title:c.title,client:c.client,iin:c.iin,signedOn:signedOn,fee:sum('fee'),debt:sum('debt'),
+      payments:pays,lastPayment:pays.length?pays[pays.length-1]:null,self:c,contracts:all};
+  }
+  /* «№Д-1/26, №Д-3/26» — как contractNumbers */
+  function contractNumbers(c){return(c.contracts||[c]).map(function(x){return '№'+x.number}).join(', ')}
 
   /* ── форматы: как в lib/cabinet/format.ts ── */
   var NB=' ';
@@ -791,16 +842,22 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
   function signed(c){return c.signedOn?' от '+dateLong(c.signedOn):''}
   function render(c){
     current=c;var b=billing(c),period=debtPeriod(b);
+    /* own — договор входа; c — итог по всем договорам клиента (или он же) */
+    var own=c.self||c,all=c.contracts||[c],many=all.length>1,more=all.length-1;
     document.title='Договор № '+c.number+' — Личный кабинет «Фаворит Секьюрити»';
     $('crumb-num').textContent='Договор № '+c.number;
     var h=$('h-acc');h.textContent=c.client;h.classList.toggle('long',Math.max.apply(null,c.client.split(' ').map(function(w){return w.length}))>11);
-    $('meta').innerHTML='<p><span class="k">Договор</span><b class="nb">№ '+esc(c.number)+'</b>'+(c.signedOn?' <span class="nb">от '+dateLong(c.signedOn)+'</span>':'')+'</p>'+
+    $('meta').innerHTML='<p><span class="k">'+(many?all.length+' '+plural(all.length,'договор','договора','договоров')+' клиента':'Договор')+'</span><b class="nb">№ '+esc(c.number)+'</b>'+(own.signedOn?' <span class="nb">от '+dateLong(own.signedOn)+'</span>':'')+
+      (many?'<span class="also">и ещё '+more+' '+plural(more,'договор','договора','договоров')+'</span>':'')+'</p>'+
       '<p><span class="k">Исполнитель</span><span class="who">'+esc(ENTITY.name)+'</span></p>';
 
     var noFee=!(c.fee>0);
 
     /* реквизиты договора */
     $('terms-h').textContent='Расчёты на '+dateLong(AS_OF);
+    $('terms-sub').hidden=!many;
+    $('terms-sub').textContent=many?'по всем договорам клиента ('+all.length+')':'';
+    renderKin(c,b);
     var rule=MODE==='advance'?'до '+DUE_DAY+' числа текущего месяца':'до '+DUE_DAY+' числа следующего месяца';
     var ex=MODE==='advance'?'':'Например, '+MON[mnum(b.asOfM-1)]+' оплачивается до '+dateNear(dueOf(b.asOfM-1));
     var debtDd;
@@ -810,11 +867,11 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
     }else debtDd=b.credit>0?'<dd>нет, переплата <b>'+tenge(b.credit)+'</b></dd>':'<dd>нет</dd>';
     var lp=c.lastPayment;
     $('terms').innerHTML=
-      row('Абонентская плата',noFee?'<dd>не указана в учёте</dd>':'<dd><b>'+tenge(c.fee)+'</b> в месяц</dd>')+
+      row('Абонентская плата',noFee?'<dd>не указана в учёте</dd>':'<dd><b>'+tenge(c.fee)+'</b> в месяц'+(many?' за все договоры':'')+'</dd>')+
       row('Срок оплаты','<dd>'+rule+'<span class="rule">'+ex+'</span></dd>')+
       row('Оплачено по','<dd>'+(noFee?'—':b.paidThrough!==null?monthLabel(b.paidThrough)+' включительно':'оплаченных месяцев по договору пока нет')+'</dd>')+
       row('Задолженность',debtDd)+
-      row('Последняя оплата','<dd>'+(lp?'<b>'+tenge(lp.amount)+'</b>, '+dateLong(lp.date):'нет данных')+'</dd>')+
+      row('Последняя оплата','<dd>'+(lp?'<b>'+tenge(lp.amount)+'</b>, '+dateLong(lp.date)+(many&&lp.no?'<span class="rule">проведена по договору № '+esc(lp.no)+'</span>':''):'нет данных')+'</dd>')+
       row('Исполнитель','<dd>'+esc(ENTITY.name)+'</dd>');
 
     /* к оплате */
@@ -829,7 +886,7 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
       else if(b.next.amount>0)cap='за '+monthLabel(b.next.m)+', до '+dateNear(b.next.due);
       else cap=b.credit>0?'переплата '+tenge(b.credit)+' — пойдёт в счёт следующих месяцев':'начислений нет';
     }
-    var payK=b.debt>0?'К оплате':noFee?'К оплате':'Следующий платёж';
+    var payK=(b.debt>0?'К оплате':noFee?'К оплате':'Следующий платёж')+(many?' по всем договорам':'');
     var payBtn=KASPI
       ?'<a class="btn btn-kaspi" href="'+esc(KASPI)+'" target="_blank" rel="noopener">Оплатить в Kaspi.kz</a>'+
        '<p class="kaspi-note">В Kaspi введите сумму <span class="nb">'+tenge(b.payNow)+'</span> и номер договора <span class="nb">'+esc(c.number)+'</span>.</p>'+
@@ -870,7 +927,7 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
     else{var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){ms.classList.add('in');io.disconnect()}},{threshold:.35});io.observe(ms)}
 
     /* перевод */
-    var purpose='Оплата за услуги охраны по договору №'+c.number+(b.debt>0?(period?' за '+period:''):' за '+monthLabel(b.next.m));
+    var purpose='Оплата за услуги охраны '+(many?'по договорам '+contractNumbers(c):'по договору №'+c.number)+(b.debt>0?(period?' за '+period:''):' за '+monthLabel(b.next.m));
     var rows=[['Получатель',ENTITY.name,0],['БИН',ENTITY.bin,1,1],['ИИК',ENTITY.iik,1,1],['Банк',ENTITY.bank,0],['БИК',ENTITY.bik,1,1],['Кбе',ENTITY.kbe,0,1],['КНП',ENTITY.knp,0,1],['Назначение платежа',purpose,1]];
     $('wire').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd'+(r[3]?' class="code"':'')+'>'+esc(r[1]||'—')+'</dd>'+(r[2]?copyBtn(r[1]||'',r[0]):'<span></span>')+'</div>'}).join('');
 
@@ -880,12 +937,26 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
   }
   function row(t,dd){return '<div><dt>'+t+'</dt>'+dd+'</div>'}
 
+  /* ── договоры клиента: из чего сложился итог ── */
+  function renderKin(c,b){
+    var k=$('kin'),all=c.contracts||[];
+    k.hidden=all.length<2;if(k.hidden){k.innerHTML='';return}
+    var saldo=function(d){return d>0?'<span class="s owe"><b>'+tenge(d)+'</b>долг</span>':d<0?'<span class="s"><b>'+tenge(-d)+'</b><em>переплата</em></span>':'<span class="s"><b>0'+NB+'₸</b>без долга</span>'};
+    k.innerHTML='<div class="kin-h"><h2 id="kin-h">Договоры клиента</h2><p>Оплата могла быть проведена на один договор — поэтому считаем по всем вместе.</p></div>'+
+      '<div class="kin-t" role="table" aria-label="Договоры клиента">'+
+      '<div class="kr th" role="row"><span role="columnheader">Договор</span><span role="columnheader">Плата в месяц</span><span role="columnheader">Сальдо по договору</span></div>'+
+      all.map(function(x,i){return '<div class="kr" role="row"><span role="cell"><b class="no">№ '+esc(x.number)+'</b>'+(x.signedOn?'<small>от '+dateLong(x.signedOn)+'</small>':'')+(i===0?'<small class="in">вы вошли по нему</small>':'')+'</span>'+
+        '<span role="cell" class="f">'+(x.fee>0?tenge(x.fee):'—')+'</span><span role="cell">'+saldo(x.debt)+'</span></div>'}).join('')+
+      '<div class="kr tot" role="row"><span role="cell"><b>Итого</b></span><span role="cell" class="f">'+tenge(c.fee)+'</span><span role="cell">'+saldo(c.debt)+'</span></div>'+
+      '</div>';
+  }
+
   /* ══════════ счёт на оплату (как InvoiceSheet) ══════════ */
   function invoice(kind){
     var c=current,b=billing(c),period=debtPeriod(b);
     var yymm=String(myear(b.last)).slice(2)+pad(mnum(b.last)+1);
     var no='ЛК-'+c.key+'-'+yymm;
-    var contract='по договору №'+c.number+signed(c);
+    var contract=c.contracts&&c.contracts.length>1?'по договорам '+contractNumbers(c):'по договору №'+c.number+signed(c);
     var line=kind==='debt'
       ?{no:no+'-Д',d:(period?'Услуги охраны '+contract+' за '+period+' (задолженность)':'Задолженность за услуги охраны '+contract+' на '+dateLong(AS_OF)),u:'усл.',sum:b.debt}
       :{no:no,d:'Услуги охраны '+contract+' за '+monthLabel(b.next.m),u:'мес.',sum:b.next.amount};
@@ -898,7 +969,7 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
       '<h3>Счёт на оплату № '+line.no+' от '+dateLong(AS_OF)+' г.</h3>'+
       '<dl class="parties"><dt>Поставщик:</dt><dd>БИН / ИИН '+esc(E.bin)+', '+esc(E.name)+(E.address?', '+esc(E.address):'')+'</dd>'+
       '<dt>Покупатель:</dt><dd>'+(c.iin?'БИН / ИИН '+c.iin+', ':'')+esc(c.client)+'</dd>'+
-      '<dt>Договор:</dt><dd style="font-weight:400">Договор №'+esc(c.number)+signed(c)+'</dd></dl>'+
+      '<dt>'+(c.contracts&&c.contracts.length>1?'Договоры:':'Договор:')+'</dt><dd style="font-weight:400">'+(c.contracts&&c.contracts.length>1?esc(c.contracts.map(function(x){return 'Договор №'+x.number+signed(x)}).join(', ')):'Договор №'+esc(c.number)+signed(c))+'</dd></dl>'+
       '<div class="tbl-x"><table><thead><tr><th class="c" style="width:32px"><b>№</b></th><th><b>Наименование</b></th><th class="c" style="width:64px"><b>Кол-во</b></th><th class="c" style="width:48px"><b>Ед.</b></th><th class="r" style="width:110px"><b>Цена</b></th><th class="r" style="width:110px"><b>Сумма</b></th></tr></thead>'+
       '<tbody><tr><td class="c">1</td><td>'+esc(line.d)+'</td><td class="c">1</td><td class="c">'+line.u+'</td><td class="r">'+amount2(line.sum)+'</td><td class="r">'+amount2(line.sum)+'</td></tr></tbody></table></div>'+
       '<div class="tot"><span>Итого:</span><span>'+amount2(line.sum)+'</span><span>Без налога (НДС)</span><span>—</span></div>'+
@@ -960,22 +1031,31 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
       if(found.length>1)return{status:200,data:{ok:true,kind:'choose',asOf:D.asOf,contracts:found.map(function(c){
         return{number:c.number,signedOn:c.signedOn,monthlyFee:c.fee,debt:c.debt}})}};
       var c=found[0];
+      /* siblings — остальные договоры того же клиента (тот же ИИН/БИН), как demoSiblings на сервере */
+      var sibs=siblingsOf(D,c).map(function(s){return{number:s.number,title:s.title,signedOn:s.signedOn,monthlyFee:s.fee,debt:s.debt,payments:s.payments}});
       return{status:200,data:{ok:true,kind:'contract',asOf:D.asOf,paymentsSince:D.paymentsSince,entity:D.entity,
-        contract:{number:c.number,title:c.title,signedOn:c.signedOn,client:c.client,iin:c.iin,monthlyFee:c.fee,debt:c.debt,payments:c.payments}}};
+        contract:{number:c.number,title:c.title,signedOn:c.signedOn,client:c.client,iin:c.iin,monthlyFee:c.fee,debt:c.debt,payments:c.payments},siblings:sibs}};
     });
   }
-  /* примеры для проверки из демо: с долгом, без долга, ИИН с несколькими договорами */
+  function siblingsOf(D,c){
+    if(!c.iin)return[];
+    return D.list.filter(function(s){return s.iin===c.iin&&s.number!==c.number}).sort(function(a,b){return a.key<b.key?-1:a.key>b.key?1:0});
+  }
+  /* примеры для проверки из демо: с долгом, без долга, ИИН с несколькими договорами.
+     «С долгом» и «без долга» — у клиентов с одним договором; клиент с несколькими —
+     отдельно (itog): входим по договору, на который бухгалтерия провела переплату. */
   function demoExamples(D){
-    var dolg=null,chisto=null,by={},pair=null;
+    var dolg=null,chisto=null,itog=null,by={},pair=null;
     setCtx({asOf:D.asOf,entity:D.entity});
-    D.list.forEach(function(c){var b=billing(c);
-      if(!dolg&&c.fee>0&&b.state==='overdue'&&!b.carried&&b.owedList.length>1)dolg=c.number;
-      if(!chisto&&c.fee>0&&b.state==='clear'&&!b.credit)chisto=c.number;
+    D.list.forEach(function(c){var b=billing(c),solo=!siblingsOf(D,c).length;
+      if(!dolg&&solo&&c.fee>0&&b.state==='overdue'&&!b.carried&&b.owedList.length>1)dolg=c.number;
+      if(!chisto&&solo&&c.fee>0&&b.state==='clear'&&!b.credit)chisto=c.number;
+      if(!itog&&!solo&&c.debt<0)itog=c.number;
       if(c.iin)(by[c.iin]=by[c.iin]||[]).push(c)});
     var ids=Object.keys(by).filter(function(k){return by[k].length>1});
     ids.sort(function(a,b){function sc(k){return(by[k].length===2?0:10)+(by[k].every(function(c){return c.fee>0})?0:5)}return sc(a)-sc(b)});
     if(ids.length)pair={iin:ids[0],count:by[ids[0]].length};
-    return{dolg:dolg,chisto:chisto,pair:pair};
+    return{dolg:dolg,chisto:chisto,itog:itog,pair:pair};
   }
   var demoOn=null;
   function goDemo(){
@@ -998,7 +1078,7 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
      Что открыть — решает сервер: один договор сразу, несколько — на выбор. */
   var form=$('door'),inNum=$('k-num'),msg=$('k-msg'),go=$('k-go');
   var gate=$('gate'),acc=$('acc'),pick=$('pick'),tryP=$('demo-try');
-  var EX={dolg:null,chisto:null,pair:null},busy=false;
+  var EX={dolg:null,chisto:null,itog:null,pair:null},busy=false;
   var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function say(text,kind){msg.textContent=text;msg.className='msg '+(kind||'')}
   function asIin(raw){var d=String(raw).replace(/[\s-]/g,'');return /^\d{12}$/.test(d)?d:null}
@@ -1009,12 +1089,15 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
     var b=billing(c);
     if(b.state==='overdue')return{cls:'owe',sum:tenge(b.debt),note:b.carried>0||!b.firstUnpaid?'долг, просрочено':'долг, просрочено с '+dateNear(b.firstUnpaid.due)};
     if(b.state==='due')return{cls:'wait',sum:tenge(b.debt),note:'к оплате до '+dateNear(b.firstUnpaid.due)};
-    return{cls:'ok',sum:'Долга нет',note:b.paidThrough!==null?'оплачено по '+monthLabel(b.paidThrough):'оплат пока нет'};
+    return{cls:'ok',sum:'Долга нет',note:b.credit>0?'переплата '+tenge(b.credit):b.paidThrough!==null?'оплачено по '+monthLabel(b.paidThrough):'оплат пока нет'};
   }
   function showPick(list,iin,q){
     var names=list.map(function(c){return c.client}).filter(function(v,i,a){return v&&a.indexOf(v)===i});
     $('pick-h').textContent=names.length===1?names[0]:'Ваши договоры';
-    $('pick-sub').textContent=list.length+' '+plural(list.length,'договор','договора','договоров')+(iin?' · ИИН/БИН '+iinFmt(iin):'');
+    /* по ИИН/БИН — все договоры одного клиента: итог считается по всем вместе, как внутри договора */
+    var net=iin&&names.length<=1?r2(list.reduce(function(s,c){return s+c.debt},0)):null;
+    $('pick-sub').textContent=list.length+' '+plural(list.length,'договор','договора','договоров')+(iin?' · ИИН/БИН '+iinFmt(iin):'')+
+      (net===null?'':' · итог по всем: '+(net>0?'долг '+tenge(net):net<0?'переплата '+tenge(-net):'долга нет'));
     $('pick-list').innerHTML=list.map(function(c,i){var s=summary(c);
       return '<li><button type="button" class="pick-it '+s.cls+'" data-pick="'+i+'">'+
         '<span><b>№ '+esc(c.number)+'</b><span class="d">'+(c.signedOn?'от '+dateLong(c.signedOn):'')+(names.length>1&&c.client?' · '+esc(c.client):'')+'</span></span>'+
@@ -1037,7 +1120,7 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
   }
   function answer(r,q,focus){
     var d=r.data||{};
-    if(d.ok===true&&d.kind==='contract'){var c=norm(d.contract);if(c){setCtx(d);return open(c,focus)}}
+    if(d.ok===true&&d.kind==='contract'){var c=norm(d.contract);if(c){setCtx(d);return open(withSiblings(c,(d.siblings||[]).map(norm).filter(Boolean)),focus)}}
     if(d.ok===true&&d.kind==='choose'){
       var list=(d.contracts||[]).map(norm).filter(Boolean);
       if(list.length){if(d.asOf)AS_OF=d.asOf;return showPick(list,asIin(q),q)}
@@ -1051,7 +1134,7 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
     if(!asIin(raw)&&!contractKey(raw))return bad(inNum,'Введите номер договора, например Д-42/26, или 12 цифр ИИН/БИН.');
     enter(raw,null,true);
   }
-  function aliasOf(c){return EX.dolg&&contractKey(EX.dolg)===c.key?'dolg':EX.chisto&&contractKey(EX.chisto)===c.key?'chisto':null}
+  function aliasOf(c){return EX.dolg&&contractKey(EX.dolg)===c.key?'dolg':EX.chisto&&contractKey(EX.chisto)===c.key?'chisto':EX.itog&&contractKey(EX.itog)===c.key?'itog':null}
   function open(c,focus){
     render(c);gate.hidden=true;acc.hidden=false;
     var q='?demo='+(aliasOf(c)||encodeURIComponent(c.key))+(shot?'&shot':'');
@@ -1087,17 +1170,17 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
     return api('/examples').then(function(r){
       var d=r.data;if(r.status!==200||!('withDebt' in d||'clear' in d))throw new Error('no examples');
       if(srv==='demo')return;
-      srv='live';EX={dolg:d.withDebt?String(d.withDebt):null,chisto:d.clear?String(d.clear):null,pair:null};showExamples();
+      srv='live';EX={dolg:d.withDebt?String(d.withDebt):null,chisto:d.clear?String(d.clear):null,itog:null,pair:null};showExamples();
     }).catch(function(){return goDemo()});
   }
 
-  /* прямые ссылки для показа макета: ?demo=dolg, ?demo=chisto, ?demo=vybor (демо), ?demo=3%2F26.
+  /* прямые ссылки для показа макета: ?demo=dolg, ?demo=chisto, ?demo=itog и ?demo=vybor (демо), ?demo=3%2F26.
      Договор всё равно открывается только через вход на сервере. */
   var m=location.search.match(/demo=([^&]+)/);
   start().then(function(){
     if(!m)return;
     var v=decodeURIComponent(m[1]);
-    var q=v==='dolg'?EX.dolg:v==='chisto'?EX.chisto:v==='vybor'?(EX.pair&&EX.pair.iin):v;
+    var q=v==='dolg'?EX.dolg:v==='chisto'?EX.chisto:v==='itog'?EX.itog:v==='vybor'?(EX.pair&&EX.pair.iin):v;
     if(!q)return;
     inNum.value=q;
     return new Promise(function(ok){
