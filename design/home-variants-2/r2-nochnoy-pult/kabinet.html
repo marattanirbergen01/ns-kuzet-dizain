@@ -811,7 +811,9 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
     if(debt>0) state = carried>0 || (firstUnpaid && AS_OF>firstUnpaid.due) ? 'overdue' : 'due';
     const overdueDays = state==='overdue' && firstUnpaid && carried===0 ? days(firstUnpaid.due,AS_OF) : 0;
     let nextM = debt>0 ? last+1 : last+1+prepaid; if(start!==null) nextM=Math.max(nextM,start);
-    const nextAmt = debt>0 || nextM!==last+1+prepaid ? fee : r2(fee-creditLeft);
+    /* Следующий платёж — полная плата за месяц. Остаток переплаты меньше месяца
+       не вычитаем: он виден в «Задолженности» и учитывается при сверке. */
+    const nextAmt = fee;
     const owedList = [...owed.entries()].sort((a,b)=>a[0]-b[0]).map(([month,amount])=>({month,amount,due:dueOf(month)}));
     /* договорный год для полосы месяцев: 9 прошедших и текущий-следующие, всего 12 */
     const ws = start!==null ? Math.max(start,last-8) : last-8, months=[];
