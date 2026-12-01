@@ -185,6 +185,14 @@ h1,h2,h3,p{margin:0}
 .flag.ok i{background:#fff}
 .flag.ok{margin:0 0 16px}
 .status .risk{margin-top:12px;max-width:38ch;font-size:14px;line-height:1.45;color:rgba(255,255,255,.78)}
+/* шапка договора без денег: имя слева, справка о договоре справа.
+   Сумма, срок и чип статуса — только в карточке «К оплате». */
+.head.solo{grid-template-columns:minmax(0,1fr) auto;gap:32px 64px}
+.facts{display:grid;gap:18px;min-width:min(320px,100%);padding:4px 0 6px 36px;border-left:1px solid rgba(255,255,255,.22)}
+.facts p{font-size:16px;line-height:1.4;color:rgba(255,255,255,.78)}
+.facts .k{display:block;margin-bottom:6px;font-size:13.5px;color:rgba(255,255,255,.62)}
+.facts b{font:700 20px/1.2 var(--display);letter-spacing:-.015em;color:#fff}
+.facts .who{font-size:17px;font-weight:500;color:#fff}
 
 /* ================= ВНУТРИ: светлое тело ================= */
 .body{background:var(--paper);color:var(--black);padding:48px 0 80px}
@@ -216,6 +224,11 @@ h1,h2,h3,p{margin:0}
 .pay .cap{margin-top:12px;font-size:15.5px;color:rgba(255,255,255,.86)}
 .pay .when{margin-top:6px;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.72)}
 .pay .when strong{color:#fff;font-weight:600}
+.pay .flag{margin-top:14px}
+.pay .flag.ok{margin:0 0 14px}
+.pay .thru{margin:0 0 20px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.16);font-size:15.5px;color:rgba(255,255,255,.82)}
+.pay .thru b{display:block;margin:6px 0 2px;font:700 clamp(26px,2.4vw,34px)/1.05 var(--display);letter-spacing:-.03em;color:#fff}
+.pay .risk{margin-top:12px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.78)}
 .pbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s,box-shadow .2s,color .2s}
 .pbtn svg{flex:none}
 .pbtn-kaspi{background:var(--kaspi);color:#fff}
@@ -234,6 +247,39 @@ h1,h2,h3,p{margin:0}
 .pay .more{justify-self:center;background:none;border:0;padding:6px 2px;cursor:pointer;font-size:14.5px;color:rgba(255,255,255,.8);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.35)}
 .pay .more:hover{color:#fff;text-decoration-color:#fff}
 .pay .fine{padding-top:16px;border-top:1px solid rgba(255,255,255,.16);font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.62)}
+
+/* полоса месяцев: двенадцать знаков договорного года в форме щита NS-Kuzet */
+.book{margin-top:24px;padding:30px 36px 28px}
+.book-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--black-2)}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend svg{width:16px;height:19px}
+.months{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.m{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 4px 14px;border-radius:14px}
+.m .mh{display:flex;align-items:baseline;gap:5px;height:20px;font-size:15px;font-weight:600;color:var(--black)}
+.m .mh small{font-size:12px;font-weight:500;color:var(--black-2)}
+.m svg{width:min(72px,78%);height:auto;margin:10px 0 12px;overflow:visible}
+.m .sh-o{fill:none;stroke:var(--g);stroke-width:2.4;stroke-linejoin:round}
+.m .fl{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s var(--ease);transition-delay:calc(var(--i)*70ms + .15s)}
+.months.in .fl{transform:scaleY(1)}
+.m .ck{fill:none;stroke:var(--neon);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .5s var(--ease);transition-delay:calc(var(--i)*70ms + .8s)}
+.months.in .ck{stroke-dashoffset:0}
+.m.paid .fl{fill:var(--g)}
+.m.prepaid .fl{fill:#8FE9C8}
+.m.prepaid .sh-o{stroke:#1E8F6A}
+.m.prepaid .ck{stroke:var(--g)}
+.m.unpaid .sh-o,.m.partial .sh-o{stroke:var(--owe)}
+.m.unpaid .fl,.m.partial .fl.debt{fill:url(#hatch)}
+.m.partial .fl.part{fill:var(--g)}
+.m.upcoming .sh-o{stroke:rgba(12,19,17,.34);stroke-width:1.8;stroke-dasharray:5 5}
+.m .t{font-size:13.5px;line-height:1.3;color:var(--black-2)}
+.m .a{font:600 14px/1.3 var(--display);letter-spacing:-.01em;margin-top:3px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--black)}
+.m.unpaid .t,.m.partial .t,.m.unpaid .a,.m.partial .a{color:var(--owe)}
+.m.upcoming .a{color:var(--black-2);font-weight:500}
+.m.now{background:var(--paper);box-shadow:inset 0 3px 0 var(--g)}
+.m.now .mh::after{content:"сейчас";margin-left:2px;font-size:12px;font-weight:600;color:var(--g)}
+.m.now.upcoming .sh-o{stroke:var(--g);stroke-width:2.6}
+.shot .months *{transition:none!important}
 
 /* выбор договора после входа по ИИН/БИН */
 .pick{padding:30px 20px 14px}
@@ -325,17 +371,21 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important}
+  .months .fl,.months .ck{transition-delay:0s!important}
 }
 
 /* ---------- адаптив ---------- */
 @media (max-width:1180px){
   .nav{display:none}
   .burger{display:inline-flex}
+  .months{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:10px}
 }
 @media (max-width:980px){
   .login-in{grid-template-columns:1fr;row-gap:48px;padding-top:108px}
   .head,.acc-grid,.wire-in{grid-template-columns:1fr}
   .status{border-left:0;border-top:1px solid rgba(255,255,255,.22);padding:24px 0 0}
+  .head.solo{grid-template-columns:1fr;gap:28px}
+  .facts{display:flex;flex-wrap:wrap;gap:18px 56px;border-left:0;border-top:1px solid rgba(255,255,255,.22);padding:24px 0 0}
   .pay{position:relative;top:0;order:-1}
   .prow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
   .prow .fee{display:none}
@@ -367,6 +417,19 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
   .acc-name{font-size:clamp(30px,9vw,38px)}
   .acc-name.long{font-size:clamp(24px,7vw,30px)}
   .meta{flex-direction:column;font-size:15.5px}
+  .head.solo{gap:22px}
+  .facts{flex-direction:column;gap:16px;padding-top:20px}
+  .facts b{font-size:18px}
+  .facts .who{font-size:16px}
+  .book{padding:24px 12px 18px}
+  .book-h{padding:0 8px}
+  .months{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;row-gap:8px;margin-top:20px}
+  .m{padding:12px 2px 10px;border-radius:12px}
+  .m .mh{font-size:14px}
+  .m.now .mh::after{display:none}
+  .m svg{width:58%;margin:8px 0 10px}
+  .m .t{font-size:12px}
+  .m .a{font-size:12.5px}
   .status .n{font-size:46px}
   .status .n.word{font-size:34px}
   .body{padding:20px 0 64px}
@@ -403,6 +466,14 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
 </style>
 </head>
 <body>
+<!-- общий узор для долга: красная штриховка -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#FDECEA"/><rect width="3.4" height="9" fill="#B42318"/>
+    </pattern>
+  </defs>
+</svg>
 <a class="skip" href="#main">Перейти к содержанию</a>
 
 <header class="hdr" id="hdr">
@@ -515,12 +586,9 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
     <img class="band-mark" src="img/logo-night.png" width="240" height="184" alt="" aria-hidden="true">
     <div class="wrap">
       <p class="crumbs rv" id="crumbs"></p>
-      <div class="head">
-        <div>
-          <h1 class="acc-name rv" id="accName" tabindex="-1" style="--d:.06s"></h1>
-          <p class="meta rv" id="accMeta" style="--d:.14s"></p>
-        </div>
-        <div class="status rv" id="status" style="--d:.22s" aria-live="polite"></div>
+      <div class="head solo">
+        <h1 class="acc-name rv" id="accName" tabindex="-1" style="--d:.06s"></h1>
+        <div class="facts rv" id="accMeta" style="--d:.14s"></div>
       </div>
     </div>
   </section>
@@ -535,8 +603,20 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
           </div>
           <div class="card pays rv" id="pays" style="--d:.36s"></div>
         </div>
-        <aside class="pay rv" id="pay" style="--d:.32s" aria-label="Оплата"></aside>
+        <aside class="pay rv" id="pay" style="--d:.32s" aria-label="Оплата" aria-live="polite"></aside>
       </div>
+
+      <figure class="card book rv" id="book" aria-labelledby="book-h" style="--d:.4s;margin-inline:0;margin-bottom:0">
+        <figcaption class="book-h">
+          <div><h2 id="book-h">Помесячно</h2><p class="sub" id="bookSub"></p></div>
+          <ul class="legend">
+            <li><svg viewBox="0 0 100 118" aria-hidden="true"><path d="M8,17 Q8,10 15,9 Q50,1 85,9 Q92,10 92,17 L91,63 Q90,72 83,80 L56,111 Q50,117 44,111 L17,80 Q10,72 9,63 Z" fill="#014C44"/></svg>оплачен</li>
+            <li><svg viewBox="0 0 100 118" aria-hidden="true"><path d="M8,17 Q8,10 15,9 Q50,1 85,9 Q92,10 92,17 L91,63 Q90,72 83,80 L56,111 Q50,117 44,111 L17,80 Q10,72 9,63 Z" fill="url(#hatch)" stroke="#B42318" stroke-width="6"/></svg>долг</li>
+            <li><svg viewBox="0 0 100 118" aria-hidden="true"><path d="M8,17 Q8,10 15,9 Q50,1 85,9 Q92,10 92,17 L91,63 Q90,72 83,80 L56,111 Q50,117 44,111 L17,80 Q10,72 9,63 Z" fill="none" stroke="rgba(12,19,17,.45)" stroke-width="6" stroke-dasharray="12 10"/></svg>предстоит</li>
+          </ul>
+        </figcaption>
+        <ol class="months" id="months"></ol>
+      </figure>
     </div>
   </section>
 
@@ -630,6 +710,7 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
   const amount2 = n => n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/\s/g,NB);
   const MONTHS=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
   const MONTHS_G=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const MONTHS_S=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
   const yearOf = m => Math.floor(m/12), mnum = m => ((m%12)+12)%12;
   const monthOf = iso => { const [y,m]=iso.split('-').map(Number); return y*12+(m-1); };
   const monthLabel = m => `${MONTHS[mnum(m)]} ${yearOf(m)}`;
@@ -688,8 +769,15 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
     let nextM = debt>0 ? last+1 : last+1+prepaid; if(start!==null) nextM=Math.max(nextM,start);
     const nextAmt = debt>0 || nextM!==last+1+prepaid ? fee : r2(fee-creditLeft);
     const owedList = [...owed.entries()].sort((a,b)=>a[0]-b[0]).map(([month,amount])=>({month,amount,due:dueOf(month)}));
+    /* договорный год для полосы месяцев: 9 прошедших и текущий-следующие, всего 12 */
+    const ws = start!==null ? Math.max(start,last-8) : last-8, months=[];
+    for(let k=ws;k<ws+12;k++){
+      if(k<=last){ const o=owed.get(k)||0; months.push({m:k,st:o===0?'paid':o<fee?'partial':'unpaid',owed:o,due:dueOf(k)}); }
+      else if(debt<=0 && k<=last+prepaid) months.push({m:k,st:'prepaid',owed:0,due:dueOf(k)});
+      else months.push({m:k,st:'upcoming',owed:k===nextM?nextAmt:fee,due:dueOf(k)});
+    }
     return {state,debt:Math.max(0,debt),credit,lastCharged:last,paidThrough,firstUnpaid,overdueDays,carriedOver:carried,owedList,
-      next:{month:nextM,due:dueOf(nextM),amount:nextAmt},payNow:debt>0?debt:nextAmt};
+      next:{month:nextM,due:dueOf(nextM),amount:nextAmt},payNow:debt>0?debt:nextAmt,months,asM,fee};
   }
   const SUSPEND = 30;
   const risk = b => b.state==='overdue' && b.owedList.length>0 && (b.carriedOver>0 || b.overdueDays>SUSPEND);
@@ -984,23 +1072,10 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
     $('#crumbs').innerHTML=`<a href="index.html">Главная</a>${CHEV}<button type="button" data-logout>Личный кабинет</button>${CHEV}`+
       (siblings.length>1?`<button type="button" id="toPick">${new Set(siblings.map(x=>x.client)).size===1?'Договоры '+esc(c.client):'Выбор договора'}</button>${CHEV}`:'')+`<span>Договор № ${esc(c.number)}</span>`;
     const h=$('#accName'); h.textContent=c.client||`Договор № ${c.number}`; h.classList.toggle('long', Math.max(...(c.client||c.number).split(/\s+/).map(w=>w.length))>11);
-    $('#accMeta').innerHTML=`<span>Договор <b class="nowrap">№ ${esc(c.number)}</b>${c.signedOn?` от ${dateLong(c.signedOn)}`:''}</span><span>Исполнитель — ${esc(ENT.name)}</span>`;
+    $('#accMeta').innerHTML=`<p><span class="k">Договор</span><b class="nowrap">№ ${esc(c.number)}</b>${c.signedOn?` <span class="nowrap">от ${dateLong(c.signedOn)}</span>`:''}</p>`+
+      `<p><span class="k">Исполнитель</span><span class="who">${esc(ENT.name)}</span></p>`;
 
-    // титул: главный ответ одной цифрой и срок
-    const st=$('#status');
     const noFee=c.fee<=0;
-    if(b.state==='clear' && noFee){
-      st.innerHTML=`<p class="flag ok"><i aria-hidden="true"></i>Задолженности нет</p>`+(b.credit>0
-        ? `<p class="k">Переплата</p><p class="n num">${num(b.credit)}<small>₸</small></p><p class="s">Абонентская плата в учёте не указана — уточните на 1456.</p>`
-        : `<p class="k">Абонентская плата</p><p class="n word">не указана</p><p class="s">в учёте бухгалтерии. Уточните на 1456.</p>`);
-    } else if(b.state==='clear'){
-      st.innerHTML=`<p class="flag ok"><i aria-hidden="true"></i>Задолженности нет</p><p class="k">Оплачено по</p><p class="n word">${b.paidThrough!==null?monthLabel(b.paidThrough):'—'}</p>`+
-        `<p class="s">включительно. Следующий платёж — <span class="nowrap">${tenge(b.next.amount)}</span> <span class="nowrap">до ${dateLong(b.next.due)}</span></p>`;
-    } else {
-      st.innerHTML=`<p class="k">${b.state==='due'?`К оплате до ${dateDM(b.firstUnpaid.due)}`:'Задолженность'}</p><p class="n num">${num(b.debt)}<small>₸</small></p>`+
-        (period?`<p class="s">за ${period}</p>`:'')+flag(b)+
-        (risk(b)?`<p class="risk">По условиям договора при просрочке более ${SUSPEND} дней охрана объекта может быть приостановлена.</p>`:'');
-    }
 
     // расчёты
     $('#rowsT').textContent=`Расчёты на ${dateLong(AS_OF)}`;
@@ -1022,9 +1097,20 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
     // оплата
     const nothing = b.payNow<=0;
     const cap = b.debt>0 ? (period?`задолженность за ${period}`:'задолженность по договору') : nothing ? 'сейчас платить нечего' : `за ${monthLabel(b.next.month)}`;
-    const when = b.debt>0 ? dueText(b).replace(/^./,s=>s.toUpperCase()) : nothing ? (b.credit>0?`На договоре переплата ${tenge(b.credit)}`:'') : `Срок до ${dateLong(b.next.due)}`;
+    /* сумма, срок и чип статуса — только здесь, в шапке договора их нет */
+    let when, lead='', chip='';
+    if(b.debt>0){
+      when='';
+      chip=flag(b)+(risk(b)?`<p class="risk">По условиям договора при просрочке более ${SUSPEND} дней охрана объекта может быть приостановлена.</p>`:'');
+    } else {
+      lead=`<p class="flag ok"><i aria-hidden="true"></i>Задолженности нет</p>`+(noFee?'':
+        `<p class="thru">${b.paidThrough!==null?`Оплачено по<b>${monthLabel(b.paidThrough)}</b>включительно`:'Оплаченных месяцев по договору пока нет'}</p>`);
+      when = noFee ? `${b.credit>0?`На договоре переплата ${tenge(b.credit)}. `:''}Абонентская плата в учёте не указана — уточните на 1456.`
+        : nothing ? (b.credit>0?`На договоре переплата ${tenge(b.credit)}`:'') : `Срок до ${dateLong(b.next.due)}`;
+    }
+    const payK = b.debt>0||noFee ? 'К оплате' : 'Следующий платёж';
     $('#pay').innerHTML=`
-      <div><p class="k">К оплате</p><p class="sum num">${num(b.payNow)}<small>₸</small></p><p class="cap">${cap}</p><p class="when">${when}</p></div>
+      <div>${lead}<p class="k">${payK}</p><p class="sum num">${num(b.payNow)}<small>₸</small></p><p class="cap">${cap}</p>${when?`<p class="when">${when}</p>`:''}${chip}</div>
       ${nothing?'':`<a class="pbtn pbtn-kaspi" href="#" id="kaspi" aria-controls="kaspiNote" aria-expanded="false">Оплатить в Kaspi.kz</a>
       <p class="kaspi-note" id="kaspiNote" hidden>Это макет: в рабочем кабинете кнопка откроет оплату Kaspi для ${esc(ENT.name)}. Введите там сумму <b class="nowrap">${tenge(b.payNow)}</b> и номер договора.</p>`}
       <div class="cnum"><div><span>Номер договора</span><b>${esc(c.number)}</b></div>${copyBtn(c.number,'номер договора')}</div>
@@ -1037,6 +1123,8 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
       <p class="fine">Оплата появится в кабинете, когда бухгалтерия проведёт её в учёте.</p>`;
     if(!nothing) $('#kaspi').addEventListener('click',ev=>{ ev.preventDefault(); const n=$('#kaspiNote'), o=n.hidden; n.hidden=!o; ev.currentTarget.setAttribute('aria-expanded',o); });
 
+    renderMonths(c,b,noFee);
+
     $('#dataNote').textContent=`Данные бухгалтерии ${ENT.name} на ${dateLong(AS_OF)}.${mode==='demo'?' Демо-режим: сервер недоступен.':''}`;
 
     // перевод по реквизитам
@@ -1048,6 +1136,44 @@ button.prow:hover .go{background:var(--g);color:#fff;box-shadow:none}
     show('in','?n='+encodeURIComponent(c.key));
     const tp=$('#toPick'); if(tp) tp.addEventListener('click',()=>openPick(siblings,{iin,query,ctx:pickCtx,focus:true}));
     if(focus) $('#accName').focus({preventScroll:true});
+  }
+
+  /* ---------- полоса месяцев (как в r1, знак — щит NS-Kuzet) ---------- */
+  const SH='M8,17 Q8,10 15,9 Q50,1 85,9 Q92,10 92,17 L91,63 Q90,72 83,80 L56,111 Q50,117 44,111 L17,80 Q10,72 9,63 Z';
+  function shield(cell,i,fee){
+    const id='c'+i; let fill='';
+    if(cell.st==='paid'||cell.st==='prepaid'||cell.st==='unpaid') fill=`<rect class="fl" x="0" y="0" width="100" height="118" clip-path="url(#${id})"/>`;
+    if(cell.st==='partial'){ const share=Math.max(0,1-cell.owed/fee), h=(118*share).toFixed(1);
+      fill=`<rect class="fl debt" x="0" y="0" width="100" height="118" clip-path="url(#${id})"/><rect class="fl part" x="0" y="${118-h}" width="100" height="${h}" clip-path="url(#${id})"/>`; }
+    const ck=(cell.st==='paid'||cell.st==='prepaid')?'<path class="ck" d="M32 57 l12 12 24-26"/>':'';
+    return `<svg viewBox="0 0 100 118" aria-hidden="true"><defs><clipPath id="${id}"><path d="${SH}"/></clipPath></defs>${fill}<path class="sh-o" d="${SH}"/>${ck}</svg>`;
+  }
+  let monthsIO=null;
+  function renderMonths(c,b,noFee){
+    const book=$('#book'); book.hidden=noFee;
+    if(noFee) return;
+    const f=b.months[0].m, l=b.months[b.months.length-1].m;
+    $('#bookSub').textContent=`Договорный год: ${monthRange(f,l)}. Каждый месяц оплачивается до ${ENT.dueDay} числа ${ENT.mode==='advance'?'того же месяца':'следующего'}.`;
+    const ST={paid:'Оплачен',prepaid:'Оплачен вперёд'};
+    const ms=$('#months');
+    ms.innerHTML=b.months.map((cell,i)=>{
+      const now=cell.m===b.asM, owes=cell.st==='unpaid'||cell.st==='partial', up=cell.st==='upcoming', late=owes&&AS_OF>cell.due;
+      const dp=cell.due.split('-').map(Number), dShort=dp[2]+NB+MONTHS_S[dp[1]-1];
+      const text=owes?(late?'просрочен с '+dShort:'оплатить до '+dShort):up?'до '+dShort:ST[cell.st];
+      const showYear=i===0||mnum(cell.m)===0;
+      const aria=monthLabel(cell.m)+(now?' (текущий месяц)':'')+': '+
+        (owes?(cell.st==='partial'?'не доплачен':'не оплачен')+', '+(late?'срок был до ':'срок до ')+dateLong(cell.due):up?'оплатить до '+dateLong(cell.due):text.toLowerCase())+
+        (owes||up?', '+tenge(cell.owed):'');
+      return `<li class="m ${cell.st}${now?' now':''}" style="--i:${i}" aria-label="${aria}">`+
+        `<span class="mh" aria-hidden="true">${MONTHS_S[mnum(cell.m)]}${showYear?`<small>${yearOf(cell.m)}</small>`:''}</span>`+
+        shield(cell,i,c.fee)+
+        `<span class="t" aria-hidden="true">${text}</span>`+
+        (owes||up?`<span class="a" aria-hidden="true">${tenge(cell.owed)}</span>`:'')+'</li>';
+    }).join('');
+    ms.classList.remove('in');
+    if(monthsIO){ monthsIO.disconnect(); monthsIO=null; }
+    if(reduce||isShot||!('IntersectionObserver' in window)) ms.classList.add('in');
+    else { monthsIO=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ ms.classList.add('in'); monthsIO.disconnect(); monthsIO=null; } },{threshold:.35}); monthsIO.observe(ms); }
   }
 
   function logout(){

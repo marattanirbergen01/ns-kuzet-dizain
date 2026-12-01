@@ -178,19 +178,17 @@ h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:700;letter-spacing:-.
 .crumbs a{color:rgba(242,242,234,.78);text-decoration:none}
 .crumbs a:hover{color:var(--milk);text-decoration:underline;text-underline-offset:4px}
 .crumbs svg{width:14px;height:14px;opacity:.5}
-.acc-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:56px;align-items:end;padding:34px 0 56px}
+.acc-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end;padding:30px 0 52px}
 .acc-head h1{font-size:clamp(40px,4.6vw,68px);overflow-wrap:anywhere;line-height:1;letter-spacing:-.035em;font-weight:800;animation:fade .9s var(--ease) both}
 .acc-head h1:focus{outline:none}
 .acc-head h1.long{font-size:clamp(30px,3.7vw,54px);line-height:1.04}
-.meta{margin:20px 0 0;display:flex;flex-wrap:wrap;gap:6px 28px;font-size:17px;color:rgba(242,242,234,.72);animation:fade .9s .12s var(--ease) both}
-.meta b{color:var(--milk);font-weight:600}
+/* справка о договоре — колонка справа, без денег: суммы и сроки в карточке «К оплате» */
+.meta{margin:0;display:grid;gap:18px;min-width:min(320px,100%);padding:4px 0 6px 36px;border-left:1px solid var(--line-d);animation:fade .9s .12s var(--ease) both}
+.meta p{margin:0;font-size:16px;line-height:1.4;color:rgba(242,242,234,.74)}
+.meta .k{display:block;margin-bottom:6px;font-size:13.5px;color:rgba(242,242,234,.55)}
+.meta b{font:700 20px/1.2 var(--f-display);letter-spacing:-.015em;color:var(--milk)}
+.meta .who{font-size:17px;color:var(--milk);font-weight:500}
 
-.status{padding:4px 0 6px 36px;border-left:1px solid var(--line-d);animation:fade .9s .2s var(--ease) both}
-.status .k{margin:0;font-size:15px;color:rgba(242,242,234,.66)}
-.status .n{margin:8px 0 0;font:800 clamp(44px,4.6vw,68px)/1 var(--f-display);letter-spacing:-.045em;color:var(--milk);white-space:nowrap}
-.status .n small{font:500 .42em/1 var(--f-text);letter-spacing:0;color:var(--gold);margin-left:8px}
-.status .n.word{font-size:clamp(34px,3.4vw,50px);letter-spacing:-.035em;color:var(--gold)}
-.status .s{margin:12px 0 0;font-size:15.5px;line-height:1.45;color:rgba(242,242,234,.74)}
 .flag{display:inline-flex;align-items:center;gap:10px;margin:16px 0 0;padding:8px 16px 8px 13px;border-radius:999px;font-size:15px;font-weight:600}
 .flag i{width:9px;height:9px;border-radius:50%;flex:none}
 .flag.alarm{background:rgba(255,90,78,.12);color:#ffb0a9;border:1px solid rgba(255,90,78,.5)}
@@ -221,8 +219,10 @@ h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:700;letter-spacing:-.
 .pay .sum{margin:8px 0 0;font:800 clamp(48px,4.4vw,66px)/1 var(--f-display);letter-spacing:-.045em;white-space:nowrap}
 .pay .sum small{font:500 .4em/1 var(--f-text);letter-spacing:0;color:var(--gold);margin-left:8px}
 .pay .cap{margin:12px 0 0;font-size:15.5px;color:rgba(242,242,234,.74)}
-.pay .cap b{display:block;margin-top:4px;font-weight:600;color:#ffb0a9}
-.pay .cap b.wait{color:var(--gold-hi)}
+.pay .flag{margin:14px 0 0}
+.pay .flag.ok{margin:0 0 14px}
+.pay .thru{margin:0 0 22px;padding-bottom:22px;border-bottom:1px solid var(--line-d);font-size:15.5px;color:rgba(242,242,234,.8)}
+.pay .thru b{display:block;margin-top:6px;font:700 clamp(26px,2.4vw,34px)/1.05 var(--f-display);letter-spacing:-.03em;color:var(--gold)}
 .pay .btn{width:100%}
 .pay .kaspi-note{margin:-8px 0 0;padding:14px 16px;border-radius:14px;background:rgba(242,242,234,.07);font-size:14px;line-height:1.5;color:rgba(242,242,234,.82)}
 .cnum{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border-radius:18px;background:rgba(3,33,26,.55);box-shadow:inset 0 0 0 1px var(--line-d)}
@@ -350,8 +350,8 @@ h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:700;letter-spacing:-.
   .nav.open{display:flex;position:fixed;inset:84px 0 auto;flex-direction:column;padding:16px var(--gut) 28px;background:rgba(3,33,26,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line-d)}
   .nav.open a{font-size:19px;padding:14px 4px}
   .gate-in{grid-template-columns:1fr}
-  .acc-head{grid-template-columns:1fr;gap:32px}
-  .status{border-left:0;padding:28px 0 0;border-top:1px solid var(--line-d)}
+  .acc-head{grid-template-columns:1fr;gap:28px}
+  .meta{display:flex;flex-wrap:wrap;gap:18px 56px;border-left:0;padding:24px 0 0;border-top:1px solid var(--line-d)}
   .acc-grid{grid-template-columns:1fr}
   .pay{position:relative;top:0}
   .wire-in{grid-template-columns:1fr;gap:36px}
@@ -380,10 +380,11 @@ h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:700;letter-spacing:-.
   .inside{margin-top:8px}
 
   .acc-top{padding-top:92px}
-  .acc-head{padding:22px 0 40px}
+  .acc-head{padding:20px 0 36px;gap:24px}
   .acc-head h1{font-size:38px}
-  .meta{font-size:15.5px;flex-direction:column}
-  .status{padding-top:24px}
+  .meta{flex-direction:column;gap:16px;padding-top:20px}
+  .meta b{font-size:18px}
+  .meta .who{font-size:16px}
   .acc-body{padding:20px 0 72px}
   .acc-grid{gap:20px}
   .pay{order:-1;padding:26px 22px;border-radius:22px}
@@ -520,11 +521,8 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
     <div class="wrap">
       <p class="crumbs"><a href="kabinet.html" id="crumb-out">Личный кабинет</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span id="crumb-num"></span></p>
       <div class="acc-head">
-        <div>
-          <h1 id="h-acc" tabindex="-1"></h1>
-          <p class="meta" id="meta"></p>
-        </div>
-        <div class="status" id="status" aria-live="polite"></div>
+        <h1 id="h-acc" tabindex="-1"></h1>
+        <div class="meta" id="meta"></div>
       </div>
     </div>
   </section>
@@ -536,7 +534,7 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
           <h2 id="terms-h"></h2>
           <dl id="terms"></dl>
         </div>
-        <aside class="pay" id="pay" aria-label="Оплата"></aside>
+        <aside class="pay" id="pay" aria-label="Оплата" aria-live="polite"></aside>
       </div>
 
       <figure class="book" aria-labelledby="book-h" style="margin-inline:0;margin-bottom:0">
@@ -796,26 +794,10 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
     document.title='Договор № '+c.number+' — Личный кабинет «Фаворит Секьюрити»';
     $('crumb-num').textContent='Договор № '+c.number;
     var h=$('h-acc');h.textContent=c.client;h.classList.toggle('long',Math.max.apply(null,c.client.split(' ').map(function(w){return w.length}))>11);
-    $('meta').innerHTML='<span>Договор <b class="nb">№ '+esc(c.number)+'</b>'+signed(c)+'</span><span>Исполнитель — '+esc(ENTITY.name)+'</span>';
+    $('meta').innerHTML='<p><span class="k">Договор</span><b class="nb">№ '+esc(c.number)+'</b>'+(c.signedOn?' <span class="nb">от '+dateLong(c.signedOn)+'</span>':'')+'</p>'+
+      '<p><span class="k">Исполнитель</span><span class="who">'+esc(ENTITY.name)+'</span></p>';
 
-    /* титул: главный ответ одной цифрой и дата срока рядом */
-    var st,noFee=!(c.fee>0);
-    if(noFee){
-      st=b.debt>0
-        ?'<p class="k">Задолженность</p><p class="n tnum">'+num(b.debt)+'<small>₸</small></p><p class="s">по данным бухгалтерии</p><p class="flag alarm"><i aria-hidden="true"></i>Срок по месяцам не разложить: плата не указана в учёте</p>'
-        :'<p class="flag ok"><i aria-hidden="true"></i>Задолженности нет</p>'+(b.credit>0?'<p class="k">Переплата</p><p class="n tnum">'+num(b.credit)+'<small>₸</small></p>':'<p class="k">Абонентская плата</p><p class="n word">не указана</p>')+'<p class="s">Сумму в месяц уточните в бухгалтерии или по 1456</p>';
-    }else if(b.state==='clear'){
-      st='<p class="flag ok"><i aria-hidden="true"></i>Задолженности нет</p>'+
-         '<p class="k">Оплачено по</p><p class="n word">'+(b.paidThrough!==null?monthLabel(b.paidThrough):'—')+'</p>'+
-         '<p class="s">включительно. Следующий платёж — <span class="nb">'+tenge(b.next.amount)+'</span> за '+MON[mnum(b.next.m)]+' <span class="nb">до '+dateNear(b.next.due)+'</span></p>';
-    }else{
-      var over=b.state==='overdue';
-      st='<p class="k">'+(over?'Задолженность':'К оплате')+'</p>'+
-         '<p class="n tnum">'+num(b.debt)+'<small>₸</small></p>'+
-         '<p class="s">'+(period?'за '+period:'включая остаток прошлых периодов')+'</p>'+
-         '<p class="flag '+(over?'alarm':'wait')+'"><i aria-hidden="true"></i>'+(over?overdueText(b):dueText(b))+'</p>';
-    }
-    $('status').innerHTML=st;
+    var noFee=!(c.fee>0);
 
     /* реквизиты договора */
     $('terms-h').textContent='Расчёты на '+dateLong(AS_OF);
@@ -836,18 +818,25 @@ html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!importan
       row('Исполнитель','<dd>'+esc(ENTITY.name)+'</dd>');
 
     /* к оплате */
-    var cap;
-    if(b.debt>0&&noFee)cap='задолженность по договору';
-    else if(b.debt>0)cap=(period?'задолженность за '+period:'задолженность по договору')+'<b'+(b.state==='overdue'?'':' class="wait"')+'>'+(b.state==='overdue'?overdueText(b):dueText(b))+'</b>';
-    else if(b.next.amount>0)cap='за '+monthLabel(b.next.m)+', до '+dateNear(b.next.due);
-    else cap=b.credit>0?'переплата '+tenge(b.credit)+' — пойдёт в счёт следующих месяцев':'начислений нет';
+    /* сумма, срок и чип статуса — только здесь, в шапке договора их нет */
+    var cap,lead='',chip='',over=b.state==='overdue';
+    if(b.debt>0&&noFee){cap='задолженность по договору';chip='<p class="flag alarm"><i aria-hidden="true"></i>Срок по месяцам не разложить: плата не указана в учёте</p>'}
+    else if(b.debt>0){cap=period?'задолженность за '+period:'задолженность по договору';chip='<p class="flag '+(over?'alarm':'wait')+'"><i aria-hidden="true"></i>'+(over?overdueText(b):dueText(b))+'</p>'}
+    else{
+      lead='<p class="flag ok"><i aria-hidden="true"></i>Задолженности нет</p>'+(noFee?'':
+        '<p class="thru">'+(b.paidThrough!==null?'Оплачено по<b>'+monthLabel(b.paidThrough)+'</b>включительно':'Оплаченных месяцев по договору пока нет')+'</p>');
+      if(noFee)cap=(b.credit>0?'переплата '+tenge(b.credit):'начислений нет')+'. Абонентская плата в учёте не указана — уточните на 1456';
+      else if(b.next.amount>0)cap='за '+monthLabel(b.next.m)+', до '+dateNear(b.next.due);
+      else cap=b.credit>0?'переплата '+tenge(b.credit)+' — пойдёт в счёт следующих месяцев':'начислений нет';
+    }
+    var payK=b.debt>0?'К оплате':noFee?'К оплате':'Следующий платёж';
     var payBtn=KASPI
       ?'<a class="btn btn-kaspi" href="'+esc(KASPI)+'" target="_blank" rel="noopener">Оплатить в Kaspi.kz</a>'
       :'<button class="btn btn-kaspi" type="button" id="kaspi" aria-expanded="false" aria-controls="kaspi-note">Оплатить в Kaspi.kz</button>'+
        '<p class="kaspi-note" id="kaspi-note" hidden>В демо оплата не проводится. На сайте кнопка откроет Kaspi с суммой <span class="nb">'+tenge(b.payNow)+'</span> и номером договора <span class="nb">'+esc(c.number)+'</span>.</p>';
     var canInvoice=b.debt>0||b.next.amount>0;
     $('pay').innerHTML=
-      '<div><p class="k">К оплате</p><p class="sum tnum">'+num(b.payNow)+'<small>₸</small></p><p class="cap">'+cap+'</p></div>'+
+      '<div>'+lead+'<p class="k">'+payK+'</p><p class="sum tnum">'+num(b.payNow)+'<small>₸</small></p><p class="cap">'+cap+'</p>'+chip+'</div>'+
       payBtn+
       '<div class="cnum"><div><span>Номер договора</span><b>'+esc(c.number)+'</b></div>'+copyBtn(c.number,'номер договора')+'</div>'+
       (canInvoice?'<div class="alt"><button class="btn btn-ghost" type="button" data-invoice="'+(b.debt>0?'debt':'next')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Счёт на оплату</button>'+
