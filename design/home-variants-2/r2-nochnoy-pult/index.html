@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Охрана с выездом ГБР от 7 000 ₸/мес — NS-Kuzet</title>
+<meta name="description" content="Охранная сигнализация с выездом группы быстрого реагирования в девяти городах Казахстана. Монтаж за один день, оборудование бесплатно. Дежурная часть 1456.">
+<meta property="og:title" content="NS-Kuzet — пульт на связи, экипаж в пути">
+<meta property="og:description" content="Охрана квартиры, дома и бизнеса с выездом ГБР. От 7 000 ₸ в месяц, звонок на 1456 бесплатный.">
+<meta property="og:image" content="img/hero-night.jpg">
+<meta name="theme-color" content="#03110D">
+<link rel="icon" href="img/logo-night.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-night.jpg">
+<script>window.__errs=[];window.addEventListener('error',e=>window.__errs.push(String(e.message)));document.documentElement.classList.add('js')</script>
+<style>
+/* ============================================================
+   «Ночной пульт» — главная NS-Kuzet, вариант второго раунда.
+   Тёмное поле с зелёным оттенком бренда, фирменный зелёный
+   работает как свечение пульта, золото — только точками.
+   ============================================================ */
+:root{
+  --night:#03110D;      /* фон страницы: ночь с оттенком бренда */
+  --night-2:#061A14;    /* второй план разделов */
+  --panel:#0A251C;      /* поверхности: карточки, поля */
+  --panel-2:#0E2F24;
+  --line:rgba(170,230,205,.13);
+  --line-2:rgba(170,230,205,.24);
+  --brand:#014C44;      /* зелёный логотипа */
+  --neon:#34E3A9;       /* тот же зелёный, светящийся */
+  --neon-ink:#022519;   /* текст на неоне */
+  --gold:#D6B25E;       /* точечно: лицензия, акция, кавычки */
+  --ink:#EDF4F0;
+  --ink-2:#B9CBC3;
+  --ink-3:#8DA59B;
+  --alarm:#FF5B4D;      /* семантика тревоги, не бренд */
+  --display:'Unbounded',system-ui,sans-serif;
+  --text:'Onest',system-ui,sans-serif;
+  --wrap:1320px;
+  --gut:clamp(20px,4vw,56px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--neon);color:var(--neon-ink);padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.nowrap{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- кнопки ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .3s var(--ease),background-color .25s,border-color .25s,color .25s;white-space:nowrap}
+.btn svg{flex:none}
+.btn-neon{background:var(--neon);color:var(--neon-ink);box-shadow:0 0 0 0 rgba(52,227,169,0),0 10px 40px -10px rgba(52,227,169,.65)}
+.btn-neon:hover{transform:translateY(-2px);box-shadow:0 0 0 6px rgba(52,227,169,.14),0 16px 50px -10px rgba(52,227,169,.8)}
+.btn-ghost{border-color:var(--line-2);color:var(--ink);background:rgba(10,37,28,.4);backdrop-filter:blur(6px)}
+.btn-ghost:hover{border-color:var(--neon);color:#fff}
+.btn:active{transform:translateY(0) scale(.98)}
+
+/* ---------- шапка ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background-color .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+.hdr.scrolled{background:rgba(3,17,13,.82);backdrop-filter:blur(14px) saturate(1.3);border-color:var(--line)}
+.hdr-in{display:flex;align-items:center;gap:28px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand img{width:52px;height:auto}
+.brand b{display:block;font:700 15px/1 var(--display);letter-spacing:.01em}
+.brand small{display:block;font-size:12px;color:var(--ink-3);margin-top:5px}
+.nav{display:flex;gap:22px;margin-left:4px}
+.nav a{font-size:15px;color:var(--ink-2);text-decoration:none;padding:6px 0;position:relative;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--neon);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:22px}
+.city{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink-2);font-size:15px;cursor:pointer;padding:6px 0}
+.hdr-tel{text-decoration:none;text-align:right;line-height:1.1;white-space:nowrap}
+.hdr-tel b{font:700 20px/1 var(--display);letter-spacing:.02em}
+.hdr-tel small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:4px}
+.cab{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);text-decoration:none;font-size:15px;font-weight:500;transition:border-color .25s,background-color .25s}
+.cab:hover{border-color:var(--neon);background:rgba(52,227,169,.08)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line-2);background:none;cursor:pointer;align-items:center;justify-content:center}
+.mnav{display:none}
+
+/* ---------- первый экран ---------- */
+.hero{position:relative;min-height:clamp(760px,100svh,900px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.hero-photo{position:absolute;inset:0 0 0 30%;z-index:-3}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:62% 30%;filter:saturate(.9) contrast(1.06) brightness(.82);transform:scale(1.06);animation:heroZoom 14s var(--ease) forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  linear-gradient(90deg,var(--night) 0%,var(--night) 30%,rgba(3,17,13,.86) 44%,rgba(3,17,13,.35) 66%,rgba(3,17,13,.15) 100%),
+  linear-gradient(0deg,var(--night) 2%,rgba(3,17,13,0) 34%),
+  linear-gradient(180deg,rgba(3,17,13,.75) 0%,rgba(3,17,13,0) 22%)}
+/* свечение пульта за заголовком и сетка, как на мониторе дежурного */
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(40% 46% at 18% 52%,rgba(1,76,68,.62),transparent 70%),
+  radial-gradient(22% 30% at 30% 62%,rgba(52,227,169,.16),transparent 70%)}
+.grid-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(60% 70% at 25% 50%,#000 10%,transparent 75%);mask-image:radial-gradient(60% 70% at 25% 50%,#000 10%,transparent 75%)}
+.grain{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-in{width:100%;flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:64px;align-items:end;align-content:end;padding-top:104px;padding-bottom:100px}
+.hero-top{grid-column:1/-1;margin-bottom:30px}
+.live{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-2);padding:8px 14px 8px 12px;border:1px solid var(--line-2);border-radius:999px;background:rgba(3,17,13,.5);backdrop-filter:blur(6px)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 0 0 rgba(52,227,169,.7);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(52,227,169,.6)}80%,100%{box-shadow:0 0 0 10px rgba(52,227,169,0)}}
+.h1{margin-top:26px;font:800 clamp(44px,7.6vw,112px)/.96 var(--display);letter-spacing:-.03em;text-transform:none}
+.h1 .ln{display:block}
+.h1 .ln>span{display:block}
+.h1 .glow{color:var(--neon);text-shadow:0 0 22px rgba(52,227,169,.45),0 0 70px rgba(52,227,169,.35)}
+.lead{margin-top:0;max-width:42ch;font-size:clamp(17px,1.45vw,20px);line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+.offer{margin-top:30px;display:flex;flex-wrap:wrap;align-items:stretch;gap:0;border-top:1px solid var(--line-2);padding-top:26px;max-width:640px}
+.offer>div{padding-right:34px;margin-right:34px;border-right:1px solid var(--line-2)}
+.offer>div:last-child{border:0;margin:0;padding:0}
+.offer small{display:block;font-size:13.5px;color:var(--ink-3);margin-bottom:8px}
+.offer strong{font:700 clamp(30px,3vw,42px)/1 var(--display);letter-spacing:-.02em}
+.offer strong i{font-style:normal;font-size:.5em;font-weight:600;color:var(--ink-2);letter-spacing:0;margin-left:6px}
+.offer a{text-decoration:none}
+.ctas{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px}
+.hint{margin-top:16px;font-size:14px;color:var(--ink-3)}
+
+/* карточка «Дежурный пульт» */
+.pult{position:relative;border-radius:24px;padding:22px;background:linear-gradient(160deg,rgba(14,47,36,.88),rgba(5,22,17,.92));border:1px solid rgba(52,227,169,.28);box-shadow:0 0 0 1px rgba(3,17,13,.6),0 40px 90px -30px rgba(0,0,0,.85),0 0 60px -20px rgba(52,227,169,.35);backdrop-filter:blur(12px)}
+.pult-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px 16px;border-bottom:1px solid var(--line)}
+.pult-h b{font:600 15px/1 var(--display);letter-spacing:.01em}
+.pult-h span{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--neon)}
+.clock{font:500 13px/1 var(--display);color:var(--ink-3)}
+.obj{display:flex;align-items:center;gap:12px;margin:14px 4px 12px;font-size:14px;color:var(--ink-2)}
+.obj .sig{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:8px;background:rgba(255,91,77,.12);color:#FF8F84;font-weight:600;font-size:12.5px;transition:opacity .4s}
+.obj .sig::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--alarm);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.stp{display:grid;grid-template-columns:68px 1fr auto;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(3,17,13,.45);transition:border-color .5s,background-color .5s,opacity .5s;opacity:.62}
+.stp .t{font:600 13px/1.15 var(--display);color:var(--ink-3)}
+.stp p{font-size:14.5px;line-height:1.35;font-weight:500}
+.stp p small{display:block;font-weight:400;color:var(--ink-3);font-size:12.5px;margin-top:3px}
+.stp .tag{font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--ink-3);padding:4px 8px;border-radius:6px;border:1px solid var(--line)}
+.stp.on{opacity:1;border-color:rgba(52,227,169,.45);background:rgba(52,227,169,.07)}
+.stp.on .t{color:var(--neon)}
+.stp.on .tag{color:var(--neon-ink);background:var(--neon);border-color:var(--neon)}
+.stp.done{opacity:.92}
+.stp.done .t{color:var(--ink-2)}
+.stp.done .tag{color:var(--neon);border-color:rgba(52,227,169,.4)}
+.track{margin:16px 4px 6px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--neon));box-shadow:0 0 14px var(--neon);transition:width 1.1s var(--ease)}
+.pult-f{display:flex;justify-content:space-between;gap:12px;margin:12px 4px 0;font-size:12.5px;color:var(--ink-3)}
+.pult-f a{color:var(--ink);text-decoration:none;font-weight:600}
+
+/* лента логотипов клиентов поперёк низа первого экрана */
+.tape-zone{position:relative;z-index:2;overflow:hidden;margin-top:-96px;padding:36px 0}
+.tape{transform:rotate(-2.2deg);transform-origin:center;background:var(--neon);box-shadow:0 0 50px -6px rgba(52,227,169,.55),0 20px 40px -20px rgba(0,0,0,.8);padding:16px 0;width:110%;margin-left:-5%}
+.tape-row{display:flex;width:max-content;animation:run 46s linear infinite}
+.tape-set{display:flex;align-items:center;gap:56px;padding-right:56px}
+.tape .lg{height:34px;width:auto;filter:brightness(0) saturate(100%);opacity:.86}
+.tape .lg.tall{height:44px}
+.tape .kegoc{height:34px;width:auto;color:#062B20;opacity:.9}
+.tape-set em{font:700 15px/1 var(--display);font-style:normal;color:var(--neon-ink);white-space:nowrap}
+@keyframes run{to{transform:translateX(-50%)}}
+.tape:hover .tape-row{animation-play-state:paused}
+
+/* ---------- разделы ---------- */
+.sec{position:relative;padding:clamp(88px,11vw,160px) 0}
+.sec-2{background:var(--night-2)}
+.h2{font:700 clamp(32px,4.4vw,64px)/1.04 var(--display);letter-spacing:-.025em;text-wrap:balance;max-width:18ch}
+.sub{margin-top:22px;max-width:56ch;color:var(--ink-2);font-size:clamp(17px,1.3vw,19px);text-wrap:pretty}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end;margin-bottom:clamp(48px,6vw,80px)}
+.head .sub{margin-top:0;justify-self:end}
+
+/* цифры доверия */
+.trust{padding:clamp(96px,10vw,150px) 0 clamp(72px,8vw,110px)}
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line-2)}
+.fig{padding:28px 24px 0 0}
+.fig+.fig{padding-left:24px;border-left:1px solid var(--line)}
+.fig dt{font:700 clamp(40px,3.9vw,58px)/1 var(--display);letter-spacing:-.035em;white-space:nowrap}
+.fig dt .u{display:block;margin-top:12px;font-size:16px;letter-spacing:0;color:var(--neon);font-weight:600}
+.fig dd{margin:14px 0 0;color:var(--ink-2);font-size:15px;line-height:1.45;max-width:18ch}
+.trust-foot{margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;color:var(--ink-3);font-size:14.5px}
+.lic{display:inline-flex;align-items:center;gap:10px;color:var(--gold);border:1px solid rgba(214,178,94,.35);padding:8px 14px;border-radius:10px;font-weight:500}
+.banner{margin:clamp(56px,7vw,96px) 0 0;position:relative;border-radius:28px;overflow:hidden;aspect-ratio:21/8}
+.banner img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;filter:saturate(.75) brightness(.78) contrast(1.08)}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,17,13,.88),rgba(3,17,13,0) 55%),linear-gradient(90deg,rgba(1,76,68,.35),transparent 60%)}
+.banner figcaption{position:absolute;z-index:1;left:clamp(20px,3vw,40px);bottom:clamp(20px,3vw,36px);right:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.banner figcaption b{font:700 clamp(20px,2.2vw,32px)/1.15 var(--display);letter-spacing:-.015em;max-width:22ch}
+.banner figcaption span{color:var(--ink-2);font-size:14px}
+
+/* выбор объекта */
+.objs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(32px,5vw,80px);align-items:start}
+.olist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.olist button{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:22px 4px;cursor:pointer;transition:padding .35s var(--ease),color .3s}
+.olist .on-t{font:600 clamp(22px,2.3vw,34px)/1.1 var(--display);letter-spacing:-.02em;color:var(--ink-3);transition:color .3s}
+.olist .on-p{font-size:15px;color:var(--ink-3);white-space:nowrap}
+.olist button:hover .on-t{color:var(--ink-2)}
+.olist button[aria-pressed=true]{padding-left:18px}
+.olist button[aria-pressed=true] .on-t{color:var(--ink)}
+.olist button[aria-pressed=true] .on-p{color:var(--neon)}
+.olist button[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--neon)}
+.ostage{position:sticky;top:110px}
+.oframe{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/4.4;background:var(--panel)}
+.oframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s var(--ease),transform 1.2s var(--ease);filter:brightness(.86) saturate(.9)}
+.oframe img.on{opacity:1;transform:scale(1)}
+.oframe::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,17,13,.92) 0%,rgba(3,17,13,0) 52%)}
+.ocap{position:absolute;z-index:1;left:28px;right:28px;bottom:26px}
+.ocap p{color:var(--ink);font-size:17px;line-height:1.5;max-width:40ch}
+.ocap .btn{margin-top:20px;min-height:50px}
+
+/* калькулятор */
+.calc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:start}
+.cform{border-radius:28px;background:var(--panel);border:1px solid var(--line);padding:clamp(24px,3vw,44px)}
+.cstep+.cstep{margin-top:34px;padding-top:30px;border-top:1px solid var(--line)}
+.cstep legend,.cstep .lbl{font:600 15px/1.2 var(--display);letter-spacing:.005em;margin-bottom:16px;padding:0;display:flex;gap:12px;align-items:baseline;float:left;width:100%}
+.cstep .chips,.cstep .sel,.cstep .extra-note{clear:both}
+.cstep legend i,.cstep .lbl i{font-style:normal;color:var(--neon);font-size:13px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line-2);font-size:15px;color:var(--ink-2);transition:all .25s;cursor:pointer;user-select:none}
+.chip:hover span{border-color:rgba(52,227,169,.5);color:var(--ink)}
+.chip input:checked+span{background:rgba(52,227,169,.12);border-color:var(--neon);color:var(--ink);box-shadow:0 0 22px -8px rgba(52,227,169,.7)}
+.chip input:focus-visible+span{outline:2px solid var(--neon);outline-offset:2px}
+.chip.box span::before{content:"";width:16px;height:16px;border-radius:5px;border:1.5px solid var(--ink-3);flex:none;transition:all .2s}
+.chip.box input:checked+span::before{background:var(--neon) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23022519' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--neon)}
+.extra-note{margin-top:12px;font-size:13.5px;color:var(--ink-3)}
+.sel{position:relative;max-width:320px}
+.sel select,.fld input,.fld select,.fld textarea{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line-2);background:var(--night);padding:0 16px;font-size:16px;appearance:none;-webkit-appearance:none}
+.sel::after,.fld.s::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:1.5px solid var(--ink-2);border-bottom:1.5px solid var(--ink-2);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sel select:focus,.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 3px rgba(52,227,169,.18)}
+.cres{position:sticky;top:100px;border-radius:28px;padding:clamp(24px,3vw,40px);background:radial-gradient(120% 80% at 80% 0%,rgba(52,227,169,.18),transparent 60%),linear-gradient(170deg,var(--brand),#02302A 60%,var(--panel-2));border:1px solid rgba(52,227,169,.3);overflow:hidden}
+.cres .k{color:var(--ink-2);font-size:15px}
+.price{margin-top:14px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.price b{font:800 clamp(48px,5.6vw,84px)/1 var(--display);letter-spacing:-.04em;color:var(--neon);text-shadow:0 0 30px rgba(52,227,169,.45)}
+.price small{font-size:17px;color:var(--ink-2)}
+.price .from{font:600 20px/1 var(--display);color:var(--ink-2)}
+.price.wait b{font-size:clamp(26px,2.6vw,36px);color:var(--ink);text-shadow:none;letter-spacing:-.01em}
+.summ{margin-top:16px;font-size:14.5px;color:var(--ink-2);min-height:44px}
+.free{margin-top:20px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.free svg{color:var(--neon)}
+.cnote{margin-top:14px;font-size:13.5px;color:var(--ink-3);line-height:1.5}
+.send{margin-top:26px;padding-top:24px;border-top:1px solid var(--line-2);display:grid;gap:12px}
+.send label{font-size:14px;color:var(--ink-2)}
+.send .row{display:flex;gap:10px}
+.send input{flex:1;min-width:0;min-height:56px;border-radius:999px;border:1px solid var(--line-2);background:rgba(3,17,13,.55);padding:0 20px;font-size:16px}
+.send input:focus{outline:none;border-color:var(--neon)}
+.send .btn{padding:0 22px}
+.msg{font-size:14px;min-height:20px}
+.msg.err{color:#FF9A90}
+.msg.ok{color:var(--neon)}
+.incl{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.incl h3{font:600 15px/1.2 var(--display);margin-bottom:14px}
+.incl ul{list-style:none;margin:0;padding:0}
+.incl li{padding:11px 0 11px 28px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2);position:relative}
+.incl li::before{content:"";position:absolute;left:2px;top:19px;width:12px;height:7px;border-left:2px solid var(--neon);border-bottom:2px solid var(--neon);transform:rotate(-45deg)}
+.incl .paid li{color:var(--ink-3)}
+.incl .paid li::before{width:10px;height:0;border-left:0;border-bottom:2px solid var(--ink-3);transform:none;top:22px}
+.incl-wrap{border-radius:28px;border:1px solid var(--line);padding:clamp(24px,3vw,40px)}
+
+/* как подключиться */
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;position:relative;margin-top:8px}
+.how::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:var(--line)}
+.how::after{content:"";position:absolute;left:0;top:27px;height:2px;width:0;background:linear-gradient(90deg,var(--brand),var(--neon));box-shadow:0 0 16px var(--neon);transition:width 2.2s var(--ease)}
+.how.in::after{width:100%}
+.how li{list-style:none;position:relative;padding-right:32px}
+.how .n{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 18px/1 var(--display);background:var(--night-2);border:1.5px solid var(--line-2);transition:border-color .6s,box-shadow .6s,color .6s;color:var(--ink-3)}
+.how.in .n{border-color:var(--neon);color:var(--neon);box-shadow:0 0 24px -4px rgba(52,227,169,.7)}
+.how li:nth-child(2) .n{transition-delay:.5s}.how li:nth-child(3) .n{transition-delay:1s}.how li:nth-child(4) .n{transition-delay:1.5s}
+.how h3{margin-top:28px;font:600 clamp(19px,1.6vw,23px)/1.2 var(--display);letter-spacing:-.01em;max-width:14ch}
+.how p{margin-top:12px;color:var(--ink-2);font-size:15.5px;max-width:30ch}
+.how-foot{margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.how-foot p{color:var(--ink-3);font-size:15px}
+.howpic{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:1.25fr .75fr;gap:20px}
+.howpic figure{margin:0;border-radius:24px;overflow:hidden;position:relative;background:var(--panel)}
+.howpic img{width:100%;height:100%;object-fit:cover}
+.howpic figcaption{position:absolute;left:20px;bottom:18px;font-size:13.5px;color:var(--ink-2);background:rgba(3,17,13,.7);backdrop-filter:blur(6px);padding:6px 12px;border-radius:8px}
+
+/* оборудование */
+.eq{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}
+.eq-vis{position:relative;aspect-ratio:1/1.02;display:grid;place-items:center}
+.eq-vis::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(52,227,169,.32),rgba(1,76,68,.25) 55%,transparent 75%);filter:blur(10px)}
+.eq-vis::after{content:"";position:absolute;inset:4%;border-radius:50%;border:1px dashed rgba(52,227,169,.25);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eq-vis img{position:relative;z-index:1;width:72%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.7))}
+.eq-vis .badge{position:absolute;z-index:2;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(10,37,28,.9);border:1px solid rgba(52,227,169,.35);white-space:nowrap}
+.eq-vis .b1{left:2%;top:18%}.eq-vis .b2{right:0;top:44%}.eq-vis .b3{left:8%;bottom:12%}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.facts div{padding:26px 26px 26px 0;border-top:1px solid var(--line)}
+.facts div:nth-child(even){padding-left:26px;border-left:1px solid var(--line)}
+.facts dt{font:600 19px/1.25 var(--display);letter-spacing:-.01em}
+.facts dd{margin:10px 0 0;color:var(--ink-2);font-size:15.5px}
+.kit{margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kit figure{margin:0;border-radius:16px;background:#E9EEEC;overflow:hidden}
+.kit img{aspect-ratio:1/1;width:100%;object-fit:contain;padding:12px;mix-blend-mode:multiply}
+.kit figcaption{background:var(--panel);color:var(--ink-2);font-size:13px;padding:10px 12px;line-height:1.3}
+
+/* выезд ГБР */
+.gbr{position:relative;overflow:hidden}
+.gbr-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.big12{display:flex;align-items:flex-end;gap:18px;line-height:.8}
+.big12 b{font:800 clamp(150px,19vw,290px)/.8 var(--display);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px var(--neon);text-shadow:0 0 40px rgba(52,227,169,.35);position:relative}
+.big12 b.fill{color:var(--neon);-webkit-text-stroke:0;text-shadow:0 0 30px rgba(52,227,169,.55),0 0 90px rgba(52,227,169,.35);clip-path:inset(100% -40% -40% -40%);transition:clip-path 2.4s var(--ease) .3s;position:absolute;left:0;bottom:0}
+.big12.in b.fill{clip-path:inset(-40% -40% -40% -40%)}
+.big12 .wrap12{position:relative}
+.big12 .pre{font:600 clamp(22px,2.4vw,34px)/1 var(--display);color:var(--ink-2);padding-bottom:.4em}
+.big12>span:last-child{font:600 clamp(22px,2.4vw,34px)/1.1 var(--display);color:var(--ink);padding-bottom:.4em}
+.big12>span:last-child small{display:block;font:400 15px/1.3 var(--text);color:var(--ink-3);margin-bottom:8px}
+.gbr h2{margin-top:44px}
+.gbr .sub{max-width:48ch}
+.disc{margin-top:18px;font-size:14px;color:var(--ink-3);max-width:52ch}
+.pts{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pts li{list-style:none;padding:16px 18px;border-radius:14px;background:rgba(10,37,28,.6);border:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.pts li b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.duo{display:grid;gap:16px}
+.duo figure{margin:0;position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/9.4}
+.duo img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.9)}
+.duo figure::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,17,13,.8),transparent 50%)}
+.duo figcaption{position:absolute;z-index:1;left:22px;bottom:18px;right:22px;display:flex;align-items:center;gap:12px}
+.duo figcaption .st{white-space:nowrap;font:600 12px/1 var(--display);padding:6px 10px;border-radius:6px;background:var(--neon);color:var(--neon-ink)}
+.duo figcaption .st.a{background:var(--alarm);color:#fff}
+.duo figcaption span{font-weight:500}
+.duo figure:nth-child(2){margin-left:12%}
+
+/* города */
+.cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ct{position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:var(--panel);isolation:isolate}
+.ct img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease),filter .6s;filter:brightness(.62) saturate(.85)}
+.ct::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(3,17,13,.85),rgba(3,17,13,.05) 60%)}
+.ct:hover img{transform:scale(1.05);filter:brightness(.75) saturate(1)}
+.ct figcaption{position:absolute;left:22px;right:22px;bottom:18px}
+.ct b{display:block;font:700 clamp(20px,1.8vw,26px)/1.1 var(--display);letter-spacing:-.015em}
+.ct span{display:block;margin-top:6px;font-size:14px;color:var(--ink-2)}
+.ct.hq{grid-row:span 2;grid-column:span 2;aspect-ratio:auto}
+.ct.hq .hqtag{position:absolute;top:18px;left:18px;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--neon);color:var(--neon-ink)}
+.ct.hq b{font-size:clamp(30px,3vw,44px)}
+
+/* клиенты */
+.inst{font:600 clamp(24px,2.9vw,42px)/1.25 var(--display);letter-spacing:-.02em;color:var(--ink-3);max-width:30ch;text-wrap:balance}
+.inst b{color:var(--ink);font-weight:600}
+.mq{margin-top:clamp(48px,6vw,80px);overflow:hidden;position:relative}
+.mq::before,.mq::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:1;pointer-events:none}
+.mq::before{left:0;background:linear-gradient(90deg,var(--night-2),transparent)}
+.mq::after{right:0;background:linear-gradient(-90deg,var(--night-2),transparent)}
+.mq .tape-row{animation-duration:70s}
+.mq .tape-row.back{animation-direction:reverse;margin-top:28px;animation-duration:80s}
+.mq .tape-set{gap:72px;padding-right:72px}
+.mq .lg{height:40px;width:auto;opacity:.78;transition:opacity .3s}
+.mq .lg.tall{height:52px}
+.mq .lg:hover{opacity:1}
+.mq .kegoc{height:40px;width:auto;color:#fff;opacity:.78}
+.revs{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rev{margin:0;padding:clamp(24px,3vw,40px);border-radius:24px;background:var(--panel);border:1px solid var(--line)}
+.rev blockquote{margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--ink);text-wrap:pretty}
+.rev blockquote::before{content:"«";display:block;font:700 54px/1 var(--display);color:var(--gold);margin-bottom:6px;height:34px}
+.rev figcaption{margin-top:22px;font-size:14.5px;color:var(--ink-3)}
+.rev figcaption b{color:var(--ink-2);font-weight:600}
+
+/* акция */
+.promo{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center;border-radius:32px;padding:clamp(24px,4vw,56px);background:linear-gradient(135deg,rgba(214,178,94,.12),transparent 40%),var(--panel);border:1px solid rgba(214,178,94,.28);position:relative;overflow:hidden}
+.promo .till{display:inline-flex;gap:8px;align-items:center;color:var(--gold);font-weight:600;font-size:14.5px}
+.promo h3{margin-top:18px;font:800 clamp(32px,3.7vw,54px)/1.02 var(--display);letter-spacing:-.03em;text-wrap:balance}
+.promo h3 span{display:block;font-size:.5em;font-weight:600;letter-spacing:-.01em;color:var(--ink-2);margin-top:12px}
+.promo p{margin-top:20px;color:var(--ink-2);max-width:44ch}
+.promo .terms{font-size:14px;color:var(--ink-3)}
+.promo .btn{margin-top:28px}
+.promo figure{margin:0;border-radius:18px;overflow:hidden;transform:rotate(1.6deg);box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+
+/* заявка */
+.lead-sec{position:relative;overflow:hidden;isolation:isolate}
+.lead-sec::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 60% at 85% 30%,rgba(1,76,68,.55),transparent 70%)}
+.lead-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.call{margin-top:40px;display:grid;gap:22px}
+.call a{text-decoration:none}
+.call .big{font:800 clamp(56px,6.6vw,96px)/.9 var(--display);letter-spacing:-.04em;color:var(--neon);text-shadow:0 0 30px rgba(52,227,169,.4)}
+.call small{display:block;margin-top:8px;color:var(--ink-2);font-size:15px}
+.call dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15px}
+.call dt{color:var(--ink-3)}
+.call dd{margin:0}
+.form{border-radius:28px;background:var(--panel);border:1px solid var(--line);padding:clamp(24px,3.4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fld{display:grid;gap:8px;position:relative}
+.fld.w{grid-column:1/-1}
+.fld>span{font-size:14px;color:var(--ink-2)}
+.fld textarea{min-height:110px;padding:14px 16px;resize:vertical}
+.fld.s{position:relative}
+.fld.s::after{top:auto;bottom:22px}
+.fld input[aria-invalid=true]{border-color:var(--alarm)}
+.ok-box{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink-2)}
+.ok-box input{width:20px;height:20px;margin-top:2px;accent-color:var(--neon);flex:none}
+.form .foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:6px}
+.form .foot p{font-size:13.5px;color:var(--ink-3);max-width:34ch}
+.form .msg{grid-column:1/-1}
+
+/* подвал */
+.ftr{border-top:1px solid var(--line);padding:72px 0 120px;background:#020C09}
+.ftr-top{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1.3fr;gap:32px}
+.ftr h3{font:600 14px/1.2 var(--display);margin-bottom:16px;color:var(--ink)}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ftr li a,.ftr p{color:var(--ink-3);text-decoration:none;font-size:14.5px}
+.ftr li a:hover{color:var(--ink)}
+.ftr .brand{margin-bottom:20px}
+.ftr .tel{font:700 34px/1 var(--display);color:var(--ink);text-decoration:none;display:block;margin-bottom:6px}
+.ftr-bot{margin-top:56px;padding-top:26px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:13.5px;color:var(--ink-3)}
+.ftr-bot a{color:var(--ink-3)}
+
+/* нижняя панель телефона */
+.mbar{display:none}
+
+/* ---------- появление при прокрутке ---------- */
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv-img{clip-path:inset(14% 0 0 0 round 24px);transform:scale(1.04);transition:clip-path 1.3s var(--ease),transform 1.6s var(--ease);transition-delay:var(--d,0s)}
+.js .rv-img.in{clip-path:inset(0 0 0 0 round 24px);transform:none}
+/* загрузка первого экрана: одна оркестрованная сцена */
+.js .h1 .ln>span{opacity:0;transform:translateY(45%);clip-path:inset(0 0 100% 0);animation:up 1.1s var(--ease) forwards}
+.js .h1 .ln:nth-child(2)>span{animation-delay:.14s}
+.js .h1 .ln:nth-child(3)>span{animation-delay:.28s}
+@keyframes up{to{opacity:1;transform:none;clip-path:inset(-60% -30% -60% -30%)}}
+.js .hero .fade{opacity:0;animation:fade 1s var(--ease) forwards;animation-delay:var(--d,.5s)}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.js .pult{opacity:0;animation:card 1.2s var(--ease) .7s forwards}
+@keyframes card{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+.shot .mbar{display:none!important}
+.shot .rv,.shot .rv-img{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .js .rv,.js .rv-img{opacity:1;transform:none;clip-path:none}
+  .js .h1 .ln>span,.js .hero .fade,.js .pult{opacity:1;transform:none;animation:none}
+  .tape-row{animation:none!important}
+  .hero-photo img{animation:none;transform:none}
+}
+
+/* ---------- адаптив ---------- */
+@media (max-width:1180px){
+  .nav{display:none}
+  .burger{display:inline-flex}
+  .city{display:none}
+  .hero-in{grid-template-columns:1fr;row-gap:40px;padding-bottom:120px}
+  .hero-top{margin-bottom:0}
+  .pult{max-width:560px}
+  .figs{grid-template-columns:repeat(3,1fr)}
+  .fig:nth-child(4){padding-left:0;border-left:0}
+  .fig{padding-bottom:28px}
+  .ftr-top{grid-template-columns:1fr 1fr 1fr}
+  .ftr-top>div:first-child{grid-column:1/-1}
+}
+@media (max-width:900px){
+  .head{grid-template-columns:1fr;gap:20px}
+  .head .sub{justify-self:start}
+  .objs,.calc,.eq,.gbr-in,.lead-in,.promo{grid-template-columns:1fr}
+  .ostage,.cres{position:relative;top:0}
+  .how{grid-template-columns:1fr 1fr;row-gap:44px}
+  .how::before,.how::after{display:none}
+  .howpic{grid-template-columns:1fr}
+  .cities{grid-template-columns:1fr 1fr}
+  .ct.hq{grid-column:1/-1;grid-row:auto;aspect-ratio:16/9}
+  .revs{grid-template-columns:1fr}
+  .duo figure:nth-child(2){margin-left:0}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .hdr-in{height:64px;gap:12px}
+  .brand img{width:42px}
+  .brand small{display:none}
+  .hdr-tel small{display:none}
+  .hdr-tel b{font-size:17px}
+  .cab{padding:0;width:44px;justify-content:center}
+  .cab span{display:none}
+  .hdr-r{gap:10px}
+  .hero{min-height:0}
+  .hero-photo{inset:0 0 auto 0;height:460px}
+  .hero-photo img{object-position:40% 30%}
+  .hero::before{background:linear-gradient(0deg,var(--night) 0%,var(--night) calc(100% - 470px),rgba(3,17,13,.55) calc(100% - 300px),rgba(3,17,13,.25) calc(100% - 140px),rgba(3,17,13,.7) 100%)}
+  .hero::after{background:radial-gradient(80% 30% at 20% 46%,rgba(1,76,68,.55),transparent 70%)}
+  .hero-in{padding-top:300px;padding-bottom:110px;row-gap:32px}
+  .h1{font-size:clamp(38px,11.4vw,52px);margin-top:20px}
+  .lead{margin-top:20px}
+  .offer{flex-wrap:nowrap}
+  .offer>div{padding-right:18px;margin-right:18px}
+  .offer strong{font-size:27px}
+  .offer small{font-size:12.5px}
+  .ctas .btn{flex:1 1 100%}
+  .pult{padding:16px;border-radius:20px}
+  .stp{grid-template-columns:56px 1fr;padding:12px}
+  .stp .tag{display:none}
+  .tape{padding:12px 0}.tape-zone{margin-top:-86px}
+  .tape-set{gap:40px;padding-right:40px}
+  .tape .lg{height:26px}.tape .lg.tall{height:34px}.tape .kegoc{height:26px}
+  .figs{grid-template-columns:1fr 1fr}
+  .fig,.fig+.fig{padding:22px 12px 22px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .fig:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+  .fig:last-child{grid-column:1/-1}
+  .fig dd{font-size:14px}
+  .fig dt{font-size:40px}
+  .fig dt .u{margin-top:8px;font-size:14px}
+  .clock{display:none}
+  .big12 b{font-size:150px}
+  .big12>span:last-child small{display:none}
+  .oframe::after{background:linear-gradient(0deg,rgba(3,17,13,.95) 0%,rgba(3,17,13,.6) 55%,rgba(3,17,13,0) 85%)}
+  .banner{aspect-ratio:4/3;border-radius:20px}
+  .olist button{padding:18px 2px}
+  .olist button[aria-pressed=true]{padding-left:14px}
+  .oframe{aspect-ratio:4/3.6}
+  .ocap{left:20px;right:20px;bottom:18px}
+  .ocap p{font-size:15.5px}
+  .incl{grid-template-columns:1fr}
+  .send .row{flex-direction:column}
+  .how{grid-template-columns:1fr;row-gap:36px}
+  .how li{padding:0 0 0 76px}
+  .how .n{position:absolute;left:0;top:-6px}
+  .how h3{margin-top:0}
+  .facts{grid-template-columns:1fr}
+  .facts div:nth-child(even){padding-left:0;border-left:0}
+  .facts div{padding:20px 0}
+  .kit{grid-template-columns:1fr 1fr}
+  .pts{grid-template-columns:1fr}
+  .cities{grid-template-columns:1fr 1fr;gap:10px}
+  .ct{border-radius:16px;aspect-ratio:1/1.05}
+  .ct figcaption{left:14px;right:14px;bottom:12px}
+  .ct b{font-size:14px;letter-spacing:-.02em}
+  .ct.hq b{font-size:30px}
+  .ct span{font-size:12.5px}
+  .ct.hq{aspect-ratio:4/3}
+  .mq .lg{height:30px}.mq .lg.tall{height:40px}.mq .kegoc{height:30px}
+  .mq .tape-set{gap:48px;padding-right:48px}
+  .promo{border-radius:24px}
+  .form{grid-template-columns:1fr}
+  .ftr-top{grid-template-columns:1fr 1fr}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(3,17,13,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;text-decoration:none;font-weight:600;font-size:14.5px;border:1px solid var(--line-2)}
+  .mbar a.p{background:var(--neon);color:var(--neon-ink);border-color:var(--neon)}
+}
+/* мобильное меню */
+.mnav.open{display:block;position:fixed;inset:64px 0 0;z-index:49;background:rgba(3,17,13,.97);backdrop-filter:blur(10px);padding:24px var(--gut);overflow:auto}
+.mnav a{display:block;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font:600 22px/1.2 var(--display)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<!-- ============ ШАПКА ============ -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="NS-Kuzet, на главную">
+      <img src="img/logo-night.png" width="240" height="184" alt="">
+      <span><b>NS-Kuzet</b><small>охранный холдинг</small></span>
+    </a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="#uslugi">Услуги</a>
+      <a href="#obekty">Что охраняем</a>
+      <a href="#kalkulyator">Стоимость</a>
+      <a href="#akcii">Акции</a>
+      <a href="#klienty">О компании</a>
+      <a href="#zayavka">Контакты</a>
+    </nav>
+    <div class="hdr-r">
+      <button class="city" type="button" aria-label="Выбрать город, сейчас Астана">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        Астана
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>
+      </button>
+      <a class="hdr-tel" href="tel:1456"><b class="num">1456</b><small>круглосуточно, бесплатно</small></a>
+      <a class="cab" href="kabinet.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+        <span>Личный кабинет</span>
+      </a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Открыть меню">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Меню">
+  <a href="#uslugi">Услуги</a><a href="#obekty">Что охраняем</a><a href="#kalkulyator">Стоимость</a><a href="#akcii">Акции</a><a href="#klienty">О компании</a><a href="#zayavka">Контакты</a><a href="kabinet.html">Личный кабинет</a>
+</nav>
+
+<main id="main">
+<!-- ============ ПЕРВЫЙ ЭКРАН ============ -->
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="hero-photo"><img src="img/hero-night.jpg" width="1024" height="610" alt="Экипаж группы быстрого реагирования NS-Kuzet ночью выходит из патрульной машины"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="wrap hero-in">
+    <div class="hero-top">
+      <p class="live fade" style="--d:.2s"><span class="dot" aria-hidden="true"></span>Пульт на связи круглосуточно</p>
+      <h1 class="h1" id="h1">
+        <span class="ln"><span>Пульт на связи.</span></span>
+        <span class="ln"><span class="glow">Экипаж в пути.</span></span>
+      </h1>
+    </div>
+    <div>
+      <p class="lead fade" style="--d:.55s">Охранная сигнализация с выездом группы быстрого реагирования. Поставим за один день, оборудование и монтаж бесплатно.</p>
+
+      <div class="offer fade" style="--d:.7s">
+        <div>
+          <small>Абонентская плата</small>
+          <strong class="num nowrap">от 7&nbsp;000<i>₸/мес</i></strong>
+        </div>
+        <div>
+          <small>Дежурная часть 24/7</small>
+          <a href="tel:1456"><strong class="num">1456</strong></a>
+        </div>
+      </div>
+
+      <div class="ctas fade" style="--d:.85s">
+        <a class="btn btn-neon" href="#kalkulyator">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1M12 12h1M15.5 12h0M8.5 16h1M12 16h1M15.5 16h0"/></svg>
+          Рассчитать стоимость
+        </a>
+        <a class="btn btn-ghost" href="https://wa.me/77023537893?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%20%D0%BF%D0%BE%D0%B4%20%D0%BE%D1%85%D1%80%D0%B0%D0%BD%D1%83." rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.9a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2 4.7 4.7 0 0 0 1 2.5 10.8 10.8 0 0 0 4.1 3.6c1.5.7 2.1.7 2.9.6a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.4-.3z"/></svg>
+          Написать в WhatsApp
+        </a>
+      </div>
+      <p class="hint fade" style="--d:1s">Расчёт занимает 40 секунд. Телефон спросим только в конце.</p>
+    </div>
+
+    <!-- Живая карточка: так пульт обрабатывает каждую тревогу -->
+    <aside class="pult" aria-label="Как дежурный пульт обрабатывает тревогу">
+      <div class="pult-h">
+        <b>Дежурный пульт</b>
+        <span><i class="dot" aria-hidden="true"></i>на связи <em class="clock num" id="clock" style="font-style:normal">00:00:00</em></span>
+      </div>
+      <div class="obj"><span class="sig" id="sig">Тревога</span><span id="objline">Склад, зона 2 — датчик движения</span></div>
+      <ol class="steps" id="steps">
+        <li class="stp"><span class="t num">00:00</span><p>Сигнал принят оператором<small>Пульт видит объект, зону и датчик</small></p><span class="tag">Принято</span></li>
+        <li class="stp"><span class="t">сразу</span><p>Ближайшая ГБР получает маршрут<small>Связь по собственной радиосети</small></p><span class="tag">Выезд</span></li>
+        <li class="stp"><span class="t">до 12 мин</span><p>Экипаж на объекте<small>Осмотр и доклад на пульт</small></p><span class="tag">На месте</span></li>
+      </ol>
+      <div class="track" aria-hidden="true"><i id="trk"></i></div>
+      <div class="pult-f"><span>Пример обработки тревоги</span><span>Дежурная часть <a href="tel:1456" class="num">1456</a></span></div>
+    </aside>
+  </div>
+</section>
+
+<!-- Бегущая лента: логотипы клиентов -->
+<div class="tape-zone"><div class="tape" aria-label="Клиенты NS-Kuzet">
+  <div class="tape-row" id="tape"></div>
+</div></div>
+
+<!-- ============ ЦИФРЫ ДОВЕРИЯ ============ -->
+<section class="trust" aria-label="Холдинг в цифрах">
+  <div class="wrap">
+    <dl class="figs">
+      <div class="fig rv"><dt class="num"><span class="cnt" data-v="20">20</span>+<span class="u">лет</span></dt><dd>на рынке охраны Казахстана</dd></div>
+      <div class="fig rv" style="--d:.08s"><dt class="num"><span class="cnt" data-v="1500">1500</span>+<span class="u">человек</span></dt><dd>в штате холдинга</dd></div>
+      <div class="fig rv" style="--d:.16s"><dt class="num"><span class="cnt" data-v="80">80</span>+<span class="u">машин</span></dt><dd>техники и автомобилей ГБР</dd></div>
+      <div class="fig rv" style="--d:.24s"><dt class="num">2,5<span class="u">млрд ₸</span></dt><dd>страховое покрытие ответственности</dd></div>
+      <div class="fig rv" style="--d:.32s"><dt class="num"><span class="cnt" data-v="9">9</span><span class="u">городов</span></dt><dd>собственные филиалы и экипажи</dd></div>
+    </dl>
+    <div class="trust-foot rv">
+      <span class="lic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6"/></svg>Лицензия на все виды охранной деятельности, включая антитеррор</span>
+      <span>Данные на 2026 год. Копии лицензий и страхового полиса — по запросу.</span>
+    </div>
+
+    <figure class="banner rv-img">
+      <img src="../../../public/services/gbr-postroenie.jpg" width="1600" height="900" loading="lazy" alt="Экипажи группы быстрого реагирования NS-Kuzet выстроены у патрульных машин">
+      <figcaption><b>Свои экипажи, свои машины, свой пульт. Не подряд.</b><span>Экипажи ГБР, Астана</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ ВЫБОР ОБЪЕКТА ============ -->
+<section class="sec sec-2" id="obekty" aria-labelledby="h-obj">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2 rv" id="h-obj">Что нужно защитить?</h2>
+      <p class="sub rv" style="--d:.1s">Выберите объект — покажем, что понадобится и с какой суммы начинается охрана.</p>
+    </div>
+    <div class="objs">
+      <ul class="olist rv" id="olist"></ul>
+      <div class="ostage rv" style="--d:.1s">
+        <div class="oframe" id="oframe">
+          <div class="ocap"><p id="olead"></p><a class="btn btn-neon" href="#kalkulyator" id="ocalc">Рассчитать для квартиры</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ КАЛЬКУЛЯТОР ============ -->
+<section class="sec" id="kalkulyator" aria-labelledby="h-calc">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2 rv" id="h-calc">Сколько стоит охрана вашего объекта</h2>
+      <p class="sub rv" style="--d:.1s">Ориентировочная цена за 40 секунд. Точную сумму назовёт инженер после бесплатного осмотра.</p>
+    </div>
+
+    <div class="calc">
+      <form class="cform rv" id="cform" onsubmit="return false">
+        <fieldset class="cstep">
+          <legend><i>1</i>Что охраняем?</legend>
+          <div class="chips" id="c-obj"></div>
+        </fieldset>
+        <fieldset class="cstep">
+          <legend><i>2</i>Площадь объекта</legend>
+          <div class="chips" id="c-area"></div>
+        </fieldset>
+        <fieldset class="cstep">
+          <legend><i>3</i>Что нужно?</legend>
+          <div class="chips" id="c-srv"></div>
+          <div class="chips" id="c-ext" style="margin-top:10px"></div>
+          <p class="extra-note">Подключение к ЦОУ подбирается под объект — в сумму не входит, менеджер уточнит при звонке.</p>
+        </fieldset>
+        <div class="cstep">
+          <label class="lbl" for="c-city"><i>4</i>Город</label>
+          <div class="sel"><select id="c-city"></select></div>
+        </div>
+      </form>
+
+      <div class="cres rv" style="--d:.12s" aria-live="polite">
+        <p class="k">Ориентировочная стоимость</p>
+        <div class="price" id="price"><span class="from">от</span><b class="num" id="pnum">7 000</b><small>₸ в месяц</small></div>
+        <p class="summ" id="summ"></p>
+        <p class="free"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6"/></svg>Оборудование и монтаж — бесплатно</p>
+        <p class="cnote">Выезд ГБР входит в абонентскую плату и отдельно не тарифицируется. Это предварительный расчёт: точную стоимость инженер назовёт после бесплатного осмотра объекта.</p>
+        <form class="send" id="sendf" novalidate>
+          <label for="c-phone">Отправим расчёт менеджеру — перезвоним, заново ничего рассказывать не придётся</label>
+          <div class="row">
+            <input id="c-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __">
+            <button class="btn btn-neon" type="submit">Отправить расчёт</button>
+          </div>
+          <p class="msg" id="c-msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="incl incl-wrap rv">
+      <div>
+        <h3>Что входит в абонентскую плату</h3>
+        <ul>
+          <li>Круглосуточный мониторинг объекта на собственном пульте</li>
+          <li>Выезд группы быстрого реагирования по каждой тревоге</li>
+          <li>Обслуживание и ремонт оборудования</li>
+          <li>Мобильное приложение для постановки и снятия с охраны</li>
+          <li>Страхование ответственности</li>
+        </ul>
+      </div>
+      <div class="paid">
+        <h3>Что оплачивается отдельно</h3>
+        <ul>
+          <li>Замена элементов питания в датчиках</li>
+          <li>Перенос или добавление датчиков после монтажа</li>
+          <li>Дополнительное оборудование сверх базового комплекта</li>
+          <li>Ложные выезды сверх включённого лимита</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ КАК ПОДКЛЮЧИТЬСЯ ============ -->
+<section class="sec sec-2" id="uslugi" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2 rv" id="h-how">От заявки до охраны — один день</h2>
+      <p class="sub rv" style="--d:.1s">Выезд инженера бесплатный и ни к чему не обязывает.</p>
+    </div>
+    <ol class="how" id="how" style="padding:0;margin:0">
+      <li><span class="n">1</span><h3>Оставляете заявку</h3><p>Звонок на 1456, сообщение в WhatsApp или форма на сайте.</p></li>
+      <li><span class="n">2</span><h3>Инженер приезжает бесплатно</h3><p>Осматривает объект, подбирает оборудование и называет точную цену.</p></li>
+      <li><span class="n">3</span><h3>Монтаж за один день</h3><p>Беспроводное оборудование — без штробления стен и проводов по квартире.</p></li>
+      <li><span class="n">4</span><h3>Объект под охраной</h3><p>При тревоге группа быстрого реагирования выезжает круглосуточно.</p></li>
+    </ol>
+    <div class="how-foot rv">
+      <a class="btn btn-neon" href="#zayavka">Вызвать инженера</a>
+      <p>Или позвоните на <a href="tel:1456" class="num" style="color:var(--ink)">1456</a> — это бесплатно с любого оператора.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ОБОРУДОВАНИЕ ============ -->
+<section class="sec" id="oborudovanie" aria-labelledby="h-eq">
+  <div class="wrap">
+    <div class="eq">
+      <div class="eq-vis rv">
+        <img src="../../../public/equipment/korgau-panel.png" width="896" height="1195" loading="lazy" alt="Беспроводная охранная панель KORGAU с сенсорным экраном">
+        <span class="badge b1">GSM-канал связи</span>
+        <span class="badge b2">Аккумулятор</span>
+        <span class="badge b3">Управление с телефона</span>
+      </div>
+      <div>
+        <h2 class="h2 rv">Что мы устанавливаем</h2>
+        <p class="sub rv" style="--d:.08s">Оборудование и монтаж — бесплатно. Никаких торчащих проводов и сверления стен.</p>
+        <dl class="facts rv" style="--d:.16s;margin:40px 0 0">
+          <div><dt>Беспроводное</dt><dd>Без штробления стен и проводов. Монтаж не портит ремонт.</dd></div>
+          <div><dt>Работает без электричества</dt><dd>Встроенный аккумулятор держит объект под охраной при отключении света.</dd></div>
+          <div><dt>Работает без интернета</dt><dd>Резервный GSM-канал связи с пультом остаётся, когда провайдер молчит.</dd></div>
+          <div><dt>Управление с телефона</dt><dd>Постановка и снятие с охраны через приложение, история событий.</dd></div>
+        </dl>
+        <div class="kit rv" style="--d:.24s">
+          <figure><img src="../../../public/services/datchik-dvizheniya.jpg" width="825" height="1100" loading="lazy" alt=""><figcaption>Датчик движения</figcaption></figure>
+          <figure><img src="../../../public/services/datchik-magnitnyy.jpg" width="824" height="1100" loading="lazy" alt=""><figcaption>Датчик открытия</figcaption></figure>
+          <figure><img src="../../../public/services/datchik-dyma.jpg" width="1100" height="825" loading="lazy" alt=""><figcaption>Датчик дыма</figcaption></figure>
+          <figure><img src="../../../public/services/sirena.jpg" width="508" height="1100" loading="lazy" alt=""><figcaption>Сирена</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ВРЕМЯ ВЫЕЗДА ГБР ============ -->
+<section class="sec sec-2 gbr" aria-labelledby="h-gbr">
+  <div class="wrap gbr-in">
+    <div>
+      <p class="sr">До 12 минут — среднее время выезда ГБР</p>
+      <div class="big12 rv" id="big12" aria-hidden="true">
+        <span class="pre">до</span><span class="wrap12"><b class="num" aria-hidden="true">12</b><b class="num fill" aria-hidden="true">12</b></span>
+        <span><small>среднее время выезда ГБР</small>минут</span>
+      </div>
+      <h2 class="h2 rv" id="h-gbr">ГБР выезжает по каждой тревоге</h2>
+      <p class="sub rv">Собственный пультовой центр и собственные экипажи — мониторинг не передаётся на подряд. Выезд входит в абонентскую плату.</p>
+      <p class="disc rv">Среднее время выезда. Для удалённых объектов точное время фиксируется в договоре.</p>
+      <ul class="pts rv" style="padding:0">
+        <li><b>Своя радиосеть</b>на выделенной частоте</li>
+        <li><b>80+ машин ГБР</b>включая бронированные</li>
+        <li><b>Своя оружейная и тир</b>подготовка экипажей</li>
+        <li><b>Круглосуточно</b>без выходных и праздников</li>
+      </ul>
+    </div>
+    <div class="duo">
+      <figure class="rv-img"><img src="img/pult-map.jpg" width="1024" height="520" loading="lazy" alt="Оператор пульта NS-Kuzet передаёт вызов экипажу по рации"><figcaption><span class="st a">Тревога</span><span>Оператор передаёт маршрут экипажу</span></figcaption></figure>
+      <figure class="rv-img" style="--d:.15s"><img src="img/night-car.jpg" width="1024" height="600" loading="lazy" alt="Экипаж ГБР NS-Kuzet ночью прибывает на объект"><figcaption><span class="st">На месте</span><span>Экипаж прибыл и осматривает объект</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ГОРОДА ============ -->
+<section class="sec" id="goroda" aria-labelledby="h-city">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2 rv" id="h-city">Девять городов Казахстана</h2>
+      <p class="sub rv" style="--d:.1s">Собственные филиалы и экипажи ГБР. Головной офис и пультовой центр — в Астане.</p>
+    </div>
+    <div class="cities" id="cities"></div>
+  </div>
+</section>
+
+<!-- ============ КЛИЕНТЫ ============ -->
+<section class="sec sec-2" id="klienty" aria-labelledby="h-cl">
+  <div class="wrap">
+    <h2 class="h2 rv" id="h-cl">Нам доверяют охрану своих объектов</h2>
+    <p class="inst rv" style="margin-top:36px;--d:.1s">Государственные органы — <b>КНБ РК, МВД РК, МИД РК</b>. Национальная инфраструктура — <b>Қазақстан темір жолы</b>. Девелопер <b>BI Group</b>. Площадки — <b>Национальный театр оперы и балета, «Алау», велотрек «Сарыарка»</b>.</p>
+  </div>
+  <div class="mq rv" aria-hidden="true">
+    <div class="tape-row" id="mq1"></div>
+    <div class="tape-row back" id="mq2"></div>
+  </div>
+  <div class="wrap">
+    <div class="revs">
+      <figure class="rev rv"><blockquote>Охранный холдинг NS-Kuzet является нашим долгосрочным партнёром в сфере обеспечения безопасности при помощи технических средств охраны.</blockquote><figcaption><b>Бекболат</b>, генеральный директор группы компаний</figcaption></figure>
+      <figure class="rev rv" style="--d:.1s"><blockquote>Предоставили современное беспроводное оборудование и оперативно установили весь пакет комплексной охраны. Быстро подключили к мониторингу, оперативно реагируют на сигналы тревоги.</blockquote><figcaption><b>Ирина</b>, директор сети ломбардов</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ АКЦИИ ============ -->
+<section class="sec" id="akcii" aria-labelledby="h-promo">
+  <div class="wrap">
+    <h2 class="h2 rv" id="h-promo" style="margin-bottom:clamp(40px,5vw,64px)">Действующие акции</h2>
+    <article class="promo rv">
+      <div>
+        <p class="till"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>до 31 декабря 2026 года</p>
+        <h3>Оборудование и&nbsp;монтаж —&nbsp;0&nbsp;₸<span>Абонентская плата от 7 000 ₸ в месяц</span></h3>
+        <p class="terms">Действует при заключении договора на пультовую охрану до 31 декабря 2026 года.</p>
+        <a class="btn btn-neon" href="#zayavka">Оставить заявку</a>
+      </div>
+      <figure><img src="../../../public/promo/akciya-7000.jpg" width="1400" height="997" loading="lazy" alt="Рекламный макет акции: пультовая охрана от 7000 тенге в месяц, монтаж и оборудование бесплатно"></figure>
+    </article>
+  </div>
+</section>
+
+<!-- ============ ЗАЯВКА ============ -->
+<section class="sec sec-2 lead-sec" id="zayavka" aria-labelledby="h-lead">
+  <div class="wrap lead-in">
+    <div>
+      <h2 class="h2 rv" id="h-lead">Оставьте заявку</h2>
+      <p class="sub rv">Ответим на вопросы, рассчитаем стоимость и при необходимости пришлём инженера на бесплатный осмотр.</p>
+      <div class="call rv" style="--d:.1s">
+        <a href="tel:1456"><span class="big num">1456</span><small>Дежурная часть — круглосуточно, бесплатно с любого оператора</small></a>
+        <dl>
+          <dt>Дежурная часть</dt><dd><a href="tel:+77023537893" class="num">+7 702 353 78 93</a></dd>
+          <dt>Филиалы</dt><dd><a href="tel:+77023530392" class="num">+7 702 353 03 92</a></dd>
+          <dt>Офис</dt><dd>Астана, ул. Асан кайгы, 41<br><span style="color:var(--ink-3)">Пн–Пт 09:00–19:00</span></dd>
+        </dl>
+      </div>
+    </div>
+    <form class="form rv" id="leadf" novalidate style="--d:.12s">
+      <label class="fld"><span>Имя</span><input name="name" autocomplete="name"></label>
+      <label class="fld"><span>Телефон</span><input name="phone" id="l-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" required></label>
+      <label class="fld s"><span>Тип объекта</span><select name="obj" id="l-obj"></select></label>
+      <label class="fld s"><span>Город</span><select name="city" id="l-city"></select></label>
+      <label class="fld w"><span>Комментарий</span><textarea name="comment" placeholder="Например: склад 300 м², нужна пожарная сигнализация"></textarea></label>
+      <label class="ok-box"><input type="checkbox" id="l-ok" checked>Согласен на обработку персональных данных в соответствии с политикой конфиденциальности</label>
+      <div class="foot">
+        <button class="btn btn-neon" type="submit">Отправить заявку</button>
+        <p>Не передаём ваш номер третьим лицам и не звоним с рекламой.</p>
+      </div>
+      <p class="msg" id="l-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ============ ПОДВАЛ ============ -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div>
+        <a class="brand" href="#top"><img src="img/logo-night.png" width="240" height="184" alt=""><span><b>NS-Kuzet</b><small>охранный холдинг</small></span></a>
+        <a class="tel num" href="tel:1456">1456</a>
+        <p>Дежурная часть, круглосуточно</p>
+      </div>
+      <div><h3>Услуги</h3><ul><li><a href="#">Пультовая охрана и ГБР</a></li><li><a href="#">Физическая охрана</a></li><li><a href="#">Охранная сигнализация</a></li><li><a href="#">Пожарная сигнализация</a></li><li><a href="#">Сопровождение грузов</a></li><li><a href="#">Мобильное приложение</a></li></ul></div>
+      <div><h3>Что охраняем</h3><ul><li><a href="#">Квартира</a></li><li><a href="#">Частный дом</a></li><li><a href="#">Офис</a></li><li><a href="#">Магазин</a></li><li><a href="#">Склад</a></li><li><a href="#">Детский сад</a></li><li><a href="#">Банк, МФО или ломбард</a></li></ul></div>
+      <div><h3>Компания</h3><ul><li><a href="#klienty">О компании</a></li><li><a href="#akcii">Акции</a></li><li><a href="#">Отзывы</a></li><li><a href="#goroda">Города</a></li><li><a href="kabinet.html">Личный кабинет</a></li></ul></div>
+      <div><h3>Контакты</h3><ul><li><a href="tel:+77023537893">+7 702 353 78 93 — дежурная часть</a></li><li><a href="tel:+77023539103">+7 702 353 91 03 — техотдел</a></li><li><a href="mailto:nskuzet.kz@gmail.com">nskuzet.kz@gmail.com</a></li><li><p>Астана, ул. Асан кайгы, 41</p></li></ul></div>
+    </div>
+    <div class="ftr-bot">
+      <span>© 2026 ТОО «NS-Kuzet». Государственная лицензия ES № 000117 на все виды охранных услуг.</span>
+      <a href="#">Политика конфиденциальности</a>
+    </div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Быстрые действия">
+  <a href="tel:1456"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>1456</a>
+  <a href="https://wa.me/77023537893" rel="noopener">WhatsApp</a>
+  <a class="p" href="#kalkulyator">Рассчитать</a>
+</nav>
+
+<script>
+(function(){
+  /* ---------- данные из проекта ---------- */
+  // Тарифы: migrations 002–004, 009, 010 (сетка подтверждена клиентом 20–26.08.2026)
+  const PRICES = {
+    residential:{ small:{alarm_only:7000,alarm_plus_one:10000,alarm_plus_all:10000,panic_only:7000},
+                  large:{alarm_only:10000,alarm_plus_one:13000,alarm_plus_all:14000,panic_only:7000} },
+    commercial: { small:{alarm_only:10000,alarm_plus_one:12000,alarm_plus_all:12000,panic_only:10000},
+                  medium:{alarm_only:12000,alarm_plus_one:15000,alarm_plus_all:15000,panic_only:10000},
+                  large:{alarm_only:15000,alarm_plus_one:15000,alarm_plus_all:17000,panic_only:10000} }
+  };
+  const BANDS = [
+    {id:'to-50',label:'до 50 м²',residential:'small',commercial:'small'},
+    {id:'50-80',label:'50–80 м²',residential:'small',commercial:'small'},
+    {id:'80-100',label:'80–100 м²',residential:'small',commercial:'medium'},
+    {id:'100-150',label:'100–150 м²',residential:'large',commercial:'large'},
+    {id:'from-150',label:'более 150 м²',residential:'large',commercial:'large'}
+  ];
+  const OBJECTS = [
+    {slug:'kvartiry',nav:'Квартира',acc:'квартиры',g:'residential',lead:'Защита квартиры, когда дома никого нет: в отпуске, в командировке или просто на работе. Монтаж не портит ремонт.'},
+    {slug:'chastnogo-doma',nav:'Частный дом',acc:'частного дома',g:'residential',lead:'Дом, участок и хозяйственные постройки под охраной: периметр, въезд и внутренние помещения.'},
+    {slug:'ofisa',nav:'Офис',acc:'офиса',g:'commercial',lead:'Охрана офиса после ухода последнего сотрудника: документы, техника и материальные ценности.'},
+    {slug:'magazina',nav:'Магазин',acc:'магазина',g:'commercial',lead:'Ночной режим, тревожная кнопка у кассы и реагирование на конфликтные ситуации.'},
+    {slug:'sklada',nav:'Склад',acc:'склада',g:'commercial',lead:'Круглосуточный режим, контроль въезда и большая территория под одним пультом.'},
+    {slug:'detskogo-sada',nav:'Детский сад',acc:'детского сада',g:'commercial',lead:'Контроль доступа, пожарная и охранная сигнализация, требования надзорных органов.'},
+    {slug:'bankov-i-lombardov',nav:'Банк, МФО или ломбард',acc:'банка или ломбарда',g:'commercial',lead:'Объекты с наличными и ценностями: вооружённая охрана, тревожная кнопка и повышенные требования к реагированию.'}
+  ];
+  const SERVICES = [{id:'alarm',label:'Охранная сигнализация'},{id:'fire',label:'Пожарная сигнализация'},{id:'panic',label:'Тревожная кнопка'}];
+  const CITIES = [
+    {slug:'astana',name:'Астана',kk:'Астана',img:'../../../public/gbr-crew.jpg',hq:1},
+    {slug:'aktau',name:'Актау',kk:'Ақтау'},
+    {slug:'kokshetau',name:'Кокшетау',kk:'Көкшетау'},
+    {slug:'kostanay',name:'Костанай',kk:'Қостанай'},
+    {slug:'petropavlovsk',name:'Петропавловск',kk:'Петропавл'},
+    {slug:'taldykorgan',name:'Талдыкорган',kk:'Талдықорған'},
+    {slug:'uralsk',name:'Уральск',kk:'Орал'},
+    {slug:'ust-kamenogorsk',name:'Усть-Каменогорск',kk:'Өскемен'},
+    {slug:'shymkent',name:'Шымкент',kk:'Шымкент'}
+  ];
+  const LOGOS = [
+    ['ktzh','Қазақстан темір жолы'],['bi-group','BI Group'],['kazatomprom','Казатомпром','tall'],['halyk-bank','Halyk Bank','tall'],
+    ['KEGOC'],['amanat','Amanat'],['astana-rek','Астана-РЭК'],['nis','Назарбаев Интеллектуальные школы','tall'],
+    ['kazakhstan-engineering','Kazakhstan Engineering','tall'],['talgo','Talgo','tall'],['sinooil','Sinooil','tall'],['brk-leasing','БРК-Лизинг','tall'],
+    ['mechta','Мечта'],['kfc','KFC','tall'],['kgs-space','KGS Space Technologies','tall'],['binom-school','Binom School','tall'],
+    ['katko','КАТКО','tall'],['kazsatnet','KazSatNet'],['craec','CRAEC','tall'],['moskva','Бизнес-центр «Москва»','tall']
+  ];
+  const KEGOC = '<svg class="kegoc" viewBox="-2.62027497 -2.62027497 171.07716994 92.58304894" role="img" aria-label="KEGOC"><path fill="currentColor" d="M.457 0v1.982c.077.153 14.8-.38 18.384 0C30.207 3.28 41.497 14.8 43.327 23.419 45.16 14.798 56.22 3.28 68.654 1.983l96.343-.152V0H.457z"/><path fill="currentColor" d="M86.503 53.168c3.28 1.144 5.798 5.264 6.637 8.773l-4.043 1.067c-.915-2.822-2.975-5.796-6.102-6.712-4.273-1.22-9.078-.46-12.358 2.363-3.967 4.35-4.73 11.29-2.822 16.708 1.296 4.424 5.645 7.094 9.763 7.475 4.197.61 8.01-.839 11.443-3.204.229-1.755.229-4.349.229-6.409l-9.917-.075v-4.12c-.153.153 10.45 0 14.112.077 0 4.348.228 8.467.076 12.816-5.491 4.347-13.349 6.56-20.29 4.196-5.035-1.374-9.536-6.256-10.528-11.442-1.45-7.858.23-16.325 7.094-20.522 2.823-1.753 5.721-2.44 8.62-2.44 2.746 0 6.026.458 8.086 1.45M165.303 61.864h-.153c-1.22.61-2.822.917-4.348 1.144-.84-2.516-2.517-5.186-5.263-6.33-4.272-1.526-9.155-.687-12.052 2.821-3.968 5.798-3.968 14.723-.23 20.217 4.043 5.033 14.266 5.11 17.163-2.06l1.07-2.672c1.678.154 2.67.535 4.347.84-.763 4.272-3.51 8.24-7.552 10.145-5.187 2.29-13.12 1.832-17.62-2.517-5.493-6.559-6.333-16.553-2.366-24.181 1.526-2.518 3.89-5.035 6.713-5.95 3.966-1.754 9.688-1.83 13.73.228 1.45.61 4.12 2.823 4.96 4.73l1.6 3.585zM4.576 52.406l.077 16.4s14.493-14.265 16.63-16.4h5.95c-2.9 3.43-10.604 10.526-13.808 13.73 1.22 1.755 13.197 18.08 14.799 20.292-1.678 0-5.111.075-6.103.075-4.12-5.569-8.01-11.442-12.128-16.934-.077 0-5.417 5.187-5.493 5.187l.076 11.823s-4.5.078-4.5 0L0 82.08l.152-29.673h4.424zM56.6 52.33v4.348l-20.138-.076v10.145c.152.152 18.919 0 18.919 0v4.425c-.078-.078-18.843 0-18.843 0 .077 2.287.077 7.246.077 11.365 0-.077 20.748-.077 20.825-.077-.077 0-.077 4.12 0 4.197-.077-.077-16.858-.077-25.402-.077l-.076-34.25c0-.076 24.639 0 24.639 0M114.728 87.343c-5.035-.153-9.84-2.593-12.816-6.865-4.043-6.255-4.043-15.257-.152-21.588 2.059-2.976 5.492-5.645 8.315-6.407 1.22-.383 3.203-.764 4.653-.764v3.815c-1.297 0-2.67.229-3.967.762-4.12 1.22-6.636 5.874-7.17 9.383-.306 1.296-.306 3.203-.306 3.28 0 3.585.916 6.865 2.594 9.841 2.291 2.928 5.24 4.401 8.849 4.424v4.118z"/><path fill="currentColor" d="M131.28 68.882v1.679a21.186 21.186 0 0 1-1.983 8.467c-2.615 5.405-9.057 8.314-14.57 8.314v-4.118c4.299-.358 8.09-2.848 9.917-5.722 2.213-4.652 1.908-10.983.23-15.637-1.83-4.043-5.95-6.408-10.147-6.332v-3.815h.078c11.277.705 16.157 8.562 16.476 17.164M.457 14.34v1.984c.077.153 14.8-.38 18.384 0C30.207 17.621 41.497 29.14 43.327 37.76c1.832-8.62 12.893-20.138 25.327-21.435l96.343-.152V14.34H.457z"/><path fill="currentColor" d="M.457 27.995v1.984c0 .151 14.723-.457 18.308 0 11.442 1.296 22.732 12.815 24.486 21.359 1.908-8.544 12.891-20.063 25.403-21.359l96.267-.154.076-1.83H.457z"/></svg>';
+
+  const $ = (s,r=document)=>r.querySelector(s);
+  const fmt = n => n.toLocaleString('ru-RU').replace(/ /g,' ').replace(/\s/g,' ');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- шапка ---------- */
+  const hdr = $('#hdr');
+  const onScroll = ()=> hdr.classList.toggle('scrolled', scrollY > 20);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  const burger = $('.burger'), mnav = $('#mnav');
+  burger.addEventListener('click', ()=>{ const o = mnav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+  mnav.addEventListener('click', e=>{ if(e.target.tagName==='A'){ mnav.classList.remove('open'); burger.setAttribute('aria-expanded', false);} });
+
+  /* ---------- ленты логотипов ---------- */
+  function logoSet(cls){
+    return '<div class="tape-set">' + LOGOS.map(l => l[0]==='KEGOC' ? KEGOC :
+      `<img class="lg ${l[2]||''}" src="img/clients/${l[0]}.png" alt="${l[1]}" loading="lazy">`).join('') + '</div>';
+  }
+  $('#tape').innerHTML = logoSet() + logoSet().replace('class="tape-set"','class="tape-set" aria-hidden="true"');
+  const half = Math.ceil(LOGOS.length/2);
+  const set2 = (arr)=>'<div class="tape-set">'+arr.map(l=> l[0]==='KEGOC'?KEGOC:`<img class="lg ${l[2]||''}" src="img/clients/${l[0]}.png" alt="" loading="lazy">`).join('')+'</div>';
+  const a1 = LOGOS.slice(0,half), a2 = LOGOS.slice(half);
+  $('#mq1').innerHTML = set2(a1)+set2(a1); $('#mq2').innerHTML = set2(a2)+set2(a2);
+
+  /* ---------- дежурный пульт ---------- */
+  const clock = $('#clock');
+  const tick = ()=>{ const d=new Date(); clock.textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':'); };
+  tick(); setInterval(tick,1000);
+  const steps = [...document.querySelectorAll('#steps .stp')], trk = $('#trk'), sig = $('#sig');
+  const objs = ['Склад, зона 2 — датчик движения','Магазин — тревожная кнопка у кассы','Квартира — датчик открытия двери','Офис — датчик движения, 2 этаж'];
+  let phase = 0, round = 0;
+  function render(p){
+    steps.forEach((s,i)=>{ s.classList.toggle('on', i===p); s.classList.toggle('done', i<p); });
+    trk.style.width = ['12%','56%','100%'][p];
+    sig.textContent = p===2 ? 'Отработано' : 'Тревога';
+    sig.style.background = p===2 ? 'rgba(52,227,169,.14)' : '';
+    sig.style.color = p===2 ? 'var(--neon)' : '';
+  }
+  if(reduce){ render(2); }
+  else {
+    setTimeout(()=>{ render(0);
+      setInterval(()=>{ phase = (phase+1)%4;
+        if(phase===3){ steps.forEach(s=>s.classList.remove('on','done')); trk.style.width='0'; round++; $('#objline').textContent = objs[round%objs.length]; sig.textContent='Тревога'; sig.style.background=''; sig.style.color=''; }
+        else render(phase);
+      }, 2400);
+    }, 1500);
+  }
+
+  /* ---------- выбор объекта ---------- */
+  const minFor = g => Math.min(...Object.values(PRICES[g]).flatMap(t=>Object.values(t)));
+  const olist = $('#olist'), oframe = $('#oframe');
+  OBJECTS.forEach((o,i)=>{
+    olist.insertAdjacentHTML('beforeend', `<li><button type="button" aria-pressed="${i===0}" data-i="${i}"><span class="on-t">${o.nav}</span><span class="on-p num">от ${fmt(minFor(o.g))} ₸/мес</span></button></li>`);
+    oframe.insertAdjacentHTML('afterbegin', `<img src="../../../public/objects/${o.slug}.jpg" width="900" height="1200" alt="" loading="${i?'lazy':'eager'}" class="${i?'':'on'}" data-i="${i}">`);
+  });
+  let curObj = 0;
+  function pickObj(i){
+    curObj = i;
+    olist.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.i===i));
+    oframe.querySelectorAll('img').forEach(im=>im.classList.toggle('on', +im.dataset.i===i));
+    $('#olead').textContent = OBJECTS[i].lead;
+    $('#ocalc').textContent = 'Рассчитать для ' + OBJECTS[i].acc;
+  }
+  olist.addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) pickObj(+b.dataset.i); });
+  olist.addEventListener('mouseover', e=>{ const b=e.target.closest('button'); if(b && matchMedia('(hover:hover)').matches) pickObj(+b.dataset.i); });
+  $('#ocalc').addEventListener('click', ()=>{ const r=document.querySelector(`#c-obj input[value="${OBJECTS[curObj].slug}"]`); if(r){ r.checked=true; calc(); } });
+  pickObj(0);
+
+  /* ---------- калькулятор ---------- */
+  const chip = (name,type,val,label,checked,box)=>`<label class="chip ${box?'box':''}"><input type="${type}" name="${name}" value="${val}" ${checked?'checked':''}><span>${label}</span></label>`;
+  $('#c-obj').innerHTML = OBJECTS.map((o,i)=>chip('obj','radio',o.slug,o.nav,i===0)).join('');
+  $('#c-area').innerHTML = BANDS.map((b,i)=>chip('area','radio',b.id,b.label,i===1)).join('');
+  $('#c-srv').innerHTML = SERVICES.map((s,i)=>chip('srv','checkbox',s.id,s.label,i===0,1)).join('');
+  $('#c-ext').innerHTML = chip('ext','checkbox','cou','Подключение к ЦОУ',false,1);
+  const cityOpts = CITIES.map(c=>`<option value="${c.slug}">${c.name}</option>`).join('');
+  $('#c-city').innerHTML = cityOpts; $('#l-city').innerHTML = cityOpts;
+  $('#l-obj').innerHTML = OBJECTS.map(o=>`<option>${o.nav}</option>`).join('');
+  const pnum = $('#pnum'), price = $('#price'), summ = $('#summ');
+  let shown = 7000, anim;
+  function combo(s){ const a=s.includes('alarm'), x=['fire','panic'].filter(k=>s.includes(k)).length;
+    if(!a) return s.includes('panic') ? 'panic_only' : null; return x===0?'alarm_only':x===1?'alarm_plus_one':'alarm_plus_all'; }
+  function calc(){
+    const f = $('#cform');
+    const o = OBJECTS.find(x=>x.slug===f.obj.value);
+    const band = BANDS.find(b=>b.id===f.area.value);
+    const s = [...f.querySelectorAll('input[name=srv]:checked')].map(i=>i.value);
+    const ext = f.querySelector('input[name=ext]').checked;
+    const c = combo(s);
+    const p = c ? (PRICES[o.g][band[o.g]]||{})[c] : null;
+    const city = CITIES.find(x=>x.slug===$('#c-city').value).name;
+    summ.textContent = [o.nav, band.label, s.map(id=>SERVICES.find(x=>x.id===id).label.toLowerCase()).join(', '), ext?'ЦОУ — уточнит менеджер':null, city].filter(Boolean).join(' · ').replace(/ · /g,', ');
+    if(p==null){
+      price.classList.add('wait');
+      price.innerHTML = s.length ? '<b>Для этого набора цену назовёт инженер после бесплатного осмотра</b>' : '<b>Выберите хотя бы одну услугу</b>';
+      return;
+    }
+    if(price.classList.contains('wait')){ price.classList.remove('wait'); price.innerHTML='<span class="from">от</span><b class="num" id="pnum"></b><small>₸ в месяц</small>'; }
+    const el = $('#pnum'); cancelAnimationFrame(anim);
+    if(reduce){ el.textContent = fmt(p); shown=p; return; }
+    const from = shown, t0 = performance.now();
+    const step = t=>{ const k=Math.min(1,(t-t0)/450), e=1-Math.pow(1-k,3); const v=Math.round((from+(p-from)*e)/100)*100; el.textContent=fmt(v); if(k<1) anim=requestAnimationFrame(step); else shown=p; };
+    anim = requestAnimationFrame(step);
+  }
+  $('#cform').addEventListener('change', calc); $('#c-city').addEventListener('change', calc);
+  calc();
+
+  /* ---------- формы (макет: отправка не настроена) ---------- */
+  const phoneOk = v => v.replace(/\D/g,'').length >= 11;
+  $('#sendf').addEventListener('submit', e=>{ e.preventDefault(); const m=$('#c-msg'), i=$('#c-phone');
+    if(!phoneOk(i.value)){ i.setAttribute('aria-invalid','true'); m.className='msg err'; m.textContent='Введите номер полностью, например +7 701 123 45 67'; i.focus(); return; }
+    i.removeAttribute('aria-invalid'); m.className='msg ok'; m.textContent='Расчёт отправлен. Менеджер перезвонит и уточнит детали.'; });
+  $('#leadf').addEventListener('submit', e=>{ e.preventDefault(); const m=$('#l-msg'), i=$('#l-phone');
+    if(!phoneOk(i.value)){ i.setAttribute('aria-invalid','true'); m.className='msg err'; m.textContent='Введите номер полностью, например +7 701 123 45 67'; i.focus(); return; }
+    if(!$('#l-ok').checked){ m.className='msg err'; m.textContent='Отметьте согласие на обработку данных — без него заявку не принять.'; return; }
+    i.removeAttribute('aria-invalid'); m.className='msg ok'; m.textContent='Заявка принята. Наш специалист свяжется с вами.'; });
+
+  /* ---------- города ---------- */
+  $('#cities').innerHTML = CITIES.map((c,i)=>`<figure class="ct ${c.hq?'hq':''} rv-img" style="--d:${(i%3)*.08}s">
+    <img src="${c.img||'../../../public/cities/'+c.slug+'.jpg'}" alt="" loading="lazy">
+    ${c.hq?'<span class="hqtag">Головной офис и пульт</span>':''}
+    <figcaption><b>${c.name}</b><span>${c.kk}${c.hq?' · экипажи ГБР по районам города':''}</span></figcaption></figure>`).join('');
+
+  /* ---------- появление при прокрутке ---------- */
+  const counters = el => el.querySelectorAll('.cnt').forEach(n=>{
+    const v=+n.dataset.v; if(reduce){ n.textContent=v; return; } const t0=performance.now();
+    const f=t=>{ const k=Math.min(1,(t-t0)/1400), e=1-Math.pow(1-k,3); n.textContent=Math.round(v*e); if(k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); counters(en.target); io.unobserve(en.target);} }), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv,.rv-img,#how,#big12').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>

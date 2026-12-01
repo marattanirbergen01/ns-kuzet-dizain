@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Личный кабинет — Фаворит Секьюрити</title>
+<meta name="description" content="Задолженность, оплаченные месяцы, оплата через Kaspi и счёт на оплату по номеру договора охраны.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03211a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 118'%3E%3Cpath d='M5,3 L95,3 L95,62 C95,89 74,106 50,115 C26,106 5,89 5,62 Z' fill='%2304291d'/%3E%3Cpath d='M12,10 L88,10 L88,61.5 C88,84 70,98.5 50,106.5 C30,98.5 12,84 12,61.5 Z' fill='none' stroke='%23ccb46c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────────────────────
+   Личный кабинет в системе главной r1 «Фаворит Секьюрити».
+   Токены, шапка, кнопки и поля — те же, что в index.html.
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --night:#03211a;
+  --night-2:#062f25;
+  --brand:#04291d;
+  --gold:#ccb46c;
+  --gold-hi:#e3cf8f;
+  --milk:#f2f2ea;
+  --ice:#eef2ee;
+  --white:#ffffff;
+  --ink:#0d1f19;
+  --ink-2:#44564f;
+  --line-d:rgba(242,242,234,.14);
+  --line-l:rgba(13,31,25,.12);
+  --alarm:#ff5a4e;      /* долг на тёмном */
+  --alarm-ink:#c2352b;  /* долг на светлом: контраст 5:1 на белом */
+  --ok:#5fd39a;
+  --kaspi:#d3262e;      /* только кнопка Kaspi */
+  --kaspi-hi:#b81f26;
+
+  --f-display:'Unbounded',system-ui,sans-serif;
+  --f-text:'Onest',system-ui,sans-serif;
+
+  --wrap:1400px;
+  --gut:clamp(20px,4vw,56px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.55 var(--f-text);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--gold);color:var(--brand);padding:12px 18px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:16px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.nb{white-space:nowrap}
+.tnum{font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+
+/* ───── кнопки (как на главной) ───── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 28px;border-radius:999px;border:0;font:600 17px/1 var(--f-text);text-decoration:none;cursor:pointer;transition:transform .35s var(--ease),background-color .25s,box-shadow .35s,color .25s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-gold{background:var(--gold);color:var(--brand);box-shadow:0 12px 40px -12px rgba(204,180,108,.65)}
+.btn-gold:hover{background:var(--gold-hi);transform:translateY(-2px);box-shadow:0 0 0 6px rgba(204,180,108,.16),0 18px 50px -12px rgba(204,180,108,.8)}
+.btn-ghost{background:rgba(242,242,234,.06);color:var(--milk);box-shadow:inset 0 0 0 1.5px rgba(242,242,234,.28)}
+.btn-ghost:hover{background:rgba(242,242,234,.12);box-shadow:inset 0 0 0 1.5px rgba(242,242,234,.6)}
+.btn-ink{background:var(--brand);color:var(--milk)}
+.btn-ink:hover{background:#0a3a2c;transform:translateY(-2px)}
+.btn-kaspi{background:var(--kaspi);color:#fff;box-shadow:0 14px 40px -14px rgba(211,38,46,.7)}
+.btn-kaspi:hover{background:var(--kaspi-hi);transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn[disabled]{opacity:.6;cursor:progress}
+
+/* ───── шапка (как на главной) ───── */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background-color .4s,box-shadow .4s}
+.hdr.solid{background:rgba(3,33,26,.82);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 0 var(--line-d)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:84px}
+.logo{display:flex;align-items:center;color:var(--milk);text-decoration:none;flex:none}
+.logo svg{height:40px;width:auto}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{white-space:nowrap;color:rgba(242,242,234,.78);text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:999px;transition:color .2s,background-color .2s}
+.nav a:hover{color:var(--milk);background:rgba(242,242,234,.08)}
+.hdr-tel{white-space:nowrap;flex:none;display:flex;flex-direction:column;align-items:flex-end;text-decoration:none;color:var(--milk);line-height:1}
+.hdr-tel b{font:700 22px/1 var(--f-display);letter-spacing:-.02em}
+.hdr-tel span{font-size:12px;color:rgba(242,242,234,.6);margin-top:5px}
+.cab{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;color:var(--brand);background:var(--milk);text-decoration:none;font-weight:600;font-size:15px;transition:background-color .2s,transform .3s var(--ease)}
+.cab:hover{background:var(--white);transform:translateY(-1px)}
+.cab svg{width:18px;height:18px}
+/* мы уже в кабинете: кнопка горит золотым кантом, а не зовёт */
+.cab[aria-current=page]{background:rgba(242,242,234,.06);color:var(--milk);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.cab[aria-current=page] svg{color:var(--gold)}
+.cab-short{display:none}
+.burger{display:none}
+
+/* ───── поля (как в заявке на главной) ───── */
+.fld{width:100%;min-height:54px;padding:0 18px;border-radius:14px;border:0;background:rgba(242,242,234,.08);box-shadow:inset 0 0 0 1px rgba(242,242,234,.18);color:var(--milk);font-size:16px;transition:box-shadow .2s,background-color .2s}
+.fld::placeholder{color:rgba(242,242,234,.4)}
+.fld:hover{box-shadow:inset 0 0 0 1px rgba(242,242,234,.36)}
+.fld:focus{outline:none;box-shadow:inset 0 0 0 2px var(--gold);background:rgba(242,242,234,.11)}
+.fld[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--alarm)}
+.msg{min-height:0;margin:0;font-size:15px;line-height:1.45}
+.msg:empty{display:none}
+.msg.err{color:#ff9b93}
+.msg.info{color:rgba(242,242,234,.86)}
+
+/* ═════════ СНАРУЖИ: вход ═════════ */
+.gate{position:relative;min-height:max(100vh,820px);color:var(--milk);overflow:hidden;isolation:isolate;display:flex;align-items:center;padding:132px 0 96px}
+.gate-bg,.acc-bg{position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(48% 60% at 78% 42%,rgba(204,180,108,.22),transparent 68%),
+  radial-gradient(50% 60% at 8% 105%,rgba(30,120,90,.45),transparent 70%),
+  var(--night)}
+.grid-lines{position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(242,242,234,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(242,242,234,.035) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(80% 70% at 60% 40%,#000,transparent);mask-image:radial-gradient(80% 70% at 60% 40%,#000,transparent)}
+.gate-bg svg{position:absolute;right:1%;top:104px;height:calc(100% - 130px);width:auto;opacity:.4}
+.gate-bg svg path{fill:none;stroke:var(--gold);stroke-width:.22}
+.gate-bg svg .e1{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.6s .3s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.gate-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(48px,7vw,110px);align-items:center;width:100%}
+.gate h1{font-size:clamp(46px,5.4vw,82px);line-height:.98;letter-spacing:-.035em;font-weight:800}
+.gate h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.gate h1 .ln>span{display:block;animation:rise 1.1s var(--ease) both}
+.gate h1 .ln:nth-child(2)>span{animation-delay:.09s}
+@keyframes rise{from{transform:translateY(105%)}}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.gate .sub{font-size:clamp(17px,1.4vw,20px);color:rgba(242,242,234,.74);max-width:36ch;margin:22px 0 0;animation:fade 1s .4s both}
+
+.door{margin-top:36px;max-width:520px;padding:32px;border-radius:30px;background:rgba(6,47,37,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--line-d),0 40px 80px -30px rgba(0,0,0,.6);display:grid;gap:18px;animation:fade 1s .55s both}
+.door label{display:block;font-size:14px;color:rgba(242,242,234,.72);margin-bottom:8px}
+.door .num{min-height:64px;font:600 24px/1 var(--f-display);letter-spacing:-.01em}
+.door .num::placeholder{font-weight:500;color:rgba(242,242,234,.3)}
+.door .iin{font:500 20px/1 var(--f-display);letter-spacing:.02em}
+.door .note{display:block;margin-top:8px;font-size:13.5px;color:rgba(242,242,234,.55)}
+.door .step2{animation:fade .5s var(--ease) both}
+.door .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.door .row p{margin:0;font-size:14px;color:rgba(242,242,234,.6)}
+.door .row p a{color:var(--milk);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(242,242,234,.35)}
+.door .row p a:hover{border-color:var(--gold)}
+
+.demo-try{margin:22px 0 0;max-width:520px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:13.5px;color:rgba(242,242,234,.5);animation:fade 1s .7s both}
+.demo-try button{border:0;cursor:pointer;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(242,242,234,.05);box-shadow:inset 0 0 0 1px var(--line-d);color:rgba(242,242,234,.78);font-size:13.5px;transition:box-shadow .2s,color .2s}
+.demo-try button:hover{box-shadow:inset 0 0 0 1px rgba(204,180,108,.6);color:var(--milk)}
+
+.inside{animation:fade 1.1s .5s both}
+.inside h2{font:600 15px/1.2 var(--f-text);letter-spacing:0;color:var(--gold)}
+.inside ul{list-style:none;margin:18px 0 0;padding:0;border-bottom:1px solid var(--line-d)}
+.inside li{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;padding:22px 0;border-top:1px solid var(--line-d)}
+.inside li::before{content:"";grid-row:span 2;width:26px;height:26px;margin-top:3px;border-radius:50%;background:rgba(204,180,108,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ccb46c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/15px no-repeat}
+.inside b{font:600 clamp(19px,1.6vw,23px)/1.25 var(--f-display);letter-spacing:-.015em;color:var(--milk)}
+.inside span{font-size:15.5px;color:rgba(242,242,234,.64);line-height:1.45}
+.inside .who{margin:20px 0 0;font-size:14.5px;color:rgba(242,242,234,.55);max-width:44ch}
+
+/* ═════════ ВНУТРИ: договор ═════════ */
+.acc-top{position:relative;color:var(--milk);overflow:hidden;isolation:isolate;padding:124px 0 0}
+.acc-bg svg{position:absolute;right:-8%;top:-30%;height:150%;width:auto;opacity:.35}
+.acc-bg svg path{fill:none;stroke:var(--gold);stroke-width:.2}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:rgba(242,242,234,.55);margin:0}
+.crumbs a{color:rgba(242,242,234,.78);text-decoration:none}
+.crumbs a:hover{color:var(--milk);text-decoration:underline;text-underline-offset:4px}
+.crumbs svg{width:14px;height:14px;opacity:.5}
+.acc-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:56px;align-items:end;padding:34px 0 56px}
+.acc-head h1{font-size:clamp(40px,4.6vw,68px);overflow-wrap:anywhere;line-height:1;letter-spacing:-.035em;font-weight:800;animation:fade .9s var(--ease) both}
+.acc-head h1:focus{outline:none}
+.acc-head h1.long{font-size:clamp(30px,3.7vw,54px);line-height:1.04}
+.meta{margin:20px 0 0;display:flex;flex-wrap:wrap;gap:6px 28px;font-size:17px;color:rgba(242,242,234,.72);animation:fade .9s .12s var(--ease) both}
+.meta b{color:var(--milk);font-weight:600}
+
+.status{padding:4px 0 6px 36px;border-left:1px solid var(--line-d);animation:fade .9s .2s var(--ease) both}
+.status .k{margin:0;font-size:15px;color:rgba(242,242,234,.66)}
+.status .n{margin:8px 0 0;font:800 clamp(44px,4.6vw,68px)/1 var(--f-display);letter-spacing:-.045em;color:var(--milk);white-space:nowrap}
+.status .n small{font:500 .42em/1 var(--f-text);letter-spacing:0;color:var(--gold);margin-left:8px}
+.status .n.word{font-size:clamp(34px,3.4vw,50px);letter-spacing:-.035em;color:var(--gold)}
+.status .s{margin:12px 0 0;font-size:15.5px;line-height:1.45;color:rgba(242,242,234,.74)}
+.flag{display:inline-flex;align-items:center;gap:10px;margin:16px 0 0;padding:8px 16px 8px 13px;border-radius:999px;font-size:15px;font-weight:600}
+.flag i{width:9px;height:9px;border-radius:50%;flex:none}
+.flag.alarm{background:rgba(255,90,78,.14);color:#ffb0a9;box-shadow:inset 0 0 0 1px rgba(255,90,78,.45)}
+.flag.alarm i{background:var(--alarm);box-shadow:0 0 0 0 rgba(255,90,78,.6);animation:ping 2.2s infinite}
+.flag.ok{background:rgba(95,211,154,.1);color:#9fe7c2;box-shadow:inset 0 0 0 1px rgba(95,211,154,.4);margin:0 0 18px}
+.flag.ok i{background:var(--ok)}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(255,90,78,0)}100%{box-shadow:0 0 0 0 rgba(255,90,78,0)}}
+
+/* тело договора — светлый лист, как калькулятор на главной */
+.acc-body{background:var(--ice);padding:72px 0 110px}
+.acc-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.9fr);gap:28px;align-items:start}
+
+.terms{background:var(--white);border-radius:28px;padding:34px 40px 18px;box-shadow:0 1px 0 var(--line-l)}
+.terms h2{font-size:22px;letter-spacing:-.015em}
+.terms dl{margin:20px 0 0}
+.terms dl>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;padding:17px 0;border-top:1px solid var(--line-l)}
+.terms dt{font-size:15px;color:var(--ink-2)}
+.terms dd{margin:0;font-size:17px;color:var(--ink)}
+.terms dd b{font:600 17px/1.3 var(--f-display);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.terms dd.owe{color:var(--alarm-ink)}
+.terms dd .rule{display:block;font-size:14px;color:var(--ink-2);margin-top:3px}
+
+.pay{position:sticky;top:104px;border-radius:28px;padding:34px;color:var(--milk);background:radial-gradient(120% 80% at 100% 0%,rgba(204,180,108,.28),transparent 55%),var(--brand);overflow:hidden;isolation:isolate;display:grid;gap:22px}
+.pay::before{content:"";position:absolute;inset:auto -30% -40% auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(30,120,90,.55),transparent 70%);z-index:-1}
+.pay .k{font-size:15px;color:rgba(242,242,234,.66);margin:0}
+.pay .sum{margin:8px 0 0;font:800 clamp(48px,4.4vw,66px)/1 var(--f-display);letter-spacing:-.045em;white-space:nowrap}
+.pay .sum small{font:500 .4em/1 var(--f-text);letter-spacing:0;color:var(--gold);margin-left:8px}
+.pay .cap{margin:12px 0 0;font-size:15.5px;color:rgba(242,242,234,.74)}
+.pay .btn{width:100%}
+.pay .kaspi-note{margin:-8px 0 0;padding:14px 16px;border-radius:14px;background:rgba(242,242,234,.07);font-size:14px;line-height:1.5;color:rgba(242,242,234,.82)}
+.cnum{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border-radius:18px;background:rgba(3,33,26,.55);box-shadow:inset 0 0 0 1px var(--line-d)}
+.cnum span{display:block;font-size:13.5px;color:rgba(242,242,234,.6)}
+.cnum b{display:block;margin-top:4px;font:700 22px/1 var(--f-display);letter-spacing:-.01em}
+.copy{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600;background:rgba(204,180,108,.16);color:var(--gold-hi);transition:background-color .2s,color .2s}
+.copy:hover{background:rgba(204,180,108,.28);color:var(--milk)}
+.copy svg{width:16px;height:16px}
+.copy.done{background:rgba(95,211,154,.16);color:#9fe7c2}
+.pay .alt{display:grid;gap:10px}
+.pay .more{justify-self:center;background:none;border:0;padding:6px 2px;cursor:pointer;font-size:14.5px;color:rgba(242,242,234,.72);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(242,242,234,.3)}
+.pay .more:hover{color:var(--milk);text-decoration-color:var(--gold)}
+.pay .fine{margin:0;padding-top:18px;border-top:1px solid var(--line-d);font-size:13.5px;line-height:1.5;color:rgba(242,242,234,.55)}
+
+/* ───── полоса месяцев: двенадцать щитов договорного года ───── */
+.book{margin-top:28px;background:var(--white);border-radius:28px;padding:36px 40px 34px;box-shadow:0 1px 0 var(--line-l)}
+.book-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px}
+.book-h h2{font-size:22px;letter-spacing:-.015em}
+.book-h p{margin:6px 0 0;font-size:15px;color:var(--ink-2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--ink-2)}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend svg{width:16px;height:19px}
+.months{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.m{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 4px 14px;border-radius:18px}
+.m .mh{display:flex;align-items:baseline;gap:5px;height:20px;font-size:15px;font-weight:600;color:var(--ink)}
+.m .mh small{font-size:12px;font-weight:500;color:var(--ink-2)}
+.m svg{width:min(74px,78%);height:auto;margin:10px 0 12px;overflow:visible}
+.m .sh-o{fill:none;stroke:var(--brand);stroke-width:2.4}
+.m .fl{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s var(--ease);transition-delay:calc(var(--i)*70ms + .15s)}
+.months.in .fl{transform:scaleY(var(--h,1))}
+.m .ck{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .5s var(--ease);transition-delay:calc(var(--i)*70ms + .8s)}
+.months.in .ck{stroke-dashoffset:0}
+.m.paid .fl{fill:var(--brand)}
+.m.prepaid .fl{fill:var(--gold)}
+.m.prepaid .sh-o{stroke:#a8924c}
+.m.prepaid .ck{stroke:var(--brand)}
+.m.unpaid .sh-o,.m.partial .sh-o{stroke:var(--alarm-ink)}
+.m.unpaid .fl,.m.partial .fl.debt{fill:url(#hatch)}
+.m.partial .fl.part{fill:var(--brand)}
+.m.upcoming .sh-o{stroke:rgba(13,31,25,.35);stroke-width:1.8;stroke-dasharray:5 5}
+.m .t{font-size:13.5px;line-height:1.3;color:var(--ink-2)}
+.m .a{font:600 14px/1.3 var(--f-display);letter-spacing:-.01em;margin-top:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.m.unpaid .t,.m.partial .t,.m.unpaid .a,.m.partial .a{color:var(--alarm-ink)}
+.m.upcoming .a{color:var(--ink-2);font-weight:500}
+.m.now{background:var(--ice);box-shadow:inset 0 3px 0 var(--gold)}
+.m.now .mh::after{content:"сейчас";margin-left:2px;font-size:12px;font-weight:600;color:#8a7433}
+.m.now.upcoming .sh-o{stroke:#a8924c;stroke-width:2.6}
+
+/* ───── оплата переводом ───── */
+.wire{background:var(--white);padding:110px 0}
+.wire-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+.wire h2{font-size:clamp(32px,3.6vw,52px);line-height:1.04}
+.wire .lead{font-size:clamp(17px,1.3vw,19px);line-height:1.55;color:var(--ink-2);margin:18px 0 0;max-width:38ch}
+.wire dl{margin:0;border-bottom:1px solid var(--line-l)}
+.wire dl>div{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:16px 0;border-top:1px solid var(--line-l)}
+.wire dt{font-size:15px;color:var(--ink-2)}
+.wire dd{margin:0;font-size:17px;min-width:0;overflow-wrap:anywhere}
+.wire dd.code{font:600 17px/1.3 var(--f-display);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.wire .copy{background:var(--ice);color:var(--brand)}
+.wire .copy:hover{background:var(--brand);color:var(--milk)}
+.wire .copy.done{background:rgba(95,211,154,.22);color:#0f5a37}
+.wire .stub{margin:18px 0 0;font-size:14px;color:var(--ink-2)}
+
+/* ───── нижняя строка договора ───── */
+.acc-end{background:var(--ice);padding:34px 0}
+.acc-end .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px}
+.acc-end p{margin:0;font-size:15px;color:var(--ink-2)}
+.out{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border:0;border-radius:999px;cursor:pointer;font-size:15.5px;font-weight:600;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(13,31,25,.25);transition:box-shadow .2s,background-color .2s,color .2s}
+.out:hover{background:var(--brand);color:var(--milk);box-shadow:none}
+.out svg{width:18px;height:18px}
+
+/* ───── подвал (короткий) ───── */
+.ftr{background:#021812;color:var(--milk);padding:72px 0 36px;position:relative;overflow:hidden}
+.ftr .slovo{width:100%;max-width:640px;height:auto;color:rgba(242,242,234,.92);display:block}
+.ftr-top{display:flex;justify-content:space-between;align-items:end;gap:40px;padding-bottom:44px;border-bottom:1px solid var(--line-d)}
+.ftr-top p{margin:0;color:rgba(242,242,234,.55);font-size:15px;white-space:nowrap}
+.ftr-mid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px 48px;padding:36px 0}
+.duty{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:20px 48px}
+.duty a{text-decoration:none}
+.duty b{display:block;font-weight:600;font-size:17px;color:var(--milk)}
+.duty span{display:block;font-size:13.5px;color:rgba(242,242,234,.5);margin-top:2px}
+.duty .t1456 b{font:800 30px/1 var(--f-display);color:var(--gold);letter-spacing:-.03em}
+.ftr-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+.ftr-links a{color:rgba(242,242,234,.76);text-decoration:none;font-size:15.5px}
+.ftr-links a:hover{color:var(--milk);text-decoration:underline;text-underline-offset:4px}
+.bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:24px;border-top:1px solid var(--line-d);font-size:14px;color:rgba(242,242,234,.5)}
+.bot p{margin:0}
+.demo-mark{color:rgba(242,242,234,.28);font-size:12.5px}
+
+/* ───── счёт на оплату: лист для печати ───── */
+.inv{border:0;padding:0;margin:auto;width:min(880px,calc(100vw - 24px));max-height:calc(100vh - 24px);border-radius:24px;background:#e7ebe7;color:#000;box-shadow:0 40px 100px -30px rgba(0,0,0,.7)}
+.inv::backdrop{background:rgba(2,24,18,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.inv-bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;background:var(--brand);color:var(--milk)}
+.inv-bar b{font:600 16px/1.2 var(--f-display);letter-spacing:-.01em}
+.inv-bar .acts{display:flex;gap:10px}
+.inv-bar .btn{min-height:44px;padding:0 18px;font-size:15px}
+.sheet{margin:22px;background:#fff;padding:44px;font:13px/1.45 Arial,Helvetica,sans-serif;color:#000}
+.sheet table{width:100%;border-collapse:collapse;font-size:13px}
+.sheet td,.sheet th{border:1px solid #000;padding:5px 8px;vertical-align:top;text-align:left;font-weight:400}
+.sheet caption{text-align:left;font-weight:700;padding-bottom:6px}
+.sheet h3{font:700 19px/1.3 Arial,Helvetica,sans-serif;letter-spacing:0;margin:26px 0 0;padding-bottom:6px;border-bottom:2px solid #000}
+.sheet .parties{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:14px 0 18px}
+.sheet .parties dd{margin:0;font-weight:700}
+.sheet .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sheet .c{text-align:center}
+.sheet .tot{display:grid;grid-template-columns:1fr auto;gap:2px 24px;width:min(320px,100%);margin:10px 0 0 auto;font-weight:700;text-align:right}
+.sheet .sign{display:flex;flex-wrap:wrap;align-items:end;gap:6px 14px;margin-top:36px;padding-top:20px;border-top:2px solid #000}
+.sheet .sign i{display:inline-block;width:180px;border-bottom:1px solid #000}
+.sheet .foot{margin-top:26px;font-size:11.5px;color:#555}
+.sheet .wm{font-size:11.5px;color:#999;text-align:right;margin:0 0 10px}
+.tbl-x{overflow-x:auto}
+.tbl-x table{min-width:520px}
+
+/* ─────────── адаптив ─────────── */
+@media (max-width:1240px){
+  .nav a{padding:10px 8px;font-size:14px}
+  .hdr-tel span{display:none}
+  .months{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:10px}
+}
+@media (max-width:1100px){
+  .nav{display:none}
+  .burger{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;border:0;background:rgba(242,242,234,.08);color:var(--milk);cursor:pointer;margin-left:auto}
+  .burger svg{width:22px;height:22px}
+  .nav.open{display:flex;position:fixed;inset:84px 0 auto;flex-direction:column;padding:16px var(--gut) 28px;background:rgba(3,33,26,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line-d)}
+  .nav.open a{font-size:19px;padding:14px 4px}
+  .gate-in{grid-template-columns:1fr}
+  .acc-head{grid-template-columns:1fr;gap:32px}
+  .status{border-left:0;padding:28px 0 0;border-top:1px solid var(--line-d)}
+  .acc-grid{grid-template-columns:1fr}
+  .pay{position:relative;top:0}
+  .wire-in{grid-template-columns:1fr;gap:36px}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .hdr .wrap{height:68px;gap:12px}
+  .logo svg{height:22px}
+  .cab-full{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .cab-short{display:inline}
+  .hdr-tel{display:none}
+  .cab{height:42px;padding:0 14px;font-size:14px}
+  .burger{width:42px;height:42px}
+  .nav.open{inset:68px 0 auto}
+
+  .gate{min-height:0;padding:104px 0 72px;align-items:flex-start}
+  .gate h1{font-size:44px}
+  .gate .sub{margin-top:16px}
+  .door{margin-top:28px;padding:22px 20px;border-radius:24px}
+  .door .btn{width:100%}
+  .gate-bg svg{height:62%;right:-38%;top:8%;transform:none}
+  .inside{margin-top:8px}
+
+  .acc-top{padding-top:92px}
+  .acc-head{padding:22px 0 40px}
+  .acc-head h1{font-size:38px}
+  .meta{font-size:15.5px;flex-direction:column}
+  .status{padding-top:24px}
+  .acc-body{padding:20px 0 72px}
+  .acc-grid{gap:20px}
+  .pay{order:-1;padding:26px 22px;border-radius:22px}
+  .terms{padding:26px 22px 10px;border-radius:22px}
+  .terms h2,.book-h h2{font-size:20px}
+  .acc-head h1.long{font-size:30px}
+  .terms dl>div{grid-template-columns:1fr;gap:2px;padding:14px 0}
+  .terms dt{font-size:14px}
+  .book{padding:26px 14px 20px;border-radius:22px}
+  .book-h{padding:0 8px}
+  .months{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;row-gap:8px;margin-top:22px}
+  .m{padding:12px 2px 10px;border-radius:14px}
+  .m .mh{font-size:14px}
+  .m.now .mh::after{display:none}
+  .m svg{width:58%;margin:8px 0 10px}
+  .m .t{font-size:12px}
+  .m .a{font-size:12.5px}
+  .wire{padding:72px 0}
+  .wire dl>div{grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 0}
+  .wire dt{grid-column:1/-1;font-size:14px}
+  .wire dd,.wire dd.code{font-size:16px}
+  .acc-end .wrap{flex-direction:column;align-items:flex-start}
+  .ftr{padding:56px 0 32px}
+  .ftr-top{flex-direction:column;align-items:flex-start;gap:16px}
+  .ftr-top p{white-space:normal}
+  .duty{flex-direction:column;gap:18px}
+  .sheet{margin:10px;padding:20px 16px}
+  .inv-bar .acts{width:100%}
+  .inv-bar .acts .btn{flex:1}
+}
+
+/* печать: только лист счёта */
+@media print{
+  body>*:not(.inv){display:none!important}
+  .inv{position:static;display:block;width:auto;max-height:none;box-shadow:none;border-radius:0;background:#fff;margin:0}
+  .inv-bar{display:none}
+  .sheet{margin:0;padding:0}
+}
+
+/* режим скриншота (?shot): кадр в конечном состоянии */
+html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!important;transition:none!important}
+@media (min-width:721px){html.shot .gate{min-height:900px}}
+
+/* ─────────── без движения ─────────── */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .gate-bg svg .e1{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<!-- общий узор для долга: красная штриховка -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#fdeceb"/><rect width="3.4" height="9" fill="#c2352b"/>
+    </pattern>
+  </defs>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Фаворит Секьюрити — на главную"><svg viewBox="0 0 701.6 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><svg x="0" y="0" width="84.75" height="100" viewBox="0 0 100 118">
+  <path d="M5,3 L95,3 L95,62 C95,89 74,106 50,115 C26,106 5,89 5,62 Z" fill="#04291d"/>
+  <path d="M12,10 L88,10 L88,61.5 C88,84 70,98.5 50,106.5 C30,98.5 12,84 12,61.5 Z" fill="none" stroke="#ccb46c" stroke-width="1.1" opacity="1"/>
+  <g transform="translate(50,56) scale(0.64) translate(-50,-50)"><path transform="translate(1.55,92) scale(0.10244)" d="M326 0L326-21L418-36L418-140Q224-141 133-210.50Q42-280 42-420Q42-562 133.50-631Q225-700 418-700L418-784L326-798L326-820L620-820L620-798L528-784L528-700Q721-700 812.50-631Q904-562 904-420Q904-280 813-210.50Q722-141 528-140L528-36L620-21L620 0L326 0M418-163L418-677Q296-677 231-614.50Q166-552 166-447L166-393Q166-288 231-226Q296-164 418-163M528-163Q650-164 715-226Q780-288 780-393L780-447Q780-552 715-614.50Q650-677 528-677" fill="#f2f2ea"/></g></svg><path transform="translate(112.75,67.00) scale(0.04250)" d="M326 0L326-21L418-36L418-140Q224-141 133-210.50Q42-280 42-420Q42-562 133.50-631Q225-700 418-700L418-784L326-798L326-820L620-820L620-798L528-784L528-700Q721-700 812.50-631Q904-562 904-420Q904-280 813-210.50Q722-141 528-140L528-36L620-21L620 0L326 0M418-163L418-677Q296-677 231-614.50Q166-552 166-447L166-393Q166-288 231-226Q296-164 418-163M528-163Q650-164 715-226Q780-288 780-393L780-447Q780-552 715-614.50Q650-677 528-677 M1187 0L973 0L973-21L1071-61L1360-820L1376-820L1649-36L1741-21L1741 0L1447 0L1447-21L1529-34L1444-271L1178-271L1097-61L1187-21L1187 0M1317-644L1186-292L1437-292 M1815 0L1815-21L1907-36L1907-764L1815-778L1815-800L2120-800Q2228-800 2292-780Q2356-760 2385-719.50Q2414-679 2414-613Q2414-469 2232-429L2232-424Q2343-409 2404.50-358Q2466-307 2466-216Q2466-106 2385.50-53Q2305 0 2168 0L1815 0M2017-432L2128-432Q2208-432 2251-477Q2294-522 2294-605L2294-611Q2294-775 2120-775L2017-775L2017-432M2017-24L2168-24Q2253-24 2300-73.50Q2347-123 2347-215L2347-226Q2347-317 2300.50-362Q2254-407 2168-407L2017-407 M3006 20Q2897 20 2811-33Q2725-86 2677-181.50Q2629-277 2629-400Q2629-523 2677-618.50Q2725-714 2811-767Q2897-820 3006-820Q3115-820 3201-767Q3287-714 3335-618.50Q3383-523 3383-400Q3383-277 3335-181.50Q3287-86 3201-33Q3115 20 3006 20M3006-3Q3078-3 3135.50-41Q3193-79 3226-151.50Q3259-224 3259-323L3259-477Q3259-576 3226-648.50Q3193-721 3135.50-759Q3078-797 3006-797Q2933-797 2876-759Q2819-721 2786-648.50Q2753-576 2753-477L2753-323Q2753-224 2786-151.50Q2819-79 2876-41Q2933-3 3006-3 M3532 0L3532-21L3624-36L3624-764L3532-778L3532-800L3846-800Q3994-800 4066-737Q4138-674 4138-555Q4138-436 4066-373Q3994-310 3846-310L3734-310L3734-36L3826-21L3826 0L3532 0M3734-334L3832-334Q4017-334 4017-535L4017-575Q4017-775 3832-775L3734-775 M4560 0L4266 0L4266-21L4358-36L4358-764L4266-778L4266-800L4560-800L4560-778L4468-764L4468-116L4858-736L4858-764L4765-778L4765-800L5061-800L5061-778L4968-764L4968-36L5061-21L5061 0L4765 0L4765-21L4858-36L4858-689L4468-69L4468-36L4560-21 M5648 0L5354 0L5354-21L5446-36L5446-775L5281-775L5205-577L5176-577L5176-800L5827-800L5827-577L5797-577L5722-775L5556-775L5556-36L5648-21  M6616 20Q6507 20 6425-33Q6343-86 6298.50-181Q6254-276 6254-400Q6254-524 6299.50-619.50Q6345-715 6428.50-767.50Q6512-820 6621-820Q6664-820 6708.50-805Q6753-790 6789-763L6856-820L6877-820L6877-572L6856-572L6794-727Q6759-759 6712.50-778Q6666-797 6621-797Q6551-797 6497.50-761Q6444-725 6414-656Q6384-587 6384-492L6384-309Q6384-214 6413-145Q6442-76 6494-39.50Q6546-3 6616-3Q6667-3 6718-25.50Q6769-48 6803-86L6861-247L6882-247L6882 10L6861 10L6789-41Q6753-12 6707 4Q6661 20 6616 20 M7664 0L7040 0L7040-21L7132-36L7132-764L7040-778L7040-800L7642-800L7642-571L7615-571L7538-775L7242-775L7242-415L7372-415L7431-560L7457-560L7457-244L7431-244L7371-391L7242-391L7242-24L7556-24L7638-244L7664-244 M8397 10Q8341 10 8313-17Q8285-44 8275-109L8251-278Q8241-349 8208-381Q8175-413 8102-413L8018-413L8018-36L8110-21L8110 0L7816 0L7816-21L7908-36L7908-764L7816-778L7816-800L8110-800L8110-778L8018-764L8018-437L8123-437Q8171-438 8205-474.50Q8239-511 8254-572L8285-698Q8299-754 8327.50-782Q8356-810 8396-810Q8429-810 8453.50-791Q8478-772 8478-741Q8478-712 8461.50-694Q8445-676 8418-676L8398-676Q8382-719 8348-719Q8315-719 8307-685L8276-559Q8264-512 8241-479.50Q8218-447 8188-433Q8271-423 8315-385Q8359-347 8369-282L8392-131Q8400-80 8409-60Q8418-40 8435-36Q8438-35 8444-35Q8474-35 8507-69L8524-51Q8470 10 8397 10 M8609 0L8609-22L8701-36L8701-764L8609-779L8609-800L8903-800L8903-779L8811-764L8811-450L8953-450Q9100-450 9172.50-394.50Q9245-339 9245-225Q9245-111 9172.50-55.50Q9100 0 8953 0L8609 0M8811-25L8939-25Q9032-25 9078-69Q9124-113 9124-205L9124-245Q9124-337 9078-381.50Q9032-426 8939-426L8811-426 M10094 20Q9986 20 9901-33.50Q9816-87 9768.50-182.50Q9721-278 9721-400L9721-401L9576-401L9576-36L9668-21L9668 0L9374 0L9374-21L9466-36L9466-764L9374-778L9374-800L9668-800L9668-778L9576-764L9576-426L9721-426Q9726-542 9775-631.50Q9824-721 9907-770.50Q9990-820 10094-820Q10202-820 10287-766.50Q10372-713 10419.50-617.50Q10467-522 10467-400Q10467-279 10419.50-183.50Q10372-88 10287.50-34Q10203 20 10094 20M10094-3Q10167-3 10223.50-42Q10280-81 10311.50-153.50Q10343-226 10343-323L10343-477Q10343-573 10311-645.50Q10279-718 10222.50-757.50Q10166-797 10094-797Q10022-797 9965.50-757.50Q9909-718 9877-645.50Q9845-573 9845-477L9845-323Q9845-226 9876.50-153.50Q9908-81 9964.50-42Q10021-3 10094-3 M10616 0L10616-21L10708-36L10708-764L10616-778L10616-800L10930-800Q11078-800 11150-737Q11222-674 11222-555Q11222-436 11150-373Q11078-310 10930-310L10818-310L10818-36L10910-21L10910 0L10616 0M10818-334L10916-334Q11101-334 11101-535L11101-575Q11101-775 10916-775L10818-775 M11644 0L11350 0L11350-21L11442-36L11442-764L11350-778L11350-800L11644-800L11644-778L11552-764L11552-116L11942-736L11942-764L11849-778L11849-800L12145-800L12145-778L12052-764L12052-36L12145-21L12145 0L11849 0L11849-21L11942-36L11942-689L11552-69L11552-36L11644-21 M12732 0L12438 0L12438-21L12530-36L12530-775L12365-775L12289-577L12260-577L12260-800L12911-800L12911-577L12881-577L12806-775L12640-775L12640-36L12732-21 M13319 0L13025 0L13025-21L13117-36L13117-764L13025-778L13025-800L13319-800L13319-778L13227-764L13227-116L13617-736L13617-764L13524-778L13524-800L13820-800L13820-778L13727-764L13727-36L13820-21L13820 0L13524 0L13524-21L13617-36L13617-689L13227-69L13227-36L13319-21" fill="currentColor"/></svg></a>
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <a href="index.html#obekty">Что охраняем</a>
+      <a href="index.html#kalkulyator">Стоимость</a>
+      <a href="index.html#podklyuchenie">Подключение</a>
+      <a href="index.html#goroda">Города</a>
+      <a href="index.html#klienty">Клиенты</a>
+      <a href="index.html#akcii">Акции</a>
+    </nav>
+    <a class="hdr-tel" href="tel:1456"><b>1456</b><span>бесплатно, круглосуточно</span></a>
+    <a class="cab" href="kabinet.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="cab-full">Личный кабинет</span><span class="cab-short" aria-hidden="true">Кабинет</span></a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ═════════ СНАРУЖИ: ВХОД ═════════ -->
+<section class="gate" id="gate" aria-labelledby="h-gate">
+  <div class="gate-bg" aria-hidden="true">
+    <div class="grid-lines"></div>
+    <svg viewBox="0 0 100 118"><path class="e1" d="M5,3 L95,3 L95,62 C95,89 74,106 50,115 C26,106 5,89 5,62 Z"/><path d="M12,10 L88,10 L88,61.5 C88,84 70,98.5 50,106.5 C30,98.5 12,84 12,61.5 Z" opacity=".6"/><path d="M19,17 L81,17 L81,61 C81,79 66,91 50,98 C34,91 19,79 19,61 Z" opacity=".35"/></svg>
+  </div>
+  <div class="wrap gate-in">
+    <div>
+      <h1 id="h-gate"><span class="ln"><span>Личный</span></span><span class="ln"><span>кабинет</span></span></h1>
+      <p class="sub">Задолженность, оплаченные месяцы и счёт на оплату по номеру договора.</p>
+
+      <form class="door" id="door" novalidate>
+        <div>
+          <label for="k-num">Номер договора</label>
+          <input class="fld num" id="k-num" name="number" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Д-42/26" aria-describedby="k-num-note k-msg">
+          <span class="note" id="k-num-note">Можно без буквы: 42/26 или д42/26</span>
+        </div>
+        <div class="step2" id="k-step2" hidden>
+          <label for="k-iin">ИИН или БИН</label>
+          <input class="fld iin tnum" id="k-iin" name="iin" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="12 цифр" aria-describedby="k-iin-note k-msg">
+          <span class="note" id="k-iin-note">Того, на кого заключён договор: ИИН для ИП и частных лиц, БИН для организаций</span>
+        </div>
+        <p class="msg" id="k-msg" role="status" aria-live="polite"></p>
+        <div class="row">
+          <button class="btn btn-gold" type="submit" id="k-go">Открыть договор</button>
+          <p>Не помните номер? <a href="tel:1456">1456</a></p>
+        </div>
+      </form>
+
+      <p class="demo-try" id="demo-try"><span>Демо-договоры:</span>
+        <button type="button" data-fill="Д-1/26">Д-1/26, с долгом</button>
+        <button type="button" data-fill="Д-2/26">Д-2/26, без долга</button>
+      </p>
+    </div>
+
+    <div class="inside">
+      <h2>В кабинете</h2>
+      <ul>
+        <li><b>По какой месяц оплачено</b><span>и есть ли задолженность, по каждому месяцу договорного года</span></li>
+        <li><b>Сколько и до какого числа</b><span>оплата до 5 числа за прошедший месяц</span></li>
+        <li><b>Оплата в Kaspi</b><span>в компанию, с которой заключён договор, без поиска реквизитов</span></li>
+        <li><b>Счёт на оплату</b><span>для бухгалтерии: с реквизитами и суммой прописью</span></li>
+      </ul>
+      <p class="who">Для клиентов всех компаний холдинга. Данные приходят из бухгалтерии.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ВНУТРИ: ДОГОВОР ═════════ -->
+<div id="acc" hidden>
+  <section class="acc-top" aria-labelledby="h-acc">
+    <div class="acc-bg" aria-hidden="true">
+      <div class="grid-lines"></div>
+      <svg viewBox="0 0 100 118"><path d="M5,3 L95,3 L95,62 C95,89 74,106 50,115 C26,106 5,89 5,62 Z"/><path d="M12,10 L88,10 L88,61.5 C88,84 70,98.5 50,106.5 C30,98.5 12,84 12,61.5 Z" opacity=".6"/></svg>
+    </div>
+    <div class="wrap">
+      <p class="crumbs"><a href="kabinet.html" id="crumb-out">Личный кабинет</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span id="crumb-num"></span></p>
+      <div class="acc-head">
+        <div>
+          <h1 id="h-acc" tabindex="-1"></h1>
+          <p class="meta" id="meta"></p>
+        </div>
+        <div class="status" id="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="acc-body" aria-label="Расчёты по договору">
+    <div class="wrap">
+      <div class="acc-grid">
+        <div class="terms">
+          <h2 id="terms-h"></h2>
+          <dl id="terms"></dl>
+        </div>
+        <aside class="pay" id="pay" aria-label="Оплата"></aside>
+      </div>
+
+      <figure class="book" aria-labelledby="book-h" style="margin-inline:0;margin-bottom:0">
+        <figcaption class="book-h">
+          <div><h2 id="book-h">Помесячно</h2><p id="book-sub"></p></div>
+          <ul class="legend">
+            <li><svg viewBox="0 0 100 118" aria-hidden="true"><path d="M5,3 L95,3 L95,62 C95,89 74,106 50,115 C26,106 5,89 5,62 Z" fill="#04291d"/></svg>оплачен</li>
+            <li><svg viewBox="0 0 100 118" aria-hidden="true"><path d="M5,3 L95,3 L95,62 C95,89 74,106 50,115 C26,106 5,89 5,62 Z" fill="url(#hatch)" stroke="#c2352b" stroke-width="6"/></svg>долг</li>
+            <li><svg viewBox="0 0 100 118" aria-hidden="true"><path d="M5,3 L95,3 L95,62 C95,89 74,106 50,115 C26,106 5,89 5,62 Z" fill="none" stroke="rgba(13,31,25,.45)" stroke-width="6" stroke-dasharray="12 10"/></svg>предстоит</li>
+          </ul>
+        </figcaption>
+        <ol class="months" id="months"></ol>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wire" aria-labelledby="h-wire">
+    <div class="wrap wire-in">
+      <div>
+        <h2 id="h-wire">Оплата переводом</h2>
+        <p class="lead">Для бухгалтерии организаций и ИП. Платёж уходит напрямую в компанию, с которой заключён договор.</p>
+      </div>
+      <div>
+        <dl id="wire"></dl>
+        <p class="stub">Реквизиты в макете — заглушки.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="acc-end">
+    <div class="wrap">
+      <p id="asof"></p>
+      <button class="out" type="button" id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>Выйти из договора</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ═════════ ПОДВАЛ ═════════ -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <svg viewBox="0 0 13855 800" class="slovo" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Фаворит Секьюрити">
+  <path transform="translate(0,800)" d="M326 0L326-21L418-36L418-140Q224-141 133-210.50Q42-280 42-420Q42-562 133.50-631Q225-700 418-700L418-784L326-798L326-820L620-820L620-798L528-784L528-700Q721-700 812.50-631Q904-562 904-420Q904-280 813-210.50Q722-141 528-140L528-36L620-21L620 0L326 0M418-163L418-677Q296-677 231-614.50Q166-552 166-447L166-393Q166-288 231-226Q296-164 418-163M528-163Q650-164 715-226Q780-288 780-393L780-447Q780-552 715-614.50Q650-677 528-677 M1187 0L973 0L973-21L1071-61L1360-820L1376-820L1649-36L1741-21L1741 0L1447 0L1447-21L1529-34L1444-271L1178-271L1097-61L1187-21L1187 0M1317-644L1186-292L1437-292 M1815 0L1815-21L1907-36L1907-764L1815-778L1815-800L2120-800Q2228-800 2292-780Q2356-760 2385-719.50Q2414-679 2414-613Q2414-469 2232-429L2232-424Q2343-409 2404.50-358Q2466-307 2466-216Q2466-106 2385.50-53Q2305 0 2168 0L1815 0M2017-432L2128-432Q2208-432 2251-477Q2294-522 2294-605L2294-611Q2294-775 2120-775L2017-775L2017-432M2017-24L2168-24Q2253-24 2300-73.50Q2347-123 2347-215L2347-226Q2347-317 2300.50-362Q2254-407 2168-407L2017-407 M3006 20Q2897 20 2811-33Q2725-86 2677-181.50Q2629-277 2629-400Q2629-523 2677-618.50Q2725-714 2811-767Q2897-820 3006-820Q3115-820 3201-767Q3287-714 3335-618.50Q3383-523 3383-400Q3383-277 3335-181.50Q3287-86 3201-33Q3115 20 3006 20M3006-3Q3078-3 3135.50-41Q3193-79 3226-151.50Q3259-224 3259-323L3259-477Q3259-576 3226-648.50Q3193-721 3135.50-759Q3078-797 3006-797Q2933-797 2876-759Q2819-721 2786-648.50Q2753-576 2753-477L2753-323Q2753-224 2786-151.50Q2819-79 2876-41Q2933-3 3006-3 M3532 0L3532-21L3624-36L3624-764L3532-778L3532-800L3846-800Q3994-800 4066-737Q4138-674 4138-555Q4138-436 4066-373Q3994-310 3846-310L3734-310L3734-36L3826-21L3826 0L3532 0M3734-334L3832-334Q4017-334 4017-535L4017-575Q4017-775 3832-775L3734-775 M4560 0L4266 0L4266-21L4358-36L4358-764L4266-778L4266-800L4560-800L4560-778L4468-764L4468-116L4858-736L4858-764L4765-778L4765-800L5061-800L5061-778L4968-764L4968-36L5061-21L5061 0L4765 0L4765-21L4858-36L4858-689L4468-69L4468-36L4560-21 M5648 0L5354 0L5354-21L5446-36L5446-775L5281-775L5205-577L5176-577L5176-800L5827-800L5827-577L5797-577L5722-775L5556-775L5556-36L5648-21  M6616 20Q6507 20 6425-33Q6343-86 6298.50-181Q6254-276 6254-400Q6254-524 6299.50-619.50Q6345-715 6428.50-767.50Q6512-820 6621-820Q6664-820 6708.50-805Q6753-790 6789-763L6856-820L6877-820L6877-572L6856-572L6794-727Q6759-759 6712.50-778Q6666-797 6621-797Q6551-797 6497.50-761Q6444-725 6414-656Q6384-587 6384-492L6384-309Q6384-214 6413-145Q6442-76 6494-39.50Q6546-3 6616-3Q6667-3 6718-25.50Q6769-48 6803-86L6861-247L6882-247L6882 10L6861 10L6789-41Q6753-12 6707 4Q6661 20 6616 20 M7664 0L7040 0L7040-21L7132-36L7132-764L7040-778L7040-800L7642-800L7642-571L7615-571L7538-775L7242-775L7242-415L7372-415L7431-560L7457-560L7457-244L7431-244L7371-391L7242-391L7242-24L7556-24L7638-244L7664-244 M8397 10Q8341 10 8313-17Q8285-44 8275-109L8251-278Q8241-349 8208-381Q8175-413 8102-413L8018-413L8018-36L8110-21L8110 0L7816 0L7816-21L7908-36L7908-764L7816-778L7816-800L8110-800L8110-778L8018-764L8018-437L8123-437Q8171-438 8205-474.50Q8239-511 8254-572L8285-698Q8299-754 8327.50-782Q8356-810 8396-810Q8429-810 8453.50-791Q8478-772 8478-741Q8478-712 8461.50-694Q8445-676 8418-676L8398-676Q8382-719 8348-719Q8315-719 8307-685L8276-559Q8264-512 8241-479.50Q8218-447 8188-433Q8271-423 8315-385Q8359-347 8369-282L8392-131Q8400-80 8409-60Q8418-40 8435-36Q8438-35 8444-35Q8474-35 8507-69L8524-51Q8470 10 8397 10 M8609 0L8609-22L8701-36L8701-764L8609-779L8609-800L8903-800L8903-779L8811-764L8811-450L8953-450Q9100-450 9172.50-394.50Q9245-339 9245-225Q9245-111 9172.50-55.50Q9100 0 8953 0L8609 0M8811-25L8939-25Q9032-25 9078-69Q9124-113 9124-205L9124-245Q9124-337 9078-381.50Q9032-426 8939-426L8811-426 M10094 20Q9986 20 9901-33.50Q9816-87 9768.50-182.50Q9721-278 9721-400L9721-401L9576-401L9576-36L9668-21L9668 0L9374 0L9374-21L9466-36L9466-764L9374-778L9374-800L9668-800L9668-778L9576-764L9576-426L9721-426Q9726-542 9775-631.50Q9824-721 9907-770.50Q9990-820 10094-820Q10202-820 10287-766.50Q10372-713 10419.50-617.50Q10467-522 10467-400Q10467-279 10419.50-183.50Q10372-88 10287.50-34Q10203 20 10094 20M10094-3Q10167-3 10223.50-42Q10280-81 10311.50-153.50Q10343-226 10343-323L10343-477Q10343-573 10311-645.50Q10279-718 10222.50-757.50Q10166-797 10094-797Q10022-797 9965.50-757.50Q9909-718 9877-645.50Q9845-573 9845-477L9845-323Q9845-226 9876.50-153.50Q9908-81 9964.50-42Q10021-3 10094-3 M10616 0L10616-21L10708-36L10708-764L10616-778L10616-800L10930-800Q11078-800 11150-737Q11222-674 11222-555Q11222-436 11150-373Q11078-310 10930-310L10818-310L10818-36L10910-21L10910 0L10616 0M10818-334L10916-334Q11101-334 11101-535L11101-575Q11101-775 10916-775L10818-775 M11644 0L11350 0L11350-21L11442-36L11442-764L11350-778L11350-800L11644-800L11644-778L11552-764L11552-116L11942-736L11942-764L11849-778L11849-800L12145-800L12145-778L12052-764L12052-36L12145-21L12145 0L11849 0L11849-21L11942-36L11942-689L11552-69L11552-36L11644-21 M12732 0L12438 0L12438-21L12530-36L12530-775L12365-775L12289-577L12260-577L12260-800L12911-800L12911-577L12881-577L12806-775L12640-775L12640-36L12732-21 M13319 0L13025 0L13025-21L13117-36L13117-764L13025-778L13025-800L13319-800L13319-778L13227-764L13227-116L13617-736L13617-764L13524-778L13524-800L13820-800L13820-778L13727-764L13727-36L13820-21L13820 0L13524 0L13524-21L13617-36L13617-689L13227-69L13227-36L13319-21" fill="currentColor"/></svg>
+      <p>Охранный холдинг в Казахстане</p>
+    </div>
+    <div class="ftr-mid">
+      <ul class="duty">
+        <li class="t1456"><a href="tel:1456"><b>1456</b></a><span>бесплатно с любого оператора</span></li>
+        <li><a href="tel:+77023537893"><b>+7 702 353 78 93</b></a><span>Астана, круглосуточно</span></li>
+        <li><a href="tel:+77023530392"><b>+7 702 353 03 92</b></a><span>филиалы, круглосуточно</span></li>
+      </ul>
+      <ul class="ftr-links">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="index.html#kalkulyator">Стоимость</a></li>
+        <li><a href="index.html#goroda">Города и адреса</a></li>
+        <li><a href="index.html#zayavka">Заявка</a></li>
+      </ul>
+    </div>
+    <div class="bot">
+      <p>© 2026 Охранный холдинг «Фаворит Секьюрити»</p>
+      <p class="demo-mark">Демо-данные</p>
+    </div>
+  </div>
+</footer>
+
+<!-- счёт на оплату -->
+<dialog class="inv" id="inv" aria-labelledby="inv-h">
+  <div class="inv-bar">
+    <b id="inv-h">Счёт на оплату</b>
+    <div class="acts">
+      <button class="btn btn-gold" type="button" id="inv-print">Распечатать или сохранить PDF</button>
+      <button class="btn btn-ghost" type="button" id="inv-close">Закрыть</button>
+    </div>
+  </div>
+  <article class="sheet" id="sheet"></article>
+</dialog>
+
+<script>
+(function(){
+  var shot=/shot/.test(location.search);
+  if(shot){document.documentElement.classList.add('shot')}
+  var reduce=shot||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(id){return document.getElementById(id)};
+
+  /* ── шапка ── */
+  var hdr=$('hdr');
+  function onScroll(){hdr.classList.toggle('solid',scrollY>40)}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var burger=$('burger'),nav=$('nav');
+  burger.addEventListener('click',function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню')});
+
+  /* ══════════════════════════════════════════════════════════
+     ДЕМО-ДАННЫЕ. Клиенты и реквизиты выдуманы. Настоящих
+     договоров здесь нет и быть не должно.
+     ══════════════════════════════════════════════════════════ */
+  var AS_OF='2026-12-02';
+  var ENTITY={name:'ТОО «Фаворит Секьюрити»',bin:'000000000000',iik:'KZ000000000000000000',bank:'АО «Демо-банк»',bik:'DEMOKZKA',kbe:'17',knp:'859',address:'г. Астана, ул. Примерная, 1',mode:'arrears',dueDay:5,vatRate:null};
+  var CONTRACTS={
+    '1/26':{demo:'dolg',number:'Д-1/26',signedOn:'2026-05-01',client:'ТОО «Пример»',clientId:'123456789012',needId:true,fee:15000,debt:30000,lastPayment:{amount:15000,paidOn:'2026-10-03'}},
+    '2/26':{demo:'chisto',number:'Д-2/26',signedOn:'2026-06-01',client:'ИП Демонстрационный А. А.',clientId:'210987654321',needId:false,fee:10000,debt:0,lastPayment:{amount:10000,paidOn:'2026-11-28'}}
+  };
+  var BY_DEMO={dolg:'1/26',chisto:'2/26'};
+
+  /* ── номер договора: как в lib/cabinet/contract-number.ts ── */
+  function contractKey(raw){
+    var c=String(raw).normalize('NFKC').toUpperCase().replace(/ДОГОВОР/g,'').replace(/[‐-―−]/g,'-').replace(/\\/g,'/').replace(/[\s№#]+/g,'');
+    var i=c.search(/\d/);return i<0?'':c.slice(i);
+  }
+
+  /* ── форматы: как в lib/cabinet/format.ts ── */
+  var NB=' ';
+  var MON=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+  var MON_G=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  var MON_S=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+  function tenge(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,NB)+NB+'₸'}
+  function num(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,NB)}
+  function amount2(n){var p=n.toFixed(2).split('.');return p[0].replace(/\B(?=(\d{3})+(?!\d))/g,NB)+','+p[1]}
+  function mnum(m){return((m%12)+12)%12}
+  function myear(m){return Math.floor(m/12)}
+  function monthOf(iso){var p=iso.split('-').map(Number);return p[0]*12+(p[1]-1)}
+  function monthLabel(m){return MON[mnum(m)]+' '+myear(m)}
+  function dateLong(iso){var p=iso.split('-').map(Number);return p[2]+' '+MON_G[p[1]-1]+' '+p[0]}
+  function dateDM(iso){var p=iso.split('-').map(Number);return p[2]+' '+MON_G[p[1]-1]}
+  function plural(n,a,b,c){var t=n%10,h=n%100;if(t===1&&h!==11)return a;if(t>=2&&t<=4&&(h<12||h>14))return b;return c}
+  function monthRange(a,b){if(a===b)return monthLabel(a);var f=myear(a)===myear(b)?MON[mnum(a)]:monthLabel(a);return f+' — '+monthLabel(b)}
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+  /* сумма прописью — как amountInWords */
+  var U_M=['','один','два','три','четыре','пять','шесть','семь','восемь','девять'],U_F=['','одна','две','три','четыре','пять','шесть','семь','восемь','девять'];
+  var TEENS=['десять','одиннадцать','двенадцать','тринадцать','четырнадцать','пятнадцать','шестнадцать','семнадцать','восемнадцать','девятнадцать'];
+  var TENS=['','','двадцать','тридцать','сорок','пятьдесят','шестьдесят','семьдесят','восемьдесят','девяносто'];
+  var HUN=['','сто','двести','триста','четыреста','пятьсот','шестьсот','семьсот','восемьсот','девятьсот'];
+  var SC=[{f:['','',''],fem:false},{f:['тысяча','тысячи','тысяч'],fem:true},{f:['миллион','миллиона','миллионов'],fem:false}];
+  function words(amount){
+    var t=Math.round(amount*100),w=Math.floor(t/100),ti=t%100,parts=[];
+    if(w===0)parts.push('ноль');
+    for(var s=0;w>0&&s<SC.length;s++){var tr=w%1000;w=Math.floor(w/1000);if(!tr)continue;
+      var ws=[HUN[Math.floor(tr/100)]],r=tr%100;
+      if(r>=10&&r<20)ws.push(TEENS[r-10]);else{ws.push(TENS[Math.floor(r/10)]);ws.push((SC[s].fem?U_F:U_M)[r%10])}
+      ws=ws.filter(Boolean);if(s>0)ws.push(plural(tr,SC[s].f[0],SC[s].f[1],SC[s].f[2]));parts.unshift(ws.join(' '))}
+    var x=parts.join(' ')+' тенге '+String(ti).padStart(2,'0')+' тиын';return x.charAt(0).toUpperCase()+x.slice(1)
+  }
+
+  /* ── расчёты: как billingStatus в lib/cabinet/billing.ts ──
+     Оплата до 5 числа за прошедший месяц. Долг раскладывается от
+     свежего месяца к старому; просрочка считается от срока самого
+     старого неоплаченного месяца. */
+  function pad(n){return String(n).padStart(2,'0')}
+  function dueOf(m){var t=ENTITY.mode==='advance'?m:m+1;return myear(t)+'-'+pad(mnum(t)+1)+'-'+pad(ENTITY.dueDay)}
+  function days(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)}
+  function billing(c){
+    var fee=c.fee,debt=c.debt,asOfM=monthOf(AS_OF);
+    var last=ENTITY.mode==='advance'?asOfM:asOfM-1,start=monthOf(c.signedOn);
+    var owed={},rem=Math.max(0,debt),keys=[];
+    for(var m=last;rem>0&&m>=start;m--){var p=Math.min(fee,rem);owed[m]=p;keys.push(m);rem-=p}
+    var carried=rem;
+    var fu=keys.length?Math.min.apply(null,keys):null;
+    var credit=Math.max(0,-debt),prepaid=fee>0?Math.floor(credit/fee+1e-9):0,creditLeft=credit-prepaid*fee;
+    var paidThrough=debt>0?(carried>0||fu===null?null:fu-1):last+prepaid;
+    if(paidThrough!==null&&paidThrough<start)paidThrough=null;
+    var state='clear';
+    if(debt>0)state=(carried>0||(fu!==null&&AS_OF>dueOf(fu)))?'overdue':'due';
+    var overdueDays=state==='overdue'&&fu!==null&&!carried?days(dueOf(fu),AS_OF):0;
+    var next=debt>0?last+1:last+1+prepaid;next=Math.max(next,start);
+    var nextAmt=debt>0||next!==last+1+prepaid?fee:fee-creditLeft;
+    var ws=Math.max(start,last-8),months=[];
+    for(var k=ws;k<ws+12;k++){
+      if(k<=last){var o=owed[k]||0;months.push({m:k,st:o===0?'paid':o<fee?'partial':'unpaid',owed:o,due:dueOf(k)})}
+      else if(debt<=0&&k<=last+prepaid)months.push({m:k,st:'prepaid',owed:0,due:dueOf(k)});
+      else months.push({m:k,st:'upcoming',owed:k===next?nextAmt:fee,due:dueOf(k)});
+    }
+    return{state:state,debt:Math.max(0,debt),credit:credit,last:last,paidThrough:paidThrough,
+      firstUnpaid:fu===null?null:{m:fu,due:dueOf(fu)},overdueDays:overdueDays,carried:carried,
+      next:{m:next,due:dueOf(next),amount:nextAmt},payNow:debt>0?debt:nextAmt,months:months,asOfM:asOfM}
+  }
+  function debtPeriod(b){if(b.debt<=0||!b.firstUnpaid||b.carried>0)return null;return monthRange(b.firstUnpaid.m,b.last)}
+
+  /* ── копирование ── */
+  var ICON_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+  var ICON_OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+  function copyBtn(value,label){return '<button type="button" class="copy" data-copy="'+esc(value)+'" aria-label="Скопировать: '+esc(label)+'">'+ICON_COPY+'<span>Копировать</span></button>'}
+  function doCopy(btn){
+    var v=btn.getAttribute('data-copy');
+    function ok(){btn.classList.add('done');btn.innerHTML=ICON_OK+'<span>Скопировано</span>';clearTimeout(btn._t);btn._t=setTimeout(function(){btn.classList.remove('done');btn.innerHTML=ICON_COPY+'<span>Копировать</span>'},1600)}
+    function fallback(){var t=document.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(ok,fallback);else fallback();
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(b)doCopy(b)});
+
+  /* ── щит месяца ── */
+  var SH='M5,3 L95,3 L95,62 C95,89 74,106 50,115 C26,106 5,89 5,62 Z';
+  function shield(cell,i,fee){
+    var id='c'+i,fill='';
+    if(cell.st==='paid'||cell.st==='prepaid'||cell.st==='unpaid')fill='<rect class="fl" x="0" y="0" width="100" height="118" clip-path="url(#'+id+')"/>';
+    if(cell.st==='partial'){var share=Math.max(0,1-cell.owed/fee),h=(118*share).toFixed(1);
+      fill='<rect class="fl debt" x="0" y="0" width="100" height="118" clip-path="url(#'+id+')"/><rect class="fl part" x="0" y="'+(118-h)+'" width="100" height="'+h+'" clip-path="url(#'+id+')"/>'}
+    var ck=(cell.st==='paid'||cell.st==='prepaid')?'<path class="ck" d="M31 55 l13 13 25-27"/>':'';
+    return '<svg viewBox="0 0 100 118" aria-hidden="true"><defs><clipPath id="'+id+'"><path d="'+SH+'"/></clipPath></defs>'+fill+'<path class="sh-o" d="'+SH+'"/>'+ck+'</svg>';
+  }
+
+  /* ══════════ отрисовка договора ══════════ */
+  var current=null;
+  function render(c){
+    current=c;var b=billing(c),period=debtPeriod(b);
+    document.title='Договор № '+c.number+' — Личный кабинет «Фаворит Секьюрити»';
+    $('crumb-num').textContent='Договор № '+c.number;
+    var h=$('h-acc');h.textContent=c.client;h.classList.toggle('long',Math.max.apply(null,c.client.split(' ').map(function(w){return w.length}))>11);
+    $('meta').innerHTML='<span>Договор <b class="nb">№ '+esc(c.number)+'</b> от '+dateLong(c.signedOn)+'</span><span>Исполнитель — '+esc(ENTITY.name)+'</span>';
+
+    /* титул: главный ответ одной цифрой */
+    var st;
+    if(b.state==='clear'){
+      st='<p class="flag ok"><i aria-hidden="true"></i>Задолженности нет</p>'+
+         '<p class="k">Оплачено по</p><p class="n word">'+(b.paidThrough!==null?monthLabel(b.paidThrough):'—')+'</p>'+
+         '<p class="s">включительно. Следующий платёж — <span class="nb">'+tenge(b.next.amount)+'</span> <span class="nb">до '+dateLong(b.next.due)+'</span></p>';
+    }else{
+      st='<p class="k">'+(b.state==='due'&&b.firstUnpaid?'К оплате до '+dateDM(b.firstUnpaid.due):'Задолженность')+'</p>'+
+         '<p class="n tnum">'+num(b.debt)+'<small>₸</small></p>'+
+         (period?'<p class="s">за '+period+'</p>':'')+
+         (b.state==='overdue'?'<p class="flag alarm"><i aria-hidden="true"></i>'+(b.overdueDays>0?'Просрочка '+b.overdueDays+' '+plural(b.overdueDays,'день','дня','дней'):'Просрочено')+'</p>':'');
+    }
+    $('status').innerHTML=st;
+
+    /* реквизиты договора */
+    $('terms-h').textContent='Расчёты на '+dateLong(AS_OF);
+    var rule='до '+ENTITY.dueDay+' числа за '+(ENTITY.mode==='advance'?'текущий':'прошедший')+' месяц';
+    var nextRule=ENTITY.mode==='advance'?'':'Например, '+MON[mnum(b.asOfM-1)]+' оплачивается до '+dateDM(dueOf(b.asOfM-1));
+    var debtDd=b.debt>0?'<dd class="owe"><b>'+tenge(b.debt)+'</b> '+(period?'за '+period:'включая остаток прошлых периодов')+'</dd>':(b.credit>0?'<dd>нет, переплата <b>'+tenge(b.credit)+'</b></dd>':'<dd>нет</dd>');
+    var lp=c.lastPayment;
+    $('terms').innerHTML=
+      row('Абонентская плата','<dd><b>'+tenge(c.fee)+'</b> в месяц</dd>')+
+      row('Срок оплаты','<dd>'+rule+'<span class="rule">'+nextRule+'</span></dd>')+
+      row('Оплачено по','<dd>'+(b.paidThrough!==null?monthLabel(b.paidThrough)+' включительно':'оплаченных месяцев по договору пока нет')+'</dd>')+
+      row('Задолженность',debtDd)+
+      row('Последняя оплата','<dd>'+(lp?'<b>'+tenge(lp.amount)+'</b>, '+dateLong(lp.paidOn):'нет данных')+'</dd>')+
+      row('Исполнитель','<dd>'+esc(ENTITY.name)+'</dd>');
+
+    /* к оплате */
+    var cap=b.debt>0?(period?'задолженность за '+period:'задолженность по договору'):'за '+monthLabel(b.next.m)+', до '+dateLong(b.next.due);
+    $('pay').innerHTML=
+      '<div><p class="k">К оплате</p><p class="sum tnum">'+num(b.payNow)+'<small>₸</small></p><p class="cap">'+cap+'</p></div>'+
+      '<button class="btn btn-kaspi" type="button" id="kaspi" aria-expanded="false" aria-controls="kaspi-note">Оплатить в Kaspi.kz</button>'+
+      '<p class="kaspi-note" id="kaspi-note" hidden>В демо оплата не проводится. На сайте кнопка откроет Kaspi с суммой <span class="nb">'+tenge(b.payNow)+'</span> и номером договора <span class="nb">'+esc(c.number)+'</span>.</p>'+
+      '<div class="cnum"><div><span>Номер договора</span><b>'+esc(c.number)+'</b></div>'+copyBtn(c.number,'номер договора')+'</div>'+
+      '<div class="alt"><button class="btn btn-ghost" type="button" data-invoice="'+(b.debt>0?'debt':'next')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Счёт на оплату</button>'+
+      (b.debt>0&&b.next.amount>0?'<button class="more" type="button" data-invoice="next">Счёт за '+monthLabel(b.next.m)+' — '+tenge(b.next.amount)+'</button>':'')+'</div>'+
+      '<p class="fine">Оплата появится в кабинете, когда бухгалтерия проведёт её в учёте.</p>';
+    $('kaspi').addEventListener('click',function(){var n=$('kaspi-note'),o=n.hidden;n.hidden=!o;this.setAttribute('aria-expanded',o)});
+
+    /* полоса месяцев */
+    var f=b.months[0].m,l=b.months[b.months.length-1].m;
+    $('book-sub').textContent='Договорный год: '+monthRange(f,l);
+    var ST={paid:'Оплачен',prepaid:'Оплачен вперёд',partial:'Не доплачено',unpaid:'Не оплачен'};
+    $('months').innerHTML=b.months.map(function(cell,i){
+      var now=cell.m===b.asOfM,owes=cell.st==='unpaid'||cell.st==='partial',up=cell.st==='upcoming';
+      var dp=cell.due.split('-').map(Number),text=up?'до '+dp[2]+' '+MON_S[dp[1]-1]:ST[cell.st];
+      var showYear=i===0||mnum(cell.m)===0;
+      var aria=monthLabel(cell.m)+(now?' (текущий месяц)':'')+': '+(up?'оплатить до '+dateLong(cell.due):text.toLowerCase())+(owes||up?', '+tenge(cell.owed):'');
+      return '<li class="m '+cell.st+(now?' now':'')+'" style="--i:'+i+'" aria-label="'+aria+'">'+
+        '<span class="mh" aria-hidden="true">'+MON_S[mnum(cell.m)]+(showYear?'<small>'+myear(cell.m)+'</small>':'')+'</span>'+
+        shield(cell,i,c.fee)+
+        '<span class="t" aria-hidden="true">'+text+'</span>'+
+        ((owes||up)?'<span class="a" aria-hidden="true">'+tenge(cell.owed)+'</span>':'')+'</li>';
+    }).join('');
+    var ms=$('months');ms.classList.remove('in');
+    if(reduce||!('IntersectionObserver' in window)){ms.classList.add('in')}
+    else{var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){ms.classList.add('in');io.disconnect()}},{threshold:.35});io.observe(ms)}
+
+    /* перевод */
+    var purpose='Оплата за услуги охраны по договору №'+c.number+(b.debt>0?(period?' за '+period:''):' за '+monthLabel(b.next.m));
+    var rows=[['Получатель',ENTITY.name,0],['БИН',ENTITY.bin,1,1],['ИИК',ENTITY.iik,1,1],['Банк',ENTITY.bank,0],['БИК',ENTITY.bik,1,1],['Кбе',ENTITY.kbe,0,1],['КНП',ENTITY.knp,0,1],['Назначение платежа',purpose,1]];
+    $('wire').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd'+(r[3]?' class="code"':'')+'>'+esc(r[1])+'</dd>'+(r[2]?copyBtn(r[1],r[0]):'<span></span>')+'</div>'}).join('');
+
+    $('asof').textContent='Данные бухгалтерии '+ENTITY.name+' на '+dateLong(AS_OF)+'.';
+  }
+  function row(t,dd){return '<div><dt>'+t+'</dt>'+dd+'</div>'}
+
+  /* ══════════ счёт на оплату (как InvoiceSheet) ══════════ */
+  function invoice(kind){
+    var c=current,b=billing(c),period=debtPeriod(b);
+    var yymm=String(myear(b.last)).slice(2)+pad(mnum(b.last)+1);
+    var key=contractKey(c.number),no='ЛК-'+key+'-'+yymm;
+    var contract='по договору №'+c.number+' от '+dateLong(c.signedOn);
+    var line=kind==='debt'
+      ?{no:no+'-Д',d:(period?'Услуги охраны '+contract+' за '+period+' (задолженность)':'Задолженность за услуги охраны '+contract+' на '+dateLong(AS_OF)),u:'усл.',sum:b.debt}
+      :{no:no,d:'Услуги охраны '+contract+' за '+monthLabel(b.next.m),u:'мес.',sum:b.next.amount};
+    var E=ENTITY;
+    $('sheet').innerHTML=
+      '<p class="wm">Демо-данные, реквизиты-заглушки</p>'+
+      '<div class="tbl-x"><table><caption>Образец платёжного поручения</caption><tbody>'+
+      '<tr><td style="width:55%"><b>Бенефициар:</b><br>'+esc(E.name)+'<br>БИН: '+E.bin+'</td><td><b>ИИК</b><br>'+E.iik+'</td><td class="c" style="width:70px"><b>Кбе</b><br>'+E.kbe+'</td></tr>'+
+      '<tr><td><b>Банк бенефициара:</b><br>'+esc(E.bank)+'</td><td><b>БИК</b><br>'+E.bik+'</td><td class="c"><b>КНП</b><br>'+E.knp+'</td></tr></tbody></table></div>'+
+      '<h3>Счёт на оплату № '+line.no+' от '+dateLong(AS_OF)+' г.</h3>'+
+      '<dl class="parties"><dt>Поставщик:</dt><dd>БИН / ИИН '+E.bin+', '+esc(E.name)+', '+esc(E.address)+'</dd>'+
+      '<dt>Покупатель:</dt><dd>БИН / ИИН '+c.clientId+', '+esc(c.client)+'</dd>'+
+      '<dt>Договор:</dt><dd style="font-weight:400">Договор №'+c.number+' от '+dateLong(c.signedOn)+'</dd></dl>'+
+      '<div class="tbl-x"><table><thead><tr><th class="c" style="width:32px"><b>№</b></th><th><b>Наименование</b></th><th class="c" style="width:64px"><b>Кол-во</b></th><th class="c" style="width:48px"><b>Ед.</b></th><th class="r" style="width:110px"><b>Цена</b></th><th class="r" style="width:110px"><b>Сумма</b></th></tr></thead>'+
+      '<tbody><tr><td class="c">1</td><td>'+esc(line.d)+'</td><td class="c">1</td><td class="c">'+line.u+'</td><td class="r">'+amount2(line.sum)+'</td><td class="r">'+amount2(line.sum)+'</td></tr></tbody></table></div>'+
+      '<div class="tot"><span>Итого:</span><span>'+amount2(line.sum)+'</span><span>Без налога (НДС)</span><span>—</span></div>'+
+      '<p style="margin:18px 0 0">Всего наименований 1, на сумму '+amount2(line.sum)+' KZT</p>'+
+      '<p style="margin:4px 0 0;font-weight:700">Всего к оплате: '+words(line.sum)+'</p>'+
+      '<div class="sign"><b>Исполнитель</b><i></i><span>/'+NB.repeat(24)+'/</span></div>'+
+      '<p class="foot">Счёт сформирован в личном кабинете по данным бухгалтерии на '+dateLong(AS_OF)+'. В назначении платежа укажите номер договора.</p>';
+    $('inv-h').textContent='Счёт № '+line.no;
+    var d=$('inv');if(d.showModal)d.showModal();else d.setAttribute('open','');
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-invoice]');if(b)invoice(b.getAttribute('data-invoice'))});
+  $('inv-close').addEventListener('click',function(){$('inv').close()});
+  $('inv-print').addEventListener('click',function(){print()});
+  $('inv').addEventListener('click',function(e){if(e.target===this)this.close()});
+
+  /* ══════════ вход и выход ══════════ */
+  var form=$('door'),inNum=$('k-num'),inIin=$('k-iin'),step2=$('k-step2'),msg=$('k-msg'),go=$('k-go');
+  var gate=$('gate'),acc=$('acc'),askedFor=null;
+  function say(text,kind){msg.textContent=text;msg.className='msg '+(kind||'')}
+  function open(c,focus){
+    render(c);gate.hidden=true;acc.hidden=false;
+    var q='?demo='+c.demo+(shot?'&shot':'');
+    try{history.replaceState(null,'',location.pathname+q)}catch(e){}
+    scrollTo(0,0);if(focus)$('h-acc').focus();
+  }
+  function close(){
+    acc.hidden=true;gate.hidden=false;current=null;askedFor=null;
+    form.reset();step2.hidden=true;say('');inNum.removeAttribute('aria-invalid');inIin.removeAttribute('aria-invalid');
+    document.title='Личный кабинет — Фаворит Секьюрити';
+    try{history.replaceState(null,'',location.pathname)}catch(e){}
+    scrollTo(0,0);inNum.focus();
+  }
+  inNum.addEventListener('input',function(){
+    inNum.removeAttribute('aria-invalid');
+    if(askedFor&&contractKey(inNum.value)!==askedFor){askedFor=null;step2.hidden=true;inIin.value='';say('')}
+  });
+  inIin.addEventListener('input',function(){inIin.removeAttribute('aria-invalid')});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var raw=inNum.value.trim(),key=contractKey(raw);
+    if(!key){inNum.setAttribute('aria-invalid','true');say('Введите номер договора, например Д-42/26.','err');inNum.focus();return}
+    var c=CONTRACTS[key];
+    go.disabled=true;go.textContent='Ищем договор…';
+    setTimeout(function(){
+      go.disabled=false;go.textContent='Открыть договор';say('');
+      if(!c){inNum.setAttribute('aria-invalid','true');say('Договор № '+raw+' не найден. Проверьте номер в договоре или позвоните на 1456.','err');inNum.focus();return}
+      if(c.needId){
+        var id=inIin.value.replace(/\D/g,'');
+        if(askedFor!==key){askedFor=key;step2.hidden=false;say('Для этого договора нужен ИИН или БИН. В демо: '+c.clientId.replace(/(\d{3})(?=\d)/g,'$1 ')+'.','info');inIin.focus();return}
+        if(id.length!==12){inIin.setAttribute('aria-invalid','true');say('ИИН или БИН — 12 цифр.','err');inIin.focus();return}
+        if(id!==c.clientId){inIin.setAttribute('aria-invalid','true');say('ИИН или БИН не совпадает с договором № '+c.number+'.','err');inIin.focus();return}
+      }
+      open(c,true);
+    },reduce?0:450);
+  });
+  document.querySelectorAll('[data-fill]').forEach(function(b){b.addEventListener('click',function(){
+    inNum.value=b.getAttribute('data-fill');inNum.dispatchEvent(new Event('input'));inNum.focus();
+  })});
+  $('logout').addEventListener('click',close);
+  $('crumb-out').addEventListener('click',function(e){e.preventDefault();close()});
+
+  /* прямые ссылки: ?demo=dolg и ?demo=chisto */
+  var m=location.search.match(/demo=(dolg|chisto)/);
+  if(m)open(CONTRACTS[BY_DEMO[m[1]]],false);
+
+  if(shot)addEventListener('load',function(){setTimeout(function(){document.documentElement.setAttribute('data-h',document.documentElement.scrollHeight)},300)});
+})();
+</script>
+</body>
+</html>

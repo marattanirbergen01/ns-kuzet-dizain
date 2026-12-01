@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Макеты сайта — показ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#07130e; --card:#0d1f17; --line:rgba(255,255,255,.12); --fg:#eef3ef; --muted:#9db3a6; --green:#3be8a0; --gold:#ccb46c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 'Onest', system-ui, sans-serif; }
+  .wrap { max-width:62rem; margin:0 auto; padding:3.5rem max(16px, env(safe-area-inset-left)) 4rem; }
+  h1 { font:700 clamp(1.8rem,1.2rem + 2.6vw,2.8rem)/1.1 'Unbounded', sans-serif; margin:0 0 .75rem; letter-spacing:-.01em; }
+  p.lead { color:var(--muted); margin:0 0 2.5rem; max-width:44rem; }
+  .grid { display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fit,minmax(18rem,1fr)); }
+  .card { border:1px solid var(--line); background:var(--card); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; }
+  .card img { width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; display:block; border-bottom:1px solid var(--line); }
+  .body { padding:1.25rem 1.25rem 1.4rem; display:flex; flex-direction:column; gap:.9rem; }
+  h2 { margin:0; font-size:1.25rem; }
+  .tag { font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); }
+  .links { display:flex; flex-wrap:wrap; gap:.6rem; }
+  a.btn { text-decoration:none; color:var(--fg); border:1px solid var(--line); padding:.6rem 1rem; border-radius:999px; font-weight:500; }
+  a.btn.primary { background:var(--green); color:#04130c; border-color:var(--green); }
+  a.btn:hover { border-color:var(--green); }
+  a.btn:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+  footer { margin-top:2.5rem; color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Новый сайт и личный кабинет</h1>
+  <p class="lead">Два варианта дизайна главной страницы и личного кабинета клиента. Страницы живые: калькулятор считает, ленты движутся. В кабинете — демо-договоры с выдуманными данными.</p>
+  <div class="grid">
+    <article class="card">
+      <img src="design/home-variants-2/r1-favorit/desktop-first.png" alt="Первый экран варианта «Фаворит Секьюрити»">
+      <div class="body">
+        <span class="tag">Вариант 1</span>
+        <h2>Фаворит Секьюрити</h2>
+        <div class="links">
+          <a class="btn primary" href="design/home-variants-2/r1-favorit/index.html">Главная</a>
+          <a class="btn" href="design/home-variants-2/r1-favorit/kabinet.html">Кабинет: вход</a>
+          <a class="btn" href="design/home-variants-2/r1-favorit/kabinet.html?demo=dolg">Кабинет: с долгом</a>
+          <a class="btn" href="design/home-variants-2/r1-favorit/kabinet.html?demo=chisto">Кабинет: без долга</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="design/home-variants-2/r2-nochnoy-pult/desktop-first.png" alt="Первый экран варианта «Ночной пульт»">
+      <div class="body">
+        <span class="tag">Вариант 2</span>
+        <h2>Ночной пульт · NS-Kuzet</h2>
+        <div class="links">
+          <a class="btn primary" href="design/home-variants-2/r2-nochnoy-pult/index.html">Главная</a>
+          <a class="btn" href="design/home-variants-2/r2-nochnoy-pult/kabinet.html">Кабинет: вход</a>
+          <a class="btn" href="design/home-variants-2/r2-nochnoy-pult/kabinet.html?demo=dolg">Кабинет: с долгом</a>
+          <a class="btn" href="design/home-variants-2/r2-nochnoy-pult/kabinet.html?demo=chisto">Кабинет: без долга</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <footer>Для входа в кабинет: договор Д-1/26 или Д-2/26; если спросит ИИН/БИН — 123456789012. Макеты для показа, формы ничего не отправляют.</footer>
+</div>
+</body>
+</html>

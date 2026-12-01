@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фаворит Секьюрити — охрана квартиры, дома и бизнеса под ключ</title>
+<meta name="description" content="Пультовая охрана с выездом ГБР в девяти городах Казахстана. Абонентская плата от 7 000 ₸ в месяц, оборудование и монтаж бесплатно. Звонок на 1456 бесплатный.">
+<meta property="og:title" content="Фаворит Секьюрити — охрана под ключ">
+<meta property="og:description" content="Сигнализация за один день, выезд ГБР по каждой тревоге. От 7 000 ₸ в месяц.">
+<meta property="og:image" content="../../../public/gbr-crew.jpg">
+<meta name="theme-color" content="#03211a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 118'%3E%3Cpath d='M5,3 L95,3 L95,62 C95,89 74,106 50,115 C26,106 5,89 5,62 Z' fill='%2304291d'/%3E%3Cpath d='M12,10 L88,10 L88,61.5 C88,84 70,98.5 50,106.5 C30,98.5 12,84 12,61.5 Z' fill='none' stroke='%23ccb46c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────────────────────
+   Токены. Цвета бренда взяты из SVG набора «Фаворит Секьюрити»:
+   зелёный #04291d, золото #ccb46c, светлый #f2f2ea.
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --night:#03211a;      /* фон ночных разделов — бренд-зелёный, углублённый */
+  --night-2:#062f25;    /* поверхности на ночи */
+  --brand:#04291d;      /* фирменный зелёный */
+  --gold:#ccb46c;       /* латунь: действие и свет */
+  --gold-hi:#e3cf8f;
+  --milk:#f2f2ea;       /* текст на ночи */
+  --ice:#eef2ee;        /* светлые разделы — холодный, не кремовый */
+  --white:#ffffff;
+  --ink:#0d1f19;        /* текст на светлом */
+  --ink-2:#44564f;
+  --line-d:rgba(242,242,234,.14);
+  --line-l:rgba(13,31,25,.12);
+  --alarm:#ff5a4e;      /* только тревога — не бренд */
+  --ok:#5fd39a;
+
+  --f-display:'Unbounded',system-ui,sans-serif;
+  --f-text:'Onest',system-ui,sans-serif;
+
+  --wrap:1400px;
+  --gut:clamp(20px,4vw,56px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.55 var(--f-text);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--gold);color:var(--brand);padding:12px 18px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:16px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.nb{white-space:nowrap}
+.tnum{font-variant-numeric:tabular-nums}
+
+h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,64px);line-height:1.02}
+.lead{font-size:clamp(17px,1.35vw,20px);line-height:1.55;max-width:46ch;color:var(--ink-2);margin:18px 0 0;text-wrap:pretty}
+.on-night .lead{color:rgba(242,242,234,.72)}
+
+/* ───── кнопки ───── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 28px;border-radius:999px;border:0;font:600 17px/1 var(--f-text);text-decoration:none;cursor:pointer;transition:transform .35s var(--ease),background-color .25s,box-shadow .35s,color .25s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-gold{background:var(--gold);color:var(--brand);box-shadow:0 0 0 0 rgba(204,180,108,.0),0 12px 40px -12px rgba(204,180,108,.65)}
+.btn-gold:hover{background:var(--gold-hi);transform:translateY(-2px);box-shadow:0 0 0 6px rgba(204,180,108,.16),0 18px 50px -12px rgba(204,180,108,.8)}
+.btn-ghost{background:rgba(242,242,234,.06);color:var(--milk);box-shadow:inset 0 0 0 1.5px rgba(242,242,234,.28)}
+.btn-ghost:hover{background:rgba(242,242,234,.12);box-shadow:inset 0 0 0 1.5px rgba(242,242,234,.6)}
+.btn-ink{background:var(--brand);color:var(--milk)}
+.btn-ink:hover{background:#0a3a2c;transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+
+/* ───── шапка ───── */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background-color .4s,backdrop-filter .4s,box-shadow .4s}
+.hdr.solid{background:rgba(3,33,26,.82);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 0 var(--line-d)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:84px}
+.logo{display:flex;align-items:center;color:var(--milk);text-decoration:none;flex:none}
+.logo svg{height:40px;width:auto}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{white-space:nowrap;color:rgba(242,242,234,.78);text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:999px;transition:color .2s,background-color .2s}
+.nav a:hover{color:var(--milk);background:rgba(242,242,234,.08)}
+.hdr-tel{white-space:nowrap;flex:none;display:flex;flex-direction:column;align-items:flex-end;text-decoration:none;color:var(--milk);line-height:1}
+.hdr-tel b{font:700 22px/1 var(--f-display);letter-spacing:-.02em}
+.hdr-tel span{font-size:12px;color:rgba(242,242,234,.6);margin-top:5px}
+.cab{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;color:var(--brand);background:var(--milk);text-decoration:none;font-weight:600;font-size:15px;transition:background-color .2s,transform .3s var(--ease)}
+.cab:hover{background:var(--white);transform:translateY(-1px)}
+.cab svg{width:18px;height:18px}
+.cab-short{display:none}
+.burger{display:none}
+
+/* ───── первый экран ───── */
+.hero{position:relative;min-height:max(100vh,860px);color:var(--milk);overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
+.hero-bg{position:absolute;inset:0;z-index:-1}
+.hero-bg .photo{position:absolute;left:0;right:0;top:0;height:min(100%,72vw);background:url("../../../assets/%D0%BF%D0%BE%D1%81%D1%82%D1%8B%20%D0%B8%D0%BD%D1%81%D1%82%D0%B0%D0%B3%D1%80%D0%B0%D0%BC/photo_2026-08-20%2001.58.03.jpeg") center top/100% auto no-repeat;opacity:.24;filter:blur(3px) saturate(.6);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 70% at 74% 46%,rgba(204,180,108,.30),transparent 62%),
+  radial-gradient(50% 60% at 12% 110%,rgba(30,120,90,.45),transparent 70%),
+  linear-gradient(90deg,var(--night) 0%,rgba(3,33,26,.92) 38%,rgba(3,33,26,.55) 70%,rgba(3,33,26,.75) 100%),
+  linear-gradient(0deg,var(--night) 0%,transparent 30%)}
+.glow{position:absolute;width:780px;height:780px;right:-60px;top:6%;border-radius:50%;background:radial-gradient(circle,rgba(227,207,143,.38),rgba(204,180,108,.08) 45%,transparent 68%);filter:blur(10px);animation:breathe 9s ease-in-out infinite;z-index:0}
+@keyframes breathe{50%{transform:scale(1.08) translate(-20px,10px);opacity:.75}}
+.grain{position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(242,242,234,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(242,242,234,.035) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(80% 70% at 60% 40%,#000,transparent);mask-image:radial-gradient(80% 70% at 60% 40%,#000,transparent)}
+
+.hero-in{flex:1;display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center;padding-top:108px;padding-bottom:28px;position:relative;z-index:1;width:100%}
+.live{display:inline-flex;align-items:center;gap:12px;font-size:15px;color:rgba(242,242,234,.78);padding:9px 18px 9px 14px;border-radius:999px;background:rgba(242,242,234,.06);box-shadow:inset 0 0 0 1px var(--line-d)}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(95,211,154,.6);animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(95,211,154,0)}100%{box-shadow:0 0 0 0 rgba(95,211,154,0)}}
+.hero h1{font-size:clamp(44px,5.3vw,80px);line-height:.98;letter-spacing:-.035em;margin:24px 0 0;font-weight:800}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:block;animation:rise 1.1s var(--ease) both}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.09s}
+.hero h1 .ln:nth-child(3)>span{animation-delay:.18s;color:var(--gold)}
+@keyframes rise{from{transform:translateY(105%)}}
+.hero .sub{font-size:clamp(17px,1.4vw,20px);color:rgba(242,242,234,.76);max-width:40ch;margin:22px 0 0;animation:fade 1s .45s both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.offer{display:flex;gap:0;margin-top:30px;border-radius:22px;background:rgba(242,242,234,.06);box-shadow:inset 0 0 0 1px var(--line-d);width:max-content;max-width:100%;animation:fade 1s .6s both;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.offer>*{padding:15px 26px}
+.offer>*+*{border-left:1px solid var(--line-d)}
+.offer small{display:block;font-size:13.5px;color:rgba(242,242,234,.62)}
+.offer .big{font:700 40px/1.05 var(--f-display);letter-spacing:-.03em;color:var(--milk);display:block;margin-top:4px}
+.offer .big em{font-style:normal;font-family:var(--f-text);font-weight:500;font-size:.48em;color:rgba(242,242,234,.66);letter-spacing:0;margin-left:4px}
+.offer .big .from{font-size:.48em;margin-right:6px;color:rgba(242,242,234,.66);letter-spacing:0}
+.offer a{text-decoration:none}
+.offer a .big{color:var(--gold)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px;animation:fade 1s .75s both}
+.hint{font-size:14px;color:rgba(242,242,234,.55);margin:16px 0 0;animation:fade 1s .9s both}
+
+/* щит-окно */
+.shield-wrap{position:relative;justify-self:center;width:min(100%,470px,58vh);aspect-ratio:100/118;animation:fade 1.3s .2s both}
+.shield{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 40px 80px rgba(0,0,0,.55))}
+.shield .ph{transform-origin:50% 40%;animation:kb 14s ease-out both}
+@keyframes kb{from{transform:scale(1.14)}}
+.shield .edge{fill:none;stroke:var(--gold);stroke-width:.9;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s .5s var(--ease) forwards}
+.shield .edge2{fill:none;stroke:rgba(227,207,143,.35);stroke-width:.35;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.8s .9s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.seal{position:absolute;width:30%;left:-10%;bottom:14%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5));animation:fade 1s 1.2s both}
+.seal .spin{animation:spin 50s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tag{position:absolute;right:-6%;bottom:30%;display:flex;align-items:center;gap:14px;padding:14px 20px 14px 16px;border-radius:18px;background:rgba(3,33,26,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(204,180,108,.35),0 20px 40px -10px rgba(0,0,0,.5);animation:fade 1s 1.5s both}
+.tag b{font:700 30px/1 var(--f-display);color:var(--gold);letter-spacing:-.03em}
+.tag span{font-size:14px;line-height:1.3;color:rgba(242,242,234,.8)}
+.caption{position:absolute;right:6%;bottom:-2%;font-size:13px;color:rgba(242,242,234,.5)}
+
+/* цифры доверия */
+.trust{position:relative;z-index:1;border-top:1px solid var(--line-d);width:100%}
+.trust dl{display:grid;grid-template-columns:repeat(5,1fr);margin:0}
+.trust dl>div{padding:22px 0 26px;padding-right:20px}
+.trust dl>div+div{padding-left:28px;border-left:1px solid var(--line-d)}
+.trust dt{font:700 clamp(30px,3vw,46px)/1 var(--f-display);letter-spacing:-.03em;color:var(--milk);white-space:nowrap}
+.trust dt small{font:500 15px/1 var(--f-text);letter-spacing:0;color:var(--gold);margin-left:6px}
+.trust dd{margin:10px 0 0;font-size:14.5px;line-height:1.4;color:rgba(242,242,234,.62)}
+
+/* ───── клиенты: бегущая лента ───── */
+.clients{background:var(--white);padding:84px 0 92px;overflow:hidden}
+.clients-h{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.clients h2{font-size:clamp(30px,3.4vw,48px)}
+.gov{display:flex;gap:16px;align-items:center;max-width:430px;font-size:15px;color:var(--ink-2);margin:0}
+.gov svg{width:44px;flex:none}
+.gov b{color:var(--ink);font-weight:600}
+.marquee{--gap:20px;margin-top:52px;display:flex;flex-direction:column;gap:var(--gap);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:var(--gap);width:max-content;animation:slide var(--dur,60s) linear infinite}
+.track.rev{animation-direction:reverse;--dur:70s}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(calc(-50% - var(--gap)/2))}}
+.logo-cell{width:220px;height:116px;flex:none;display:grid;place-items:center;padding:20px 28px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px var(--line-l);transition:background-color .3s,box-shadow .3s}
+.logo-cell img{max-width:100%;max-height:64px;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply;transition:transform .4s var(--ease)}
+.logo-cell:hover{background:var(--white);box-shadow:inset 0 0 0 1px rgba(204,180,108,.7),0 12px 30px -16px rgba(4,41,29,.35)}
+.logo-cell:hover img{transform:scale(1.06)}
+.logo-cell.dark-src img{mix-blend-mode:normal}
+
+/* ───── светлые разделы ───── */
+.sec{padding:120px 0;background:var(--ice);position:relative}
+.sec.white{background:var(--white)}
+.sec-h{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end;margin-bottom:56px}
+.sec-h .lead{margin:0;justify-self:end}
+.on-night{background:var(--night);color:var(--milk)}
+
+/* выбор объекта */
+.objs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.obj{position:relative;border:0;padding:0;border-radius:26px;overflow:hidden;aspect-ratio:3/3.6;cursor:pointer;text-align:left;background:var(--brand);color:var(--milk);isolation:isolate;text-decoration:none;display:block}
+.obj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease);z-index:-2}
+.obj::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,33,26,0) 35%,rgba(3,33,26,.88) 100%);transition:opacity .4s}
+.obj:hover img,.obj:focus-visible img{transform:scale(1.07)}
+.obj .pr{position:absolute;top:16px;left:16px;padding:8px 14px;border-radius:999px;background:rgba(242,242,234,.92);color:var(--brand);font:600 14px/1 var(--f-text)}
+.obj .cap{position:absolute;left:22px;right:22px;bottom:22px}
+.obj b{display:block;font:700 24px/1.1 var(--f-display);letter-spacing:-.02em}
+.obj .cap span{display:block;margin-top:8px;font-size:14.5px;line-height:1.4;color:rgba(242,242,234,.78);max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s}
+.obj:hover .cap span,.obj:focus-visible .cap span{max-height:80px;opacity:1}
+.obj .go{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--brand);transform:scale(.6);opacity:0;transition:transform .4s var(--ease),opacity .3s}
+.obj:hover .go,.obj:focus-visible .go{transform:none;opacity:1}
+.obj .go svg{width:20px;height:20px}
+.obj.other{background:radial-gradient(90% 70% at 70% 20%,rgba(204,180,108,.35),transparent 60%),var(--brand);display:flex;flex-direction:column;justify-content:space-between;padding:26px}
+.obj.other::after{display:none}
+.obj.other svg.sh{width:64px}
+.obj.other b{font-size:24px}
+.obj.other p{margin:10px 0 0;font-size:15px;color:rgba(242,242,234,.75)}
+
+/* проявление кадра при прокрутке — единый ход для всех фото */
+.reveal{clip-path:inset(14% 6% 14% 6% round 26px);transition:clip-path 1.2s var(--ease)}
+.reveal.in{clip-path:inset(0 0 0 0 round 26px)}
+
+/* калькулятор */
+.calc{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.steps{background:var(--white);border-radius:28px;padding:12px 40px;box-shadow:0 1px 0 var(--line-l)}
+.step{padding:28px 0}
+.step+.step{border-top:1px solid var(--line-l)}
+.step h3{font:600 20px/1.2 var(--f-display);letter-spacing:-.015em;display:flex;align-items:baseline;gap:14px}
+.step h3 i{font-style:normal;font-size:14px;color:var(--ink-2);font-family:var(--f-text);font-weight:600;width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--line-l);flex:none;transform:translateY(-2px)}
+.step h3 small{font:400 14px var(--f-text);color:var(--ink-2);letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:0;min-height:46px;padding:0 18px;border-radius:999px;background:var(--ice);color:var(--ink);font-size:15.5px;font-weight:500;cursor:pointer;transition:background-color .2s,color .2s,box-shadow .2s,transform .2s}
+.chip:hover{box-shadow:inset 0 0 0 1.5px rgba(4,41,29,.35)}
+.chip[aria-pressed=true]{background:var(--brand);color:var(--milk)}
+.chip.multi[aria-pressed=true]::before{content:"";display:inline-block;width:12px;height:7px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg) translateY(-3px);margin-right:10px}
+.chip.ext{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line-l)}
+.chip.ext[aria-pressed=true]{background:var(--ink-2);color:var(--white);box-shadow:none}
+.fine{font-size:14px;color:var(--ink-2);margin:14px 0 0;line-height:1.5}
+.on-night .fine,.result .fine{color:rgba(242,242,234,.58)}
+.result{position:sticky;top:104px;border-radius:28px;padding:36px;color:var(--milk);background:radial-gradient(120% 80% at 100% 0%,rgba(204,180,108,.28),transparent 55%),var(--brand);overflow:hidden;isolation:isolate}
+.result::before{content:"";position:absolute;inset:auto -30% -40% auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(30,120,90,.55),transparent 70%);z-index:-1}
+.result .k{font-size:15px;color:rgba(242,242,234,.66);margin:0}
+.price{display:flex;align-items:baseline;gap:10px;margin:12px 0 0;min-height:96px;flex-wrap:wrap}
+.price .from{font-size:20px;color:rgba(242,242,234,.66)}
+.price .n{font:800 clamp(56px,5.6vw,84px)/1 var(--f-display);letter-spacing:-.045em;display:inline-block;color:var(--milk)}
+.price .n.tick{animation:tick .55s var(--ease)}
+@keyframes tick{from{transform:translateY(40%);opacity:0;filter:blur(6px)}}
+.price .u{font-size:18px;color:var(--gold)}
+.price.none{font:500 19px/1.4 var(--f-text);color:rgba(242,242,234,.86)}
+.sumline{font-size:14.5px;color:rgba(242,242,234,.7);margin:14px 0 0;line-height:1.5}
+.inc{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.inc li{display:flex;gap:12px;align-items:center;font-size:15.5px}
+.inc li::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:rgba(204,180,108,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ccb46c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.extra{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:rgba(242,242,234,.07);font-size:14px;color:rgba(242,242,234,.8)}
+.rform{margin-top:26px;padding-top:24px;border-top:1px solid var(--line-d);display:grid;gap:10px}
+.rform .t{font:600 17px/1.3 var(--f-text)}
+.fld{width:100%;min-height:54px;padding:0 18px;border-radius:14px;border:0;background:rgba(242,242,234,.08);box-shadow:inset 0 0 0 1px rgba(242,242,234,.18);color:var(--milk);font-size:16px;transition:box-shadow .2s,background-color .2s}
+.fld::placeholder{color:rgba(242,242,234,.45)}
+.fld:hover{box-shadow:inset 0 0 0 1px rgba(242,242,234,.36)}
+.fld:focus{outline:none;box-shadow:inset 0 0 0 2px var(--gold);background:rgba(242,242,234,.11)}
+.fld[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--alarm)}
+.msg{min-height:1.4em;margin:4px 0 0;font-size:14.5px}
+.msg.ok{color:var(--ok)}
+.msg.err{color:#ff9b93}
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.terms>div{padding:32px 36px;border-radius:24px;background:var(--white)}
+.terms>div.paid{background:transparent;box-shadow:inset 0 0 0 1px var(--line-l)}
+.terms h3{font:600 18px/1.2 var(--f-display);letter-spacing:-.01em}
+.terms ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px;color:var(--ink-2)}
+.terms li{padding-left:22px;position:relative}
+.terms li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--gold)}
+.terms .paid li::before{background:var(--ink-2);opacity:.4}
+
+/* ───── как подключиться ───── */
+.how{padding:130px 0 120px;position:relative;overflow:hidden;isolation:isolate}
+.how-bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 90% 10%,rgba(204,180,108,.16),transparent 60%),var(--night)}
+.how-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+.how-pic{position:sticky;top:110px;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/4.4;background:var(--night-2)}
+.how-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;filter:grayscale(1) contrast(1.2) brightness(.95)}
+.how-pic::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,#e3cf8f 0%,#0f5a43 55%,#03211a 100%);mix-blend-mode:multiply;opacity:.92}
+.how-pic figcaption{position:absolute;z-index:2;left:24px;bottom:22px;right:24px;font-size:15px;color:rgba(242,242,234,.86);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.how-pic::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 55%,rgba(3,33,26,.8))}
+.steps-list{margin:48px 0 0;position:relative}
+.steps-list ol{list-style:none;margin:0;padding:0}
+.steps-list::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:2px;background:var(--line-d)}
+.steps-list .fill{position:absolute;left:27px;top:28px;width:2px;height:calc(100% - 56px);background:linear-gradient(var(--gold),var(--gold-hi));transform-origin:top;transform:scaleY(var(--p,0));box-shadow:0 0 14px rgba(204,180,108,.7)}
+.steps-list li{display:grid;grid-template-columns:56px 1fr;gap:26px;padding:0 0 40px;position:relative}
+.steps-list li:last-child{padding-bottom:0}
+.steps-list .num{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 20px/1 var(--f-display);background:var(--night);box-shadow:inset 0 0 0 1.5px rgba(242,242,234,.25);color:rgba(242,242,234,.7);transition:background-color .5s,color .5s,box-shadow .5s;position:relative}
+.steps-list li.on .num{background:var(--gold);color:var(--brand);box-shadow:0 0 0 8px rgba(204,180,108,.14)}
+.steps-list h3{font:600 clamp(21px,1.9vw,27px)/1.2 var(--f-display);letter-spacing:-.02em;padding-top:12px}
+.steps-list p{margin:10px 0 0;color:rgba(242,242,234,.68);max-width:46ch}
+.how-cta{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:52px;padding-left:82px}
+.how-cta p{margin:0;color:rgba(242,242,234,.66);font-size:15.5px}
+.how-cta a:not(.btn){color:var(--gold);font-weight:600;text-decoration:none}
+
+/* ───── оборудование ───── */
+.equip{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:28px;background:var(--ice);overflow:hidden}
+.facts>div{padding:34px 32px}
+.facts>div:nth-child(odd){border-right:1px solid var(--line-l)}
+.facts>div:nth-child(-n+2){border-bottom:1px solid var(--line-l)}
+.facts svg{width:34px;height:34px;color:var(--brand)}
+.facts h3{font:600 19px/1.2 var(--f-display);letter-spacing:-.01em;margin-top:22px}
+.facts p{margin:10px 0 0;font-size:15.5px;color:var(--ink-2)}
+.kit{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;gap:16px}
+.kit figure{margin:0;border-radius:24px;background:#f4f5f3;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.kit .im{aspect-ratio:1/1.05;overflow:hidden;display:grid;place-items:center;background:#fff}
+.kit .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.kit .im img.contain{object-fit:contain;padding:18%}
+.kit figure:hover img{transform:scale(1.06)}
+.kit figcaption{padding:14px 18px 18px;font-size:14px;color:var(--ink-2)}
+.kit figcaption b{display:block;color:var(--ink);font-size:16px;font-weight:600}
+.zero{grid-column:1/-1;border-radius:24px;padding:28px 32px;display:flex;align-items:center;gap:28px;background:radial-gradient(80% 140% at 0% 50%,rgba(204,180,108,.3),transparent 60%),var(--brand);color:var(--milk)}
+.zero .n{font:800 84px/1 var(--f-display);letter-spacing:-.05em;color:var(--gold)}
+.zero .n small{font-size:.42em;margin-left:4px}
+.zero p{margin:0;font-size:17px;max-width:30ch}
+
+/* ───── ГБР ───── */
+.gbr{position:relative;overflow:hidden;isolation:isolate;padding:0}
+.gbr-in{display:grid;grid-template-columns:1fr 1fr;min-height:780px}
+.gbr-txt{padding:120px var(--gut) 110px max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut)));display:flex;flex-direction:column;justify-content:center}
+.gbr-pic{position:relative;overflow:hidden}
+.gbr-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;filter:saturate(.85) contrast(1.05)}
+.gbr-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--night) 0%,rgba(3,33,26,.25) 30%,transparent 60%),linear-gradient(0deg,rgba(3,33,26,.7),transparent 40%)}
+.timer{display:flex;align-items:baseline;gap:18px;margin:0}
+.timer small{font:500 22px/1 var(--f-text);color:rgba(242,242,234,.66)}
+.timer b{font:800 clamp(140px,15vw,230px)/.82 var(--f-display);letter-spacing:-.07em;color:var(--gold);text-shadow:0 0 60px rgba(204,180,108,.45)}
+.timer span{font:600 30px/1 var(--f-display);letter-spacing:-.02em}
+.gbr h2{margin-top:30px;font-size:clamp(30px,3.2vw,46px)}
+.route{margin:40px 0 0;position:relative}
+.route ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.route::before{content:"";position:absolute;left:6px;right:6px;top:6px;height:2px;background:var(--line-d)}
+.route .car{position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(204,180,108,.2),0 0 24px var(--gold);transition:left 3.2s cubic-bezier(.5,0,.3,1)}
+.route.go .car{left:calc(100% - 14px)}
+.route li{padding:28px 14px 0 0;font-size:14.5px;line-height:1.4;color:rgba(242,242,234,.72);position:relative}
+.route li::before{content:"";position:absolute;left:1px;top:1px;width:12px;height:12px;border-radius:50%;background:var(--night);box-shadow:inset 0 0 0 2px rgba(242,242,234,.35)}
+.route li:first-child::before{background:var(--alarm);box-shadow:0 0 0 5px rgba(255,90,78,.2)}
+.route li b{display:block;color:var(--milk);font-weight:600;margin-bottom:4px}
+.gbr .fine{max-width:52ch}
+
+/* ───── города ───── */
+.cities{padding:40px 0 130px}
+.geo{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;margin-top:56px}
+.map svg{width:100%;height:auto;overflow:visible}
+.map .land{fill:rgba(242,242,234,.05);stroke:rgba(204,180,108,.45);stroke-width:1.2}
+.map .rays line{stroke:rgba(204,180,108,.55);stroke-width:1.3;stroke-dasharray:4 6;stroke-dashoffset:0;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.map .pt{fill:var(--gold)}
+.map .pt.hub{fill:var(--gold-hi)}
+.map .hubring{fill:none;stroke:var(--gold);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:ring 2.6s ease-out infinite}
+@keyframes ring{from{transform:scale(.5);opacity:1}to{transform:scale(2.4);opacity:0}}
+.map .lbl{fill:rgba(242,242,234,.78);font:500 17px var(--f-text)}
+.map .lbl.hub{fill:var(--milk);font:700 20px var(--f-display)}
+.map .pt{transition:r .3s}
+.map .pt.hl{r:10}
+.city-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.city-list li{border-radius:16px;padding:14px 18px;transition:background-color .25s;cursor:default}
+.city-list li:hover{background:rgba(242,242,234,.07)}
+.city-list b{display:block;font:600 17px/1.2 var(--f-display);letter-spacing:-.01em}
+.city-list span{display:block;font-size:13.5px;line-height:1.35;color:rgba(242,242,234,.56);margin-top:5px}
+.city-list .hq{grid-column:1/-1;background:rgba(204,180,108,.12);box-shadow:inset 0 0 0 1px rgba(204,180,108,.3)}
+.city-list .hq b{color:var(--gold)}
+.strip{margin-top:64px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.strip .track{--gap:16px;--dur:80s}
+.strip:hover .track{animation-play-state:paused}
+.strip figure{flex:none;width:340px;margin:0;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:16/10}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.strip figure:hover img{transform:scale(1.06)}
+.strip figcaption{position:absolute;left:16px;bottom:14px;font:600 17px var(--f-display);letter-spacing:-.01em;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.strip figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(3,33,26,.75))}
+.strip figcaption{z-index:1}
+
+/* ───── акция ───── */
+.ticker-wrap{overflow-x:clip;position:relative;z-index:3}
+.ticker{background:var(--gold);color:var(--brand);transform:rotate(-2.2deg);margin:-28px -40px 0;position:relative;z-index:3;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);overflow:hidden}
+.ticker .track{--gap:0px;--dur:38s;padding:18px 0}
+.ticker span{font:800 clamp(20px,2vw,30px)/1 var(--f-display);letter-spacing:-.02em;white-space:nowrap;padding:0 26px;display:flex;align-items:center;gap:52px}
+.ticker span::after{content:"";width:16px;height:19px;background:var(--brand);clip-path:path("M1,0 L15,0 L15,9 C15,14 12,17 8,19 C4,17 1,14 1,9 Z");flex:none}
+.promo{background:var(--white);padding:150px 0 130px;margin-top:-30px;position:relative;overflow:hidden}
+.promo-in{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.promo .zero-big{font:800 clamp(160px,22vw,330px)/.8 var(--f-display);letter-spacing:-.08em;margin:0;color:var(--brand);position:relative;display:inline-block}
+.promo .zero-big small{font-size:.38em;letter-spacing:-.03em;color:var(--gold);margin-left:.06em}
+.promo h2{font-size:clamp(30px,3.2vw,46px);margin-top:20px}
+.promo .lead{color:var(--ink-2)}
+.promo-card{border-radius:28px;padding:36px;background:var(--ice);display:grid;gap:22px;position:relative}
+.promo-card .till{display:flex;align-items:center;gap:20px}
+.promo-card .till svg{width:96px;flex:none}
+.promo-card .till small{display:block;font-size:14px;color:var(--ink-2)}
+.promo-card .till b{display:block;font:700 26px/1.15 var(--f-display);letter-spacing:-.02em;margin-top:4px}
+.promo-card .fine{margin:0}
+.promo-card .btn{justify-self:start}
+
+/* ───── заявка ───── */
+.lead-sec{position:relative;overflow:hidden;isolation:isolate;padding:130px 0}
+.lead-bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(45% 60% at 80% 40%,rgba(204,180,108,.2),transparent 70%),radial-gradient(50% 60% at 10% 100%,rgba(30,120,90,.4),transparent 70%),var(--night)}
+.lead-bg svg{position:absolute;right:-6%;top:-10%;height:130%;width:auto;opacity:.5}
+.lead-bg svg path{fill:none;stroke:var(--gold);stroke-width:.25}
+.lead-in{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:start}
+.lead-sec h2{font-size:clamp(36px,4.2vw,62px)}
+.big1456{display:inline-flex;flex-direction:column;margin-top:44px;text-decoration:none}
+.big1456 b{font:800 clamp(80px,9vw,140px)/.9 var(--f-display);letter-spacing:-.06em;color:var(--gold);text-shadow:0 0 50px rgba(204,180,108,.35);transition:text-shadow .3s}
+.big1456:hover b{text-shadow:0 0 70px rgba(204,180,108,.7)}
+.big1456 span{margin-top:12px;font-size:15px;color:rgba(242,242,234,.66)}
+.wa{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:var(--milk);font-weight:600;text-decoration:none;padding:10px 0;border-bottom:1.5px solid rgba(242,242,234,.3)}
+.wa:hover{border-color:var(--gold)}
+.wa svg{width:20px;height:20px;color:var(--ok)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:38px;border-radius:30px;background:rgba(6,47,37,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--line-d),0 40px 80px -30px rgba(0,0,0,.6)}
+.form .full{grid-column:1/-1}
+.form label.l{display:block;font-size:14px;color:rgba(242,242,234,.72);margin-bottom:8px}
+select.fld{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ccb46c' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:18px;padding-right:44px}
+select.fld option{background:var(--brand);color:var(--milk)}
+textarea.fld{min-height:110px;padding:14px 18px;resize:vertical}
+.consent{display:flex;gap:12px;font-size:14px;color:rgba(242,242,234,.66);align-items:flex-start}
+.consent input{width:20px;height:20px;accent-color:var(--gold);margin:1px 0 0;flex:none}
+.consent a{color:var(--milk)}
+.send{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.send p{margin:0;font-size:13.5px;color:rgba(242,242,234,.55);max-width:34ch}
+
+/* ───── подвал ───── */
+.ftr{background:#021812;color:var(--milk);padding:90px 0 40px;position:relative;overflow:hidden}
+.ftr .slovo{width:100%;height:auto;color:rgba(242,242,234,.92);display:block}
+.ftr-top{display:flex;justify-content:space-between;align-items:end;gap:40px;padding-bottom:56px;border-bottom:1px solid var(--line-d)}
+.ftr-top .slovo{max-width:780px}
+.ftr-top p{margin:0;color:rgba(242,242,234,.55);font-size:15px;white-space:nowrap}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;gap:40px;padding:56px 0}
+.cols h3{font:600 15px/1.2 var(--f-text);color:var(--gold);letter-spacing:0}
+.cols ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.cols a{color:rgba(242,242,234,.76);text-decoration:none;font-size:15.5px}
+.cols a:hover{color:var(--milk);text-decoration:underline;text-underline-offset:4px}
+.duty li span{display:block;font-size:13.5px;color:rgba(242,242,234,.5);margin-top:2px}
+.duty b{font-weight:600;color:var(--milk);font-size:17px}
+.duty .t1456 b{font:800 30px/1 var(--f-display);color:var(--gold);letter-spacing:-.03em}
+.bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:28px;border-top:1px solid var(--line-d);font-size:14px;color:rgba(242,242,234,.5)}
+.bot p{margin:0}
+.bot nav{display:flex;gap:24px}
+.bot a{color:rgba(242,242,234,.62);text-decoration:none}
+.bot a:hover{color:var(--milk)}
+
+.mbar{display:none}
+
+/* ─────────── адаптив ─────────── */
+@media (max-width:1240px){
+  .nav a{padding:10px 8px;font-size:14px}
+  .hdr-tel span{display:none}
+}
+@media (max-width:1100px){
+  .nav{display:none}
+  .burger{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;border:0;background:rgba(242,242,234,.08);color:var(--milk);cursor:pointer;margin-left:auto}
+  .burger svg{width:22px;height:22px}
+  .nav.open{display:flex;position:fixed;inset:84px 0 auto;flex-direction:column;padding:16px var(--gut) 28px;background:rgba(3,33,26,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line-d)}
+  .nav.open a{font-size:19px;padding:14px 4px}
+  .hero-in{grid-template-columns:1fr;padding-bottom:56px}
+  .hero-copy{justify-self:stretch;width:100%}
+  .shield-wrap{width:min(440px,70%);margin-top:24px}
+  .trust dl{grid-template-columns:repeat(3,1fr)}
+  .trust dl>div:nth-child(4){border-left:0;padding-left:0}
+  .objs{grid-template-columns:repeat(3,1fr)}
+  .calc,.how-grid,.equip,.geo,.promo-in,.lead-in{grid-template-columns:1fr}
+  .result{position:relative;top:0}
+  .how-pic{position:relative;top:0}
+  .gbr-in{grid-template-columns:1fr}
+  .gbr-txt{padding:100px var(--gut) 40px}
+  .gbr-pic{min-height:420px}
+  .gbr-pic::after{background:linear-gradient(180deg,var(--night) 0%,transparent 40%),linear-gradient(0deg,var(--night),transparent 40%)}
+  .sec-h{grid-template-columns:1fr}
+  .sec-h .lead{justify-self:start}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .hdr .wrap{height:68px;gap:12px}
+  .logo svg{height:22px}
+  .cab-full{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .cab-short{display:inline}
+  .hdr-tel{display:none}
+  .cab{height:42px;padding:0 14px;font-size:14px}
+  .burger{width:42px;height:42px}
+  .nav.open{inset:68px 0 auto}
+  .hero{min-height:0}
+  .hero-in{grid-template-columns:1fr;padding-top:96px;gap:0}
+  .hero-copy{display:contents}
+  .live{order:1;justify-self:start;font-size:13.5px}
+  .hero h1{order:2;margin-top:18px;font-size:42px}
+  .hero .sub{order:3;margin-top:16px}
+  .shield-wrap{order:7;width:74%;margin:36px auto 8px}
+  .offer{order:4;width:100%;margin-top:24px;flex-direction:column}
+  .offer>*{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .offer>*+*{border-left:0;border-top:1px solid var(--line-d)}
+  .offer small{max-width:9em;line-height:1.3}
+  .offer .big{font-size:30px;margin:0;white-space:nowrap}
+  .ctas{order:5;flex-direction:column;margin-top:16px;gap:10px}
+  .ctas .btn{width:100%}
+  .hint{order:7}
+  .tag{right:-8%;bottom:28%;padding:10px 14px 10px 12px}
+  .tag b{font-size:22px}
+  .tag span{font-size:12.5px}
+  .seal{width:34%;left:-12%}
+  .caption{display:none}
+  .glow{width:520px;height:520px;right:-180px;top:34%}
+  .trust dl{grid-template-columns:1fr 1fr}
+  .trust dl>div{padding:22px 0 24px}
+  .trust dl>div+div{padding-left:0;border-left:0}
+  .trust dl>div:nth-child(even){padding-left:20px;border-left:1px solid var(--line-d)}
+  .trust dl>div:nth-child(n+3){border-top:1px solid var(--line-d)}
+  .trust dl>div:last-child{grid-column:1/-1;padding-left:0;border-left:0}
+  .trust dd{font-size:13.5px}
+  .clients{padding:64px 0 72px}
+  .marquee{margin-top:36px;--gap:12px}
+  .logo-cell{width:156px;height:88px;padding:14px 18px;border-radius:16px}
+  .logo-cell img{max-height:48px}
+  .sec{padding:80px 0}
+  .sec-h{margin-bottom:36px}
+  .objs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--gut));padding:0 var(--gut) 6px;gap:12px;scrollbar-width:none}
+  .objs::-webkit-scrollbar{display:none}
+  .obj{flex:0 0 72%;scroll-snap-align:start;aspect-ratio:3/3.8}
+  .obj .cap span{max-height:80px;opacity:1}
+  .steps{padding:4px 20px;border-radius:22px}
+  .step{padding:22px 0}
+  .chip{min-height:44px;padding:0 15px;font-size:15px}
+  .result{padding:26px 22px;border-radius:22px}
+  .terms{grid-template-columns:1fr}
+  .terms>div{padding:26px 22px}
+  .how{padding:88px 0}
+  .how-grid{gap:40px}
+  .how-cta{padding-left:0}
+  .how-cta .btn{width:100%}
+  .facts{grid-template-columns:1fr}
+  .facts>div:nth-child(odd){border-right:0}
+  .facts>div:not(:last-child){border-bottom:1px solid var(--line-l)}
+  .facts>div{padding:26px 22px}
+  .kit{grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .kit figcaption{padding:10px 10px 12px;font-size:12.5px}
+  .kit figcaption b{font-size:14px}
+  .zero{flex-direction:column;align-items:flex-start;gap:10px;padding:24px 22px}
+  .zero .n{font-size:64px}
+  .gbr-txt{padding:80px var(--gut) 30px}
+  .timer b{font-size:124px}
+  .timer span{font-size:24px}
+  .route ol{grid-template-columns:1fr 1fr;row-gap:22px}
+  .route::before,.route .car{display:none}
+  .route li{padding-top:24px}
+  .cities{padding:20px 0 90px}
+  .city-list{grid-template-columns:1fr 1fr}
+  .city-list li{padding:12px 12px}
+  .strip{margin-top:44px}
+  .strip figure{width:250px}
+  .ticker{margin:-20px -30px 0}
+  .ticker .track{padding:14px 0}
+  .promo{padding:100px 0 80px}
+  .promo-card{padding:26px 22px}
+  .lead-sec{padding:90px 0 110px}
+  .lead-bg svg{height:70%;right:-30%;top:-5%}
+  .form{grid-template-columns:1fr;padding:24px 20px;border-radius:24px}
+  .send .btn{width:100%}
+  .ftr{padding:64px 0 120px}
+  .ftr-top{flex-direction:column;align-items:flex-start}
+  .ftr-top p{white-space:normal}
+  .cols{grid-template-columns:1fr 1fr;gap:32px}
+  .cols>div:last-child{grid-column:1/-1}
+  .mbar{display:flex;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;padding:8px;border-radius:999px;background:rgba(3,33,26,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line-d),0 16px 40px -10px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .5s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar .btn{min-height:50px;flex:1;padding:0 16px;font-size:15.5px}
+  .mbar .btn-ghost{flex:0 0 auto}
+}
+
+/* режим скриншота (?shot): кадр в конечном состоянии */
+html.shot *,html.shot *::before,html.shot *::after{animation-delay:-60s!important;transition:none!important}
+html.shot .track{animation-delay:-14s!important}
+@media (min-width:721px){html.shot .hero{min-height:900px}}
+
+/* ─────────── без движения ─────────── */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important}
+  .shield .edge,.shield .edge2{stroke-dashoffset:0}
+  .reveal{clip-path:none}
+  .track{animation:none!important;flex-wrap:wrap;width:auto;justify-content:center}
+  .track [aria-hidden=true]{display:none}
+  .marquee{-webkit-mask-image:none;mask-image:none}
+  .ticker .track{flex-wrap:nowrap;justify-content:flex-start}
+  .glow,.seal .spin,.map .hubring,.map .rays line{animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Фаворит Секьюрити — на главную"><svg viewBox="0 0 701.6 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><svg x="0" y="0" width="84.75" height="100" viewBox="0 0 100 118">
+  <path d="M5,3 L95,3 L95,62 C95,89 74,106 50,115 C26,106 5,89 5,62 Z" fill="#04291d"/>
+  <path d="M12,10 L88,10 L88,61.5 C88,84 70,98.5 50,106.5 C30,98.5 12,84 12,61.5 Z" fill="none" stroke="#ccb46c" stroke-width="1.1" opacity="1"/>
+  <g transform="translate(50,56) scale(0.64) translate(-50,-50)"><path transform="translate(1.55,92) scale(0.10244)" d="M326 0L326-21L418-36L418-140Q224-141 133-210.50Q42-280 42-420Q42-562 133.50-631Q225-700 418-700L418-784L326-798L326-820L620-820L620-798L528-784L528-700Q721-700 812.50-631Q904-562 904-420Q904-280 813-210.50Q722-141 528-140L528-36L620-21L620 0L326 0M418-163L418-677Q296-677 231-614.50Q166-552 166-447L166-393Q166-288 231-226Q296-164 418-163M528-163Q650-164 715-226Q780-288 780-393L780-447Q780-552 715-614.50Q650-677 528-677" fill="#f2f2ea"/></g></svg><path transform="translate(112.75,67.00) scale(0.04250)" d="M326 0L326-21L418-36L418-140Q224-141 133-210.50Q42-280 42-420Q42-562 133.50-631Q225-700 418-700L418-784L326-798L326-820L620-820L620-798L528-784L528-700Q721-700 812.50-631Q904-562 904-420Q904-280 813-210.50Q722-141 528-140L528-36L620-21L620 0L326 0M418-163L418-677Q296-677 231-614.50Q166-552 166-447L166-393Q166-288 231-226Q296-164 418-163M528-163Q650-164 715-226Q780-288 780-393L780-447Q780-552 715-614.50Q650-677 528-677 M1187 0L973 0L973-21L1071-61L1360-820L1376-820L1649-36L1741-21L1741 0L1447 0L1447-21L1529-34L1444-271L1178-271L1097-61L1187-21L1187 0M1317-644L1186-292L1437-292 M1815 0L1815-21L1907-36L1907-764L1815-778L1815-800L2120-800Q2228-800 2292-780Q2356-760 2385-719.50Q2414-679 2414-613Q2414-469 2232-429L2232-424Q2343-409 2404.50-358Q2466-307 2466-216Q2466-106 2385.50-53Q2305 0 2168 0L1815 0M2017-432L2128-432Q2208-432 2251-477Q2294-522 2294-605L2294-611Q2294-775 2120-775L2017-775L2017-432M2017-24L2168-24Q2253-24 2300-73.50Q2347-123 2347-215L2347-226Q2347-317 2300.50-362Q2254-407 2168-407L2017-407 M3006 20Q2897 20 2811-33Q2725-86 2677-181.50Q2629-277 2629-400Q2629-523 2677-618.50Q2725-714 2811-767Q2897-820 3006-820Q3115-820 3201-767Q3287-714 3335-618.50Q3383-523 3383-400Q3383-277 3335-181.50Q3287-86 3201-33Q3115 20 3006 20M3006-3Q3078-3 3135.50-41Q3193-79 3226-151.50Q3259-224 3259-323L3259-477Q3259-576 3226-648.50Q3193-721 3135.50-759Q3078-797 3006-797Q2933-797 2876-759Q2819-721 2786-648.50Q2753-576 2753-477L2753-323Q2753-224 2786-151.50Q2819-79 2876-41Q2933-3 3006-3 M3532 0L3532-21L3624-36L3624-764L3532-778L3532-800L3846-800Q3994-800 4066-737Q4138-674 4138-555Q4138-436 4066-373Q3994-310 3846-310L3734-310L3734-36L3826-21L3826 0L3532 0M3734-334L3832-334Q4017-334 4017-535L4017-575Q4017-775 3832-775L3734-775 M4560 0L4266 0L4266-21L4358-36L4358-764L4266-778L4266-800L4560-800L4560-778L4468-764L4468-116L4858-736L4858-764L4765-778L4765-800L5061-800L5061-778L4968-764L4968-36L5061-21L5061 0L4765 0L4765-21L4858-36L4858-689L4468-69L4468-36L4560-21 M5648 0L5354 0L5354-21L5446-36L5446-775L5281-775L5205-577L5176-577L5176-800L5827-800L5827-577L5797-577L5722-775L5556-775L5556-36L5648-21  M6616 20Q6507 20 6425-33Q6343-86 6298.50-181Q6254-276 6254-400Q6254-524 6299.50-619.50Q6345-715 6428.50-767.50Q6512-820 6621-820Q6664-820 6708.50-805Q6753-790 6789-763L6856-820L6877-820L6877-572L6856-572L6794-727Q6759-759 6712.50-778Q6666-797 6621-797Q6551-797 6497.50-761Q6444-725 6414-656Q6384-587 6384-492L6384-309Q6384-214 6413-145Q6442-76 6494-39.50Q6546-3 6616-3Q6667-3 6718-25.50Q6769-48 6803-86L6861-247L6882-247L6882 10L6861 10L6789-41Q6753-12 6707 4Q6661 20 6616 20 M7664 0L7040 0L7040-21L7132-36L7132-764L7040-778L7040-800L7642-800L7642-571L7615-571L7538-775L7242-775L7242-415L7372-415L7431-560L7457-560L7457-244L7431-244L7371-391L7242-391L7242-24L7556-24L7638-244L7664-244 M8397 10Q8341 10 8313-17Q8285-44 8275-109L8251-278Q8241-349 8208-381Q8175-413 8102-413L8018-413L8018-36L8110-21L8110 0L7816 0L7816-21L7908-36L7908-764L7816-778L7816-800L8110-800L8110-778L8018-764L8018-437L8123-437Q8171-438 8205-474.50Q8239-511 8254-572L8285-698Q8299-754 8327.50-782Q8356-810 8396-810Q8429-810 8453.50-791Q8478-772 8478-741Q8478-712 8461.50-694Q8445-676 8418-676L8398-676Q8382-719 8348-719Q8315-719 8307-685L8276-559Q8264-512 8241-479.50Q8218-447 8188-433Q8271-423 8315-385Q8359-347 8369-282L8392-131Q8400-80 8409-60Q8418-40 8435-36Q8438-35 8444-35Q8474-35 8507-69L8524-51Q8470 10 8397 10 M8609 0L8609-22L8701-36L8701-764L8609-779L8609-800L8903-800L8903-779L8811-764L8811-450L8953-450Q9100-450 9172.50-394.50Q9245-339 9245-225Q9245-111 9172.50-55.50Q9100 0 8953 0L8609 0M8811-25L8939-25Q9032-25 9078-69Q9124-113 9124-205L9124-245Q9124-337 9078-381.50Q9032-426 8939-426L8811-426 M10094 20Q9986 20 9901-33.50Q9816-87 9768.50-182.50Q9721-278 9721-400L9721-401L9576-401L9576-36L9668-21L9668 0L9374 0L9374-21L9466-36L9466-764L9374-778L9374-800L9668-800L9668-778L9576-764L9576-426L9721-426Q9726-542 9775-631.50Q9824-721 9907-770.50Q9990-820 10094-820Q10202-820 10287-766.50Q10372-713 10419.50-617.50Q10467-522 10467-400Q10467-279 10419.50-183.50Q10372-88 10287.50-34Q10203 20 10094 20M10094-3Q10167-3 10223.50-42Q10280-81 10311.50-153.50Q10343-226 10343-323L10343-477Q10343-573 10311-645.50Q10279-718 10222.50-757.50Q10166-797 10094-797Q10022-797 9965.50-757.50Q9909-718 9877-645.50Q9845-573 9845-477L9845-323Q9845-226 9876.50-153.50Q9908-81 9964.50-42Q10021-3 10094-3 M10616 0L10616-21L10708-36L10708-764L10616-778L10616-800L10930-800Q11078-800 11150-737Q11222-674 11222-555Q11222-436 11150-373Q11078-310 10930-310L10818-310L10818-36L10910-21L10910 0L10616 0M10818-334L10916-334Q11101-334 11101-535L11101-575Q11101-775 10916-775L10818-775 M11644 0L11350 0L11350-21L11442-36L11442-764L11350-778L11350-800L11644-800L11644-778L11552-764L11552-116L11942-736L11942-764L11849-778L11849-800L12145-800L12145-778L12052-764L12052-36L12145-21L12145 0L11849 0L11849-21L11942-36L11942-689L11552-69L11552-36L11644-21 M12732 0L12438 0L12438-21L12530-36L12530-775L12365-775L12289-577L12260-577L12260-800L12911-800L12911-577L12881-577L12806-775L12640-775L12640-36L12732-21 M13319 0L13025 0L13025-21L13117-36L13117-764L13025-778L13025-800L13319-800L13319-778L13227-764L13227-116L13617-736L13617-764L13524-778L13524-800L13820-800L13820-778L13727-764L13727-36L13820-21L13820 0L13524 0L13524-21L13617-36L13617-689L13227-69L13227-36L13319-21" fill="currentColor"/></svg></a>
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <a href="#obekty">Что охраняем</a>
+      <a href="#kalkulyator">Стоимость</a>
+      <a href="#podklyuchenie">Подключение</a>
+      <a href="#goroda">Города</a>
+      <a href="#klienty">Клиенты</a>
+      <a href="#akcii">Акции</a>
+    </nav>
+    <a class="hdr-tel" href="tel:1456"><b>1456</b><span>бесплатно, круглосуточно</span></a>
+    <a class="cab" href="kabinet.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="cab-full">Личный кабинет</span><span class="cab-short" aria-hidden="true">Кабинет</span></a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ═════════ ПЕРВЫЙ ЭКРАН ═════════ -->
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-bg" aria-hidden="true"><div class="photo"></div><div class="grain"></div></div>
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="live"><i aria-hidden="true"></i><span>Астана, <span id="clock" class="tnum">—:—</span>. Дежурный пульт на связи</span></p>
+      <h1 id="h1"><span class="ln"><span>Охрана дома</span></span><span class="ln"><span>и бизнеса</span></span><span class="ln"><span>под ключ</span></span></h1>
+      <p class="sub">Ставим сигнализацию за один день — без проводов и сверления. По тревоге выезжает собственная группа быстрого реагирования.</p>
+      <div class="offer">
+        <div><small>Абонентская плата</small><span class="big tnum"><span class="from">от</span>7&nbsp;000<em>₸/мес</em></span></div>
+        <a href="tel:1456"><small>Звонок бесплатный, 24/7</small><span class="big tnum">1456</span></a>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#kalkulyator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>Рассчитать стоимость</a>
+        <a class="btn btn-ghost" href="https://wa.me/77023537893?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C%20%D0%BE%D1%85%D1%80%D0%B0%D0%BD%D1%83"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Написать в WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="shield-wrap">
+      <svg class="shield" viewBox="0 0 100 118" role="img" aria-label="Экипаж группы быстрого реагирования в фирменном щите «Фаворит Секьюрити»">
+        <defs><clipPath id="sh"><path d="M5,3 L95,3 L95,62 C95,89 74,106 50,115 C26,106 5,89 5,62 Z"/></clipPath>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" stop-color="#04291d" stop-opacity=".9"/><stop offset="1" stop-color="#04291d" stop-opacity="0"/></linearGradient>
+        <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#03211a" stop-opacity="0"/><stop offset="1" stop-color="#03211a" stop-opacity=".55"/></linearGradient></defs>
+        <path d="M5,3 L95,3 L95,62 C95,89 74,106 50,115 C26,106 5,89 5,62 Z" fill="#04291d"/>
+        <g clip-path="url(#sh)">
+          <image class="ph" href="../../../public/gbr-crew.jpg" x="-28" y="6" width="162" height="110" preserveAspectRatio="xMidYMid slice"/>
+          <rect x="0" y="0" width="100" height="22" fill="url(#sky)"/>
+          <rect x="0" y="0" width="100" height="118" fill="url(#shade)"/>
+        </g>
+        <path class="edge" d="M5,3 L95,3 L95,62 C95,89 74,106 50,115 C26,106 5,89 5,62 Z"/>
+        <path class="edge2" d="M1,-1 L99,-1 L99,62.5 C99,92 76,110 50,119.5 C24,110 1,92 1,62.5 Z"/>
+      </svg>
+      <svg class="seal" viewBox="0 0 124 124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="translate(62,62)"><g class="spin"><path d="M60.0,0.0L59.5,1.3L58.3,2.5L57.0,3.7L56.4,4.9L56.8,6.2L57.8,7.6L58.8,9.1L59.1,10.4L58.4,11.6L56.9,12.6L55.5,13.6L54.7,14.7L54.8,16.0L55.6,17.5L56.3,19.1L56.4,20.5L55.5,21.6L53.9,22.3L52.3,23.0L51.3,23.9L51.2,25.3L51.7,26.9L52.2,28.6L52.0,30.0L50.9,30.9L49.2,31.3L47.5,31.7L46.4,32.5L46.1,33.8L46.3,35.5L46.4,37.2L46.0,38.6L44.7,39.2L43.0,39.4L41.3,39.5L40.1,40.1L39.5,41.3L39.4,43.0L39.2,44.7L38.6,46.0L37.2,46.4L35.5,46.3L33.8,46.1L32.5,46.4L31.7,47.5L31.3,49.2L30.9,50.9L30.0,52.0L28.6,52.2L26.9,51.7L25.3,51.2L23.9,51.3L23.0,52.3L22.3,53.9L21.6,55.5L20.5,56.4L19.1,56.3L17.5,55.6L16.0,54.8L14.7,54.7L13.6,55.5L12.6,56.9L11.6,58.4L10.4,59.1L9.1,58.8L7.6,57.8L6.2,56.8L4.9,56.4L3.7,57.0L2.5,58.3L1.3,59.5L0.0,60.0L-1.3,59.5L-2.5,58.3L-3.7,57.0L-4.9,56.4L-6.2,56.8L-7.6,57.8L-9.1,58.8L-10.4,59.1L-11.6,58.4L-12.6,56.9L-13.6,55.5L-14.7,54.7L-16.0,54.8L-17.5,55.6L-19.1,56.3L-20.5,56.4L-21.6,55.5L-22.3,53.9L-23.0,52.3L-23.9,51.3L-25.3,51.2L-26.9,51.7L-28.6,52.2L-30.0,52.0L-30.9,50.9L-31.3,49.2L-31.7,47.5L-32.5,46.4L-33.8,46.1L-35.5,46.3L-37.2,46.4L-38.6,46.0L-39.2,44.7L-39.4,43.0L-39.5,41.3L-40.1,40.1L-41.3,39.5L-43.0,39.4L-44.7,39.2L-46.0,38.6L-46.4,37.2L-46.3,35.5L-46.1,33.8L-46.4,32.5L-47.5,31.7L-49.2,31.3L-50.9,30.9L-52.0,30.0L-52.2,28.6L-51.7,26.9L-51.2,25.3L-51.3,23.9L-52.3,23.0L-53.9,22.3L-55.5,21.6L-56.4,20.5L-56.3,19.1L-55.6,17.5L-54.8,16.0L-54.7,14.7L-55.5,13.6L-56.9,12.6L-58.4,11.6L-59.1,10.4L-58.8,9.1L-57.8,7.6L-56.8,6.2L-56.4,4.9L-57.0,3.7L-58.3,2.5L-59.5,1.3L-60.0,0.0L-59.5,-1.3L-58.3,-2.5L-57.0,-3.7L-56.4,-4.9L-56.8,-6.2L-57.8,-7.6L-58.8,-9.1L-59.1,-10.4L-58.4,-11.6L-56.9,-12.6L-55.5,-13.6L-54.7,-14.7L-54.8,-16.0L-55.6,-17.5L-56.3,-19.1L-56.4,-20.5L-55.5,-21.6L-53.9,-22.3L-52.3,-23.0L-51.3,-23.9L-51.2,-25.3L-51.7,-26.9L-52.2,-28.6L-52.0,-30.0L-50.9,-30.9L-49.2,-31.3L-47.5,-31.7L-46.4,-32.5L-46.1,-33.8L-46.3,-35.5L-46.4,-37.2L-46.0,-38.6L-44.7,-39.2L-43.0,-39.4L-41.3,-39.5L-40.1,-40.1L-39.5,-41.3L-39.4,-43.0L-39.2,-44.7L-38.6,-46.0L-37.2,-46.4L-35.5,-46.3L-33.8,-46.1L-32.5,-46.4L-31.7,-47.5L-31.3,-49.2L-30.9,-50.9L-30.0,-52.0L-28.6,-52.2L-26.9,-51.7L-25.3,-51.2L-23.9,-51.3L-23.0,-52.3L-22.3,-53.9L-21.6,-55.5L-20.5,-56.4L-19.1,-56.3L-17.5,-55.6L-16.0,-54.8L-14.7,-54.7L-13.6,-55.5L-12.6,-56.9L-11.6,-58.4L-10.4,-59.1L-9.1,-58.8L-7.6,-57.8L-6.2,-56.8L-4.9,-56.4L-3.7,-57.0L-2.5,-58.3L-1.3,-59.5L-0.0,-60.0L1.3,-59.5L2.5,-58.3L3.7,-57.0L4.9,-56.4L6.2,-56.8L7.6,-57.8L9.1,-58.8L10.4,-59.1L11.6,-58.4L12.6,-56.9L13.6,-55.5L14.7,-54.7L16.0,-54.8L17.5,-55.6L19.1,-56.3L20.5,-56.4L21.6,-55.5L22.3,-53.9L23.0,-52.3L23.9,-51.3L25.3,-51.2L26.9,-51.7L28.6,-52.2L30.0,-52.0L30.9,-50.9L31.3,-49.2L31.7,-47.5L32.5,-46.4L33.8,-46.1L35.5,-46.3L37.2,-46.4L38.6,-46.0L39.2,-44.7L39.4,-43.0L39.5,-41.3L40.1,-40.1L41.3,-39.5L43.0,-39.4L44.7,-39.2L46.0,-38.6L46.4,-37.2L46.3,-35.5L46.1,-33.8L46.4,-32.5L47.5,-31.7L49.2,-31.3L50.9,-30.9L52.0,-30.0L52.2,-28.6L51.7,-26.9L51.2,-25.3L51.3,-23.9L52.3,-23.0L53.9,-22.3L55.5,-21.6L56.4,-20.5L56.3,-19.1L55.6,-17.5L54.8,-16.0L54.7,-14.7L55.5,-13.6L56.9,-12.6L58.4,-11.6L59.1,-10.4L58.8,-9.1L57.8,-7.6L56.8,-6.2L56.4,-4.9L57.0,-3.7L58.3,-2.5L59.5,-1.3L60.0,-0.0Z" fill="none" stroke="#ccb46c" stroke-width="1.6"/></g></g>
+  <circle cx="62" cy="62" r="54" fill="#04291d"/>
+  <g transform="translate(62,62)"><path d="M44.0,0.0L43.7,1.4L42.9,2.7L41.6,3.9L39.9,5.0L38.0,6.0L35.9,6.9L33.9,7.6L32.2,8.3L30.7,8.9L29.6,9.6L29.0,10.4L28.8,11.4L29.1,12.6L29.8,14.0L30.7,15.6L31.7,17.4L32.7,19.4L33.6,21.3L34.3,23.3L34.6,25.1L34.5,26.7L33.9,28.0L32.9,29.0L31.5,29.6L29.7,29.7L27.8,29.6L25.7,29.1L23.6,28.5L21.6,27.8L19.7,27.1L18.1,26.6L16.8,26.4L15.7,26.5L14.9,27.1L14.3,28.1L13.9,29.5L13.5,31.2L13.2,33.2L12.7,35.4L12.2,37.5L11.5,39.5L10.6,41.2L9.5,42.4L8.2,43.2L6.9,43.4L5.4,43.0L4.0,42.2L2.6,40.9L1.2,39.2L0.0,37.4L-1.1,35.5L-2.1,33.8L-3.1,32.3L-3.9,31.2L-4.8,30.5L-5.8,30.3L-6.8,30.6L-8.0,31.3L-9.4,32.4L-10.9,33.6L-12.6,35.0L-14.4,36.3L-16.2,37.4L-18.0,38.2L-19.6,38.6L-21.1,38.5L-22.4,37.8L-23.3,36.8L-24.0,35.2L-24.3,33.4L-24.3,31.3L-24.1,29.1L-23.8,27.0L-23.4,24.9L-23.1,23.1L-23.0,21.6L-23.2,20.5L-23.7,19.6L-24.6,19.1L-25.9,18.8L-27.6,18.7L-29.5,18.7L-31.7,18.7L-33.9,18.6L-36.0,18.3L-37.9,17.8L-39.5,17.1L-40.7,16.1L-41.4,14.9L-41.5,13.5L-41.2,12.0L-40.3,10.3L-39.1,8.7L-37.6,7.2L-35.9,5.7L-34.3,4.3L-32.9,3.1L-31.8,2.0L-31.0,1.0L-30.8,0.0L-31.0,-1.0L-31.8,-2.0L-32.9,-3.1L-34.3,-4.3L-35.9,-5.7L-37.6,-7.2L-39.1,-8.7L-40.3,-10.3L-41.2,-12.0L-41.5,-13.5L-41.4,-14.9L-40.7,-16.1L-39.5,-17.1L-37.9,-17.8L-36.0,-18.3L-33.9,-18.6L-31.7,-18.7L-29.5,-18.7L-27.6,-18.7L-25.9,-18.8L-24.6,-19.1L-23.7,-19.6L-23.2,-20.5L-23.0,-21.6L-23.1,-23.1L-23.4,-24.9L-23.8,-27.0L-24.1,-29.1L-24.3,-31.3L-24.3,-33.4L-24.0,-35.2L-23.3,-36.8L-22.4,-37.8L-21.1,-38.5L-19.6,-38.6L-18.0,-38.2L-16.2,-37.4L-14.4,-36.3L-12.6,-35.0L-10.9,-33.6L-9.4,-32.4L-8.0,-31.3L-6.8,-30.6L-5.8,-30.3L-4.8,-30.5L-3.9,-31.2L-3.1,-32.3L-2.1,-33.8L-1.1,-35.5L-0.0,-37.4L1.2,-39.2L2.6,-40.9L4.0,-42.2L5.4,-43.0L6.9,-43.4L8.2,-43.2L9.5,-42.4L10.6,-41.2L11.5,-39.5L12.2,-37.5L12.7,-35.4L13.2,-33.2L13.5,-31.2L13.9,-29.5L14.3,-28.1L14.9,-27.1L15.7,-26.5L16.8,-26.4L18.1,-26.6L19.7,-27.1L21.6,-27.8L23.6,-28.5L25.7,-29.1L27.8,-29.6L29.7,-29.7L31.5,-29.6L32.9,-29.0L33.9,-28.0L34.5,-26.7L34.6,-25.1L34.3,-23.3L33.6,-21.3L32.7,-19.4L31.7,-17.4L30.7,-15.6L29.8,-14.0L29.1,-12.6L28.8,-11.4L29.0,-10.4L29.6,-9.6L30.7,-8.9L32.2,-8.3L33.9,-7.6L35.9,-6.9L38.0,-6.0L39.9,-5.0L41.6,-3.9L42.9,-2.7L43.7,-1.4L44.0,-0.0Z" fill="none" stroke="#ccb46c" stroke-width="0.9" opacity="0.28"/><path d="M29.3,0.0L28.1,0.9L27.1,1.7L26.5,2.5L26.3,3.3L26.5,4.2L27.2,5.2L28.1,6.3L29.2,7.5L30.5,8.9L31.7,10.3L32.8,11.8L33.6,13.3L34.1,14.7L34.1,16.0L33.7,17.2L32.9,18.1L31.7,18.7L30.1,19.1L28.4,19.3L26.5,19.3L24.6,19.1L22.8,18.9L21.2,18.7L19.9,18.7L18.9,18.9L18.1,19.3L17.7,20.1L17.5,21.1L17.5,22.5L17.5,24.2L17.6,26.0L17.7,27.9L17.6,29.7L17.3,31.4L16.8,32.9L16.0,34.0L15.0,34.7L13.9,35.0L12.5,34.8L11.1,34.2L9.7,33.3L8.2,32.1L6.9,30.8L5.6,29.4L4.5,28.2L3.4,27.3L2.5,26.7L1.7,26.4L0.8,26.6L0.0,27.2L-0.9,28.2L-1.9,29.5L-2.9,30.9L-4.1,32.4L-5.3,33.8L-6.7,35.0L-8.0,35.8L-9.3,36.3L-10.6,36.3L-11.7,35.9L-12.6,35.0L-13.3,33.7L-13.9,32.1L-14.2,30.3L-14.5,28.4L-14.6,26.5L-14.7,24.9L-14.9,23.4L-15.1,22.3L-15.6,21.5L-16.3,21.0L-17.3,20.9L-18.5,21.0L-20.0,21.3L-21.7,21.7L-23.5,22.1L-25.4,22.4L-27.2,22.5L-28.8,22.4L-30.2,22.0L-31.3,21.2L-31.9,20.2L-32.1,19.0L-32.0,17.6L-31.4,16.0L-30.6,14.4L-29.6,12.8L-28.5,11.3L-27.4,9.9L-26.6,8.6L-26.0,7.5L-25.7,6.6L-25.9,5.8L-26.5,5.0L-27.4,4.3L-28.7,3.6L-30.2,2.9L-31.9,2.0L-33.5,1.1L-35.0,0.0L-36.2,-1.1L-37.1,-2.3L-37.6,-3.6L-37.5,-4.7L-37.0,-5.9L-36.0,-6.9L-34.7,-7.8L-33.1,-8.5L-31.3,-9.1L-29.5,-9.6L-27.7,-10.0L-26.2,-10.4L-25.0,-10.8L-24.1,-11.3L-23.6,-12.0L-23.5,-12.9L-23.7,-14.0L-24.2,-15.3L-24.8,-16.9L-25.5,-18.6L-26.2,-20.3L-26.7,-22.1L-27.0,-23.8L-27.0,-25.3L-26.6,-26.6L-25.9,-27.6L-24.9,-28.2L-23.5,-28.4L-22.0,-28.3L-20.3,-27.9L-18.5,-27.2L-16.8,-26.5L-15.2,-25.7L-13.7,-24.9L-12.4,-24.4L-11.4,-24.2L-10.5,-24.3L-9.8,-24.8L-9.3,-25.7L-8.8,-27.0L-8.3,-28.5L-7.8,-30.2L-7.2,-32.0L-6.4,-33.8L-5.6,-35.3L-4.6,-36.5L-3.5,-37.4L-2.4,-37.8L-1.2,-37.7L-0.0,-37.1L1.1,-36.1L2.2,-34.7L3.1,-33.1L4.0,-31.4L4.7,-29.8L5.4,-28.2L6.0,-26.9L6.7,-26.0L7.4,-25.5L8.2,-25.3L9.2,-25.6L10.3,-26.1L11.7,-27.0L13.1,-27.9L14.7,-28.9L16.4,-29.8L18.0,-30.5L19.6,-30.9L21.0,-30.9L22.2,-30.6L23.1,-29.8L23.7,-28.7L24.0,-27.3L24.0,-25.6L23.8,-23.8L23.4,-21.9L22.9,-20.1L22.4,-18.5L22.0,-17.1L21.8,-15.9L22.0,-14.9L22.4,-14.2L23.2,-13.7L24.4,-13.4L25.9,-13.2L27.6,-13.0L29.5,-12.8L31.3,-12.4L33.1,-11.9L34.6,-11.2L35.8,-10.4L36.6,-9.4L36.9,-8.2L36.7,-7.0L36.1,-5.7L35.1,-4.4L33.8,-3.2L32.3,-2.0L30.8,-1.0L29.3,-0.0Z" fill="none" stroke="#ccb46c" stroke-width="0.9" opacity="0.28"/><path d="M24.6,0.0L25.8,0.8L27.1,1.7L28.3,2.7L29.4,3.7L30.2,4.8L30.8,5.9L30.9,6.9L30.6,7.9L30.0,8.7L29.0,9.4L27.7,10.0L26.2,10.4L24.7,10.7L23.1,10.9L21.7,11.1L20.4,11.2L19.5,11.5L18.8,11.9L18.4,12.5L18.3,13.3L18.4,14.3L18.7,15.5L19.1,16.9L19.6,18.4L19.9,19.9L20.1,21.4L20.1,22.8L19.9,24.0L19.4,25.0L18.6,25.6L17.6,25.9L16.4,25.9L15.1,25.5L13.7,25.0L12.3,24.2L11.0,23.4L9.8,22.6L8.7,21.9L7.7,21.4L6.9,21.2L6.2,21.3L5.6,21.8L5.0,22.6L4.5,23.6L3.9,24.9L3.3,26.3L2.6,27.7L1.8,29.1L0.9,30.2L0.0,31.0L-1.0,31.5L-2.0,31.6L-3.0,31.3L-3.9,30.6L-4.7,29.6L-5.4,28.3L-6.0,26.8L-6.5,25.3L-6.9,23.9L-7.3,22.6L-7.8,21.5L-8.2,20.8L-8.8,20.4L-9.5,20.2L-10.4,20.4L-11.5,20.9L-12.7,21.5L-14.1,22.1L-15.5,22.8L-17.0,23.3L-18.4,23.7L-19.7,23.8L-20.8,23.6L-21.7,23.1L-22.3,22.3L-22.6,21.2L-22.6,19.9L-22.4,18.5L-21.9,17.0L-21.4,15.5L-20.8,14.1L-20.2,12.8L-19.8,11.7L-19.7,10.8L-19.8,10.1L-20.2,9.5L-20.9,9.1L-21.9,8.7L-23.2,8.4L-24.7,8.0L-26.2,7.6L-27.7,7.1L-29.0,6.5L-30.2,5.8L-31.0,4.9L-31.4,4.0L-31.4,3.0L-31.1,2.0L-30.3,1.0L-29.3,0.0L-28.0,-0.9L-26.7,-1.7L-25.3,-2.4L-24.0,-3.0L-22.9,-3.6L-22.1,-4.2L-21.7,-4.8L-21.5,-5.5L-21.8,-6.3L-22.3,-7.2L-23.0,-8.3L-23.8,-9.4L-24.8,-10.7L-25.6,-12.1L-26.3,-13.4L-26.7,-14.7L-26.9,-15.9L-26.7,-16.9L-26.2,-17.8L-25.3,-18.4L-24.1,-18.7L-22.8,-18.8L-21.3,-18.7L-19.7,-18.5L-18.2,-18.2L-16.7,-17.8L-15.5,-17.6L-14.5,-17.5L-13.6,-17.6L-13.1,-18.0L-12.7,-18.6L-12.4,-19.6L-12.3,-20.8L-12.2,-22.2L-12.1,-23.8L-11.9,-25.3L-11.6,-26.9L-11.2,-28.2L-10.5,-29.3L-9.8,-30.0L-8.8,-30.4L-7.8,-30.4L-6.7,-30.0L-5.6,-29.3L-4.5,-28.3L-3.4,-27.1L-2.4,-25.9L-1.6,-24.7L-0.7,-23.6L-0.0,-22.8L0.7,-22.3L1.4,-22.1L2.1,-22.3L2.9,-22.8L3.7,-23.6L4.7,-24.6L5.8,-25.7L6.9,-26.8L8.1,-27.8L9.3,-28.6L10.5,-29.1L11.6,-29.3L12.6,-29.1L13.4,-28.5L14.0,-27.5L14.5,-26.3L14.7,-24.9L14.8,-23.3L14.8,-21.7L14.7,-20.2L14.6,-18.9L14.6,-17.7L14.8,-16.8L15.2,-16.2L15.8,-15.8L16.7,-15.7L17.8,-15.7L19.1,-15.8L20.6,-16.0L22.2,-16.1L23.8,-16.1L25.2,-16.0L26.5,-15.7L27.5,-15.1L28.2,-14.4L28.6,-13.4L28.5,-12.3L28.1,-11.1L27.4,-9.9L26.5,-8.6L25.5,-7.4L24.5,-6.3L23.5,-5.3L22.7,-4.3L22.2,-3.5L22.0,-2.8L22.2,-2.1L22.7,-1.4L23.5,-0.7L24.6,-0.0Z" fill="none" stroke="#ccb46c" stroke-width="0.9" opacity="0.28"/></g>
+  <circle cx="62" cy="62" r="49" fill="none" stroke="#ccb46c" stroke-width="1" opacity="0.5"/>
+  <g transform="translate(62,62) scale(0.68) translate(-50,-50)"><path transform="translate(1.55,92) scale(0.10244)" d="M326 0L326-21L418-36L418-140Q224-141 133-210.50Q42-280 42-420Q42-562 133.50-631Q225-700 418-700L418-784L326-798L326-820L620-820L620-798L528-784L528-700Q721-700 812.50-631Q904-562 904-420Q904-280 813-210.50Q722-141 528-140L528-36L620-21L620 0L326 0M418-163L418-677Q296-677 231-614.50Q166-552 166-447L166-393Q166-288 231-226Q296-164 418-163M528-163Q650-164 715-226Q780-288 780-393L780-447Q780-552 715-614.50Q650-677 528-677" fill="#f2f2ea"/></g>
+  </svg>
+      <div class="tag"><b>12</b><span>минут — среднее<br>время выезда ГБР</span></div>
+      <p class="caption">Экипаж ГБР, Астана</p>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div class="wrap">
+      <dl>
+        <div><dt><span data-count="20">20</span>+<small>лет</small></dt><dd>на рынке охраны Казахстана</dd></div>
+        <div><dt><span data-count="1500">1500</span>+<small>человек</small></dt><dd>в штате холдинга</dd></div>
+        <div><dt><span data-count="80">80</span>+<small>машин</small></dt><dd>техника и автомобили ГБР</dd></div>
+        <div><dt>2,5<small>млрд ₸</small></dt><dd>страховое покрытие ответственности</dd></div>
+        <div><dt><span data-count="9">9</span><small>городов</small></dt><dd>собственные филиалы и экипажи</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ КЛИЕНТЫ — бегущая лента ═════════ -->
+<section class="clients" id="klienty" aria-labelledby="h-cl">
+  <div class="wrap clients-h">
+    <h2 id="h-cl">Нам доверяют охрану</h2>
+    <p class="gov"><svg viewBox="0 0 100 118" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5,3 L95,3 L95,62 C95,89 74,106 50,115 C26,106 5,89 5,62 Z" fill="#04291d"/>
+  <path d="M12,10 L88,10 L88,61.5 C88,84 70,98.5 50,106.5 C30,98.5 12,84 12,61.5 Z" fill="none" stroke="#ccb46c" stroke-width="1.1" opacity="0.8"/>
+  <g transform="translate(50,56) scale(0.64) translate(-50,-50)"><path transform="translate(1.55,92) scale(0.10244)" d="M326 0L326-21L418-36L418-140Q224-141 133-210.50Q42-280 42-420Q42-562 133.50-631Q225-700 418-700L418-784L326-798L326-820L620-820L620-798L528-784L528-700Q721-700 812.50-631Q904-562 904-420Q904-280 813-210.50Q722-141 528-140L528-36L620-21L620 0L326 0M418-163L418-677Q296-677 231-614.50Q166-552 166-447L166-393Q166-288 231-226Q296-164 418-163M528-163Q650-164 715-226Q780-288 780-393L780-447Q780-552 715-614.50Q650-677 528-677" fill="#f2f2ea"/></g></svg><span><b>Государственные органы — КНБ РК, МВД РК, МИД РК</b>, национальные компании, банки, промышленность, торговые сети и школы.</span></p>
+  </div>
+  <div class="marquee" aria-label="Логотипы клиентов">
+    <div class="track"><div style="display:contents"><div class="logo-cell"><img src="../../../public/clients/kegoc.svg" alt="KEGOC" loading="lazy"></div><div class="logo-cell dark-src"><img src="../../../public/clients/ktzh.png" alt="Қазақстан темір жолы" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/kazatomprom.png" alt="Казатомпром" loading="lazy"></div><div class="logo-cell dark-src"><img src="../../../public/clients/halyk-bank.png" alt="Halyk Bank" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/bi-group.png" alt="BI Group" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/nis.png" alt="Назарбаев Интеллектуальные школы" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/amanat.png" alt="AMANAT" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/katko.png" alt="КАТКО" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/sinooil.png" alt="SINOOIL" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/astana-rek.webp" alt="Астана-РЭК" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/brk-leasing.png" alt="БРК-Лизинг" loading="lazy"></div></div><div aria-hidden="true" style="display:contents"><div class="logo-cell"><img src="../../../public/clients/kegoc.svg" alt="" loading="lazy"></div><div class="logo-cell dark-src"><img src="../../../public/clients/ktzh.png" alt="" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/kazatomprom.png" alt="" loading="lazy"></div><div class="logo-cell dark-src"><img src="../../../public/clients/halyk-bank.png" alt="" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/bi-group.png" alt="" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/nis.png" alt="" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/amanat.png" alt="" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/katko.png" alt="" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/sinooil.png" alt="" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/astana-rek.webp" alt="" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/brk-leasing.png" alt="" loading="lazy"></div></div></div>
+<div class="track rev"><div style="display:contents"><div class="logo-cell"><img src="../../../public/clients/kazsatnet.png" alt="KAZSATNET" loading="lazy"></div><div class="logo-cell dark-src"><img src="../../../public/clients/mechta.jpg" alt="Мечта" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/kfc.png" alt="KFC" loading="lazy"></div><div class="logo-cell dark-src"><img src="../../../public/clients/talgo.png" alt="Talgo" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/kazakhstan-engineering.png" alt="Kazakhstan Engineering" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/kgs-space.png" alt="KGS Space Technologies" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/kazakhstan-engineering-blue.png" alt="Қазақстан Ғарыш Сапары" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/craec.jpg" alt="CRAEC" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/binom-school.png" alt="Binom School" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/moskva.jpg" alt="Бизнес-центр «Москва»" loading="lazy"></div></div><div aria-hidden="true" style="display:contents"><div class="logo-cell"><img src="../../../public/clients/kazsatnet.png" alt="" loading="lazy"></div><div class="logo-cell dark-src"><img src="../../../public/clients/mechta.jpg" alt="" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/kfc.png" alt="" loading="lazy"></div><div class="logo-cell dark-src"><img src="../../../public/clients/talgo.png" alt="" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/kazakhstan-engineering.png" alt="" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/kgs-space.png" alt="" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/kazakhstan-engineering-blue.png" alt="" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/craec.jpg" alt="" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/binom-school.png" alt="" loading="lazy"></div><div class="logo-cell"><img src="../../../public/clients/moskva.jpg" alt="" loading="lazy"></div></div></div>
+
+  </div>
+</section>
+
+<!-- ═════════ ВЫБОР ОБЪЕКТА ═════════ -->
+<section class="sec" id="obekty" aria-labelledby="h-obj">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 id="h-obj">Что нужно защитить?</h2>
+      <p class="lead">Нажмите на объект — калькулятор сразу посчитает цену именно для него.</p>
+    </div>
+    <div class="objs">
+      <button class="obj reveal" data-obj="kvartiry" aria-label="Квартира, от 7 000 ₸ в месяц — посчитать в калькуляторе"><img src="../../../public/objects/kvartiry.jpg" alt="Гостиная городской квартиры" loading="lazy" width="900" height="1200"><i class="pr" aria-hidden="true">от 7 000 ₸</i><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span><span class="cap" aria-hidden="true"><b>Квартира</b><span>Датчики на дверь и окна, тревожная кнопка</span></span></button>
+      <button class="obj reveal" data-obj="chastnogo-doma" aria-label="Частный дом, от 7 000 ₸ в месяц — посчитать в калькуляторе"><img src="../../../public/objects/chastnogo-doma.jpg" alt="Частный дом с огороженным двором" loading="lazy" width="900" height="1200"><i class="pr" aria-hidden="true">от 7 000 ₸</i><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span><span class="cap" aria-hidden="true"><b>Частный дом</b><span>Периметр, двор, хозпостройки</span></span></button>
+      <button class="obj reveal" data-obj="ofisa" aria-label="Офис, от 10 000 ₸ в месяц — посчитать в калькуляторе"><img src="../../../public/objects/ofisa.jpg" alt="Офис с рабочими местами" loading="lazy" width="900" height="1200"><i class="pr" aria-hidden="true">от 10 000 ₸</i><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span><span class="cap" aria-hidden="true"><b>Офис</b><span>Ночной режим, отдельные зоны, учёт открытий</span></span></button>
+      <button class="obj reveal" data-obj="magazina" aria-label="Магазин, от 10 000 ₸ в месяц — посчитать в калькуляторе"><img src="../../../public/objects/magazina.jpg" alt="Торговый зал магазина" loading="lazy" width="900" height="1200"><i class="pr" aria-hidden="true">от 10 000 ₸</i><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span><span class="cap" aria-hidden="true"><b>Магазин</b><span>Тревожная кнопка на кассе, охрана после закрытия</span></span></button>
+      <button class="obj reveal" data-obj="sklada" aria-label="Склад, от 10 000 ₸ в месяц — посчитать в калькуляторе"><img src="../../../public/objects/sklada.jpg" alt="Складские стеллажи с паллетами" loading="lazy" width="900" height="1200"><i class="pr" aria-hidden="true">от 10 000 ₸</i><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span><span class="cap" aria-hidden="true"><b>Склад</b><span>Большая площадь, ворота, круглосуточный пульт</span></span></button>
+      <button class="obj reveal" data-obj="detskogo-sada" aria-label="Детский сад, от 10 000 ₸ в месяц — посчитать в калькуляторе"><img src="../../../public/objects/detskogo-sada.jpg" alt="Игровая комната детского сада" loading="lazy" width="900" height="1200"><i class="pr" aria-hidden="true">от 10 000 ₸</i><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span><span class="cap" aria-hidden="true"><b>Детский сад</b><span>Тревожная кнопка, контроль входа, пожарная сигнализация</span></span></button>
+      <button class="obj reveal" data-obj="bankov-i-lombardov" aria-label="Банк, МФО, ломбард, от 10 000 ₸ в месяц — посчитать в калькуляторе"><img src="../../../public/objects/bankov-i-lombardov.jpg" alt="Кассовый узел банковского отделения" loading="lazy" width="900" height="1200"><i class="pr" aria-hidden="true">от 10 000 ₸</i><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span><span class="cap" aria-hidden="true"><b>Банк, МФО, ломбард</b><span>Хранилище, кассовый узел, скрытая тревожная кнопка</span></span></button>
+      
+      <a class="obj other" href="#kalkulyator">
+        <svg viewBox="0 0 100 118" class="sh" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5,3 L95,3 L95,62 C95,89 74,106 50,115 C26,106 5,89 5,62 Z" fill="#03211a" stroke="#ccb46c" stroke-width="1.5"/>
+  <path d="M12,10 L88,10 L88,61.5 C88,84 70,98.5 50,106.5 C30,98.5 12,84 12,61.5 Z" fill="none" stroke="#ccb46c" stroke-width="1.1" opacity="0.8"/>
+  <g transform="translate(50,56) scale(0.64) translate(-50,-50)"><path transform="translate(1.55,92) scale(0.10244)" d="M326 0L326-21L418-36L418-140Q224-141 133-210.50Q42-280 42-420Q42-562 133.50-631Q225-700 418-700L418-784L326-798L326-820L620-820L620-798L528-784L528-700Q721-700 812.50-631Q904-562 904-420Q904-280 813-210.50Q722-141 528-140L528-36L620-21L620 0L326 0M418-163L418-677Q296-677 231-614.50Q166-552 166-447L166-393Q166-288 231-226Q296-164 418-163M528-163Q650-164 715-226Q780-288 780-393L780-447Q780-552 715-614.50Q650-677 528-677" fill="#f2f2ea"/></g></svg>
+        <span><b>Другой объект или несколько сразу</b><p>Посчитаем в калькуляторе или на бесплатном осмотре.</p></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ КАЛЬКУЛЯТОР ═════════ -->
+<section class="sec" id="kalkulyator" aria-labelledby="h-calc" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 id="h-calc">Сколько стоит охрана</h2>
+      <p class="lead">Четыре вопроса — и цена на экране. Телефон оставлять не обязательно.</p>
+    </div>
+    <div class="calc">
+      <div class="steps">
+        <div class="step"><h3><i>1</i>Что охраняем?</h3><div class="chips" id="c-obj" role="group" aria-label="Тип объекта"></div></div>
+        <div class="step"><h3><i>2</i>Площадь</h3><div class="chips" id="c-area" role="group" aria-label="Площадь"></div></div>
+        <div class="step"><h3><i>3</i>Что нужно <small>можно несколько</small></h3><div class="chips" id="c-svc" role="group" aria-label="Услуги"></div>
+          <p class="fine">Выезд группы быстрого реагирования входит в стоимость и отдельно не тарифицируется.</p></div>
+        <div class="step"><h3><i>4</i>Город</h3><div class="chips" id="c-city" role="group" aria-label="Город"></div></div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <p class="k">Ориентировочная стоимость</p>
+        <p class="price" id="price"></p>
+        <p class="sumline" id="sumline"></p>
+        <ul class="inc">
+          <li>Оборудование и монтаж — бесплатно</li>
+          <li>Выезд ГБР по каждой тревоге</li>
+          <li>Пульт 24/7 и мобильное приложение</li>
+        </ul>
+        <p class="extra" id="extra" hidden>Подключение к ЦОУ подбирается под объект — стоимость назовёт инженер, в сумму выше она не входит.</p>
+        <form class="rform" id="calc-form" novalidate>
+          <label class="t" for="calc-phone">Отправить расчёт менеджеру</label>
+          <label class="sr" for="calc-name">Имя</label>
+          <input class="fld" id="calc-name" name="name" placeholder="Имя" autocomplete="given-name">
+          <input class="fld" id="calc-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+          <button class="btn btn-gold" type="submit">Отправить расчёт</button>
+          <p class="msg" id="calc-msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="terms">
+      <div>
+        <h3>Входит в абонентскую плату</h3>
+        <ul>
+          <li>Круглосуточный мониторинг объекта на собственном пульте</li>
+          <li>Выезд группы быстрого реагирования по каждой тревоге</li>
+          <li>Обслуживание и ремонт оборудования</li>
+          <li>Мобильное приложение для постановки и снятия с охраны</li>
+          <li>Страхование ответственности</li>
+        </ul>
+      </div>
+      <div class="paid">
+        <h3>Оплачивается отдельно</h3>
+        <ul>
+          <li>Замена элементов питания в датчиках</li>
+          <li>Перенос или добавление датчиков после монтажа</li>
+          <li>Дополнительное оборудование сверх базового комплекта</li>
+          <li>Ложные выезды сверх включённого лимита</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ КАК ПОДКЛЮЧИТЬСЯ ═════════ -->
+<section class="how on-night" id="podklyuchenie" aria-labelledby="h-how">
+  <div class="how-bg" aria-hidden="true"></div>
+  <div class="wrap how-grid">
+    <figure class="how-pic reveal">
+      <img src="../../../public/services/pult-operator.jpg" alt="Оператор дежурного пульта принимает сигнал по рации" loading="lazy" width="1600" height="900">
+      <figcaption>Дежурный пульт работает круглосуточно — мониторинг не передаётся на подряд</figcaption>
+    </figure>
+    <div>
+      <h2 id="h-how">От заявки до охраны — один день</h2>
+      <p class="lead">Выезд инженера бесплатный и ни к чему не обязывает.</p>
+      <div class="steps-list" id="steps">
+        <span class="fill" aria-hidden="true"></span><ol>
+        <li><span class="num">1</span><div><h3>Оставляете заявку</h3><p>Звонок на 1456, сообщение в WhatsApp или форма на сайте.</p></div></li>
+        <li><span class="num">2</span><div><h3>Инженер приезжает бесплатно</h3><p>Осматривает объект, подбирает оборудование и называет точную цену.</p></div></li>
+        <li><span class="num">3</span><div><h3>Монтаж за один день</h3><p>Беспроводное оборудование — без штробления стен и проводов по квартире.</p></div></li>
+        <li><span class="num">4</span><div><h3>Объект под охраной</h3><p>При тревоге группа быстрого реагирования выезжает круглосуточно.</p></div></li>
+      </ol></div>
+      <div class="how-cta">
+        <a class="btn btn-gold" href="#zayavka">Вызвать инженера</a>
+        <p>или позвоните <a href="tel:1456">1456</a> — бесплатно с любого оператора</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ОБОРУДОВАНИЕ ═════════ -->
+<section class="sec white" id="oborudovanie" aria-labelledby="h-eq">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 id="h-eq">Оборудование, которое не портит ремонт</h2>
+      <p class="lead">Беспроводные датчики ставим за один день. Работают, даже когда пропал свет или интернет.</p>
+    </div>
+    <div class="equip">
+      <div class="facts">
+        <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 13a14 14 0 0 1 20 0M10 17.5a8 8 0 0 1 12 0M14 22a2.8 2.8 0 0 1 4 0"/><circle cx="16" cy="26" r="1.4" fill="currentColor"/></svg><h3>Беспроводное</h3><p>Без штробления стен и проводов по квартире. Монтаж не портит ремонт.</p></div>
+        <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="22" height="13" rx="3"/><path d="M26 14.5h2v4h-2M15 12.5l-3 5h5l-3 5"/></svg><h3>Работает без электричества</h3><p>Встроенный аккумулятор держит объект под охраной при отключении света.</p></div>
+        <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 25V19M12.5 25v-9M18 25V12M23.5 25V7"/></svg><h3>Работает без интернета</h3><p>Резервный GSM-канал связи с пультом остаётся, когда провайдер молчит.</p></div>
+        <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3.5" width="14" height="25" rx="3"/><path d="M14 24.5h4M16 9.5v6M13 12.5l3 3 3-3"/></svg><h3>Управление с телефона</h3><p>Постановка и снятие с охраны через приложение, история событий по объекту.</p></div>
+      </div>
+      <div class="kit">
+        <figure class="reveal"><div class="im"><img src="../../../public/services/datchik-dvizheniya.jpg" alt="Беспроводной датчик движения" loading="lazy" width="825" height="1100"></div><figcaption><b>Датчик движения</b>комнаты и коридоры</figcaption></figure>
+        <figure class="reveal"><div class="im"><img src="../../../public/services/datchik-magnitnyy.jpg" alt="Магнитный датчик открытия двери" loading="lazy" width="824" height="1100"></div><figcaption><b>Датчик открытия</b>двери, окна, ворота</figcaption></figure>
+        <figure class="reveal"><div class="im"><img src="../../../public/services/datchik-dyma.jpg" alt="Датчик дыма" loading="lazy" width="1100" height="825"></div><figcaption><b>Датчик дыма</b>пожарная сигнализация</figcaption></figure>
+        <div class="zero"><span class="n">0<small>₸</small></span><p>Оборудование и монтаж — за наш счёт. Вы платите только абонентскую плату.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ВРЕМЯ ВЫЕЗДА ГБР ═════════ -->
+<section class="gbr on-night" id="gbr" aria-labelledby="h-gbr">
+  <div class="gbr-in">
+    <div class="gbr-txt">
+      <p class="timer" aria-label="Среднее время выезда — до 12 минут"><small>до</small><b id="timer" class="tnum">12</b><span>минут</span></p>
+      <h2 id="h-gbr">Экипаж выезжает по каждой тревоге</h2>
+      <p class="lead">Собственный пульт и собственные экипажи. Выезд входит в абонентскую плату.</p>
+      <div class="route" id="route">
+        <span class="car" aria-hidden="true"></span><ol>
+        <li><b>Сигнал</b>датчик срабатывает на объекте</li>
+        <li><b>Пульт</b>оператор принимает тревогу</li>
+        <li><b>Выезд</b>ближайший экипаж ГБР в пути</li>
+        <li><b>На месте</b>в среднем до 12 минут</li>
+      </ol></div>
+      <p class="fine">Среднее время выезда. Для удалённых объектов точное время фиксируется в договоре.</p>
+    </div>
+    <div class="gbr-pic"><img src="../../../public/services/ekipazh-soprovozhdenie.jpg" alt="Экипаж группы быстрого реагирования в машине на выезде" loading="lazy" width="1600" height="900"></div>
+  </div>
+</section>
+
+<!-- ═════════ ГОРОДА ═════════ -->
+<section class="cities on-night" id="goroda" aria-labelledby="h-geo">
+  <div class="wrap">
+    <div class="sec-h" style="margin-bottom:0">
+      <h2 id="h-geo">Девять городов, свои экипажи</h2>
+      <p class="lead">Филиалы и группы быстрого реагирования — собственные, не на подряде.</p>
+    </div>
+    <div class="geo">
+      <div class="map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -14 1030 572" role="img" aria-label="Карта Казахстана: девять городов присутствия «Фаворит Секьюрити»"><path class="land" d="M597.8 482.4L592.1 485.3L588.9 490.2L587.8 490L586.5 488.5L584.7 488.6L580.1 493.5L576.9 498.1L573.5 500.5L566.3 503.5L559.8 508.3L559 510.2L553.7 512.6L551.6 514.7L551 518.5L549.6 520.7L543.5 526.7L539.7 532.7L539.1 534.5L539.1 536.8L540 538.8L540.2 540.7L539.5 542L537.6 542.6L535.6 542.2L529.3 538.4L526.6 535.2L528.2 527.1L525.9 524.7L523.8 521L520.6 522.2L518.9 521.3L496.3 523L493.7 521.6L491.1 510L489.5 501L488.5 491.7L476.5 491.3L476.7 479.9L477.5 474.1L478.7 455.1L471.4 459.3L463.9 443.4L458.4 439.5L449.4 428.5L438 434.5L407.7 431.7L377.8 436.7L357.4 411.9L355.8 409L355.1 405.3L353.7 403.6L293.4 361L266.9 369L230.1 381.6L230.1 516.4L219.5 518.5L216.8 517.3L212.2 511.4L204.9 498.5L203.7 494.5L202.5 492.8L198.2 488.6L188.2 481.2L184.5 479.2L173.8 480.6L158.3 486.1L153.8 489.3L144.5 499.5L143.9 495.7L143.8 487.8L147.6 475.8L148.1 471.1L147.1 463.6L145.9 461.9L144.5 461.4L139.1 462.1L136.9 459.6L134.3 459.2L131.4 460.3L129.9 459.6L128.6 458.1L125 451L123 449L115.1 448.4L115.5 441.7L115.3 437.1L113.7 433.6L111.3 431L109.4 427.2L106.4 419.6L103.7 411L100.1 408.3L91.4 406.1L90.1 405L89.5 401.1L90.6 396.7L93.3 395.2L104.4 395L109 398.6L112.2 399.7L117.1 398.2L121.2 398.6L120 396.9L118.4 396L115.5 395.4L113.2 392L109.3 388.3L108.4 386.7L108.1 384.2L108.8 382.1L111.6 379.9L114 376.9L115.1 372.9L118.1 368.2L121.1 368.8L125.8 366.7L133.6 367.1L142.9 366.5L145.5 366.7L154.8 369.6L158.9 370.1L161.9 369.2L159.1 366.4L153 363.1L151.4 360.3L154.2 352.8L158 345.8L160.3 337.6L159.6 329.5L158.5 327.2L158.9 324.6L161.2 320.1L158.7 313.2L157.8 311.9L154.9 309.6L149.1 309.5L144.3 308.3L142.7 309.3L140.8 311.8L135.8 314.2L134.5 313.8L132.7 311.6L131.1 311.8L126.1 310.4L123 306.9L112.2 303.9L105.9 306.5L97.6 312.3L93.6 312.4L90.8 315.5L83.3 321.4L80.5 322.8L67.3 325.6L67.6 329.6L65.7 328.6L63.8 330.5L64.4 332.3L49.1 323.9L47.5 322.4L46.7 320.8L46.5 319L46.9 317.7L49 316.5L53.2 318.6L55.9 318.8L57.5 318L57.7 316.2L47.7 296.2L38.3 281.9L36.9 280.6L21.4 278.4L16.8 280.8L14.6 278.9L11.9 273.2L12.5 266.6L11.2 262.7L9.7 260.8L6 259.4L1.3 256.1L0 250.2L2.3 241.7L6 235.7L8.7 233.1L9.9 230.9L10.4 229L10 227.2L6 223.4L4.7 221.1L5.3 216.1L6.9 209L9.4 203.2L15.7 197.8L16.9 195.7L16.8 189.8L17.6 187.8L22 183L24.3 182.7L26.9 184L30.5 187.5L39.7 200.3L42.4 203L44.8 204.1L52.8 200.5L54.1 199.2L54.9 197.4L51.4 184.8L50.5 177.6L49.5 175.3L54 175.8L66.7 166.6L69.2 160.1L71 158.1L78.9 156.3L81.6 153.9L90.9 149.3L96 142.6L101.9 136.3L102.8 134.4L111.9 137.4L114.5 139.3L115.2 142.9L116.3 143.7L122.8 143.4L132.6 136.4L137.8 135.1L140.5 136.1L144.6 142.3L146.4 143.4L150.5 142.9L157.9 144.1L163 143L165.3 143.4L170.1 146.5L173.9 151.9L180.5 155.2L185 159.6L188.8 164.3L191.9 169.2L193.1 176.4L194.2 178L195.2 178.2L197.2 176.1L197.5 173.6L196.4 165.5L194.9 163.1L195.6 161.5L197.3 160.7L199.4 161.2L202.9 163.3L215 173.4L219.4 175.7L222.9 176.4L225.7 175.7L231.9 171.6L234.2 166.8L242.7 160.4L245.9 161.8L251.5 159.5L255.5 158.7L259.6 159.8L262.9 163.1L266.1 165.2L268.9 165L271.3 163.9L274 159.4L275.8 157.8L288.6 158.8L293.2 162.2L301.5 172.3L315.5 175.1L317.2 176.4L316.6 179.1L317.2 179.7L322.8 177.9L324.3 176.5L327.8 168.5L329 167L330.3 166.6L331.7 167.2L336 172L339.3 172.9L344.6 173.5L352 172.3L359 169.4L363 166.2L364.9 161.5L366 156.1L367.8 152.7L367.1 149.2L362.4 144.9L353.8 143.1L352.8 141.4L340.3 137.2L338.4 132.8L335.8 130.5L330.6 128.4L329.6 126.9L330.5 125.3L334.6 123.5L339.4 119.8L341.2 119L345.4 118.9L351.9 114.1L353.3 112.1L353 109.9L349.1 103.5L347.9 99.6L348.6 97.1L352.1 92.8L354.6 88.7L363.3 87.9L377.4 89.8L380.1 87.5L380 85.6L378.4 83.8L372.3 81.3L369.7 79.3L364.2 78.9L358.4 77.2L357.5 75.4L358 72.8L359.1 71.3L361.1 70.6L363.3 71L365.7 69.9L366.6 68.5L365.1 66.4L363.5 66.2L359.6 67.5L353 64.9L353.1 63.6L356.2 60.1L356.2 55.3L357 52.3L359.1 50.3L361.7 49.2L376.3 53L377.7 52.7L379 50.9L390.3 50.5L393.6 48.5L404.4 47.1L407.3 44.7L412.7 44.3L419.8 42.1L423.4 42.3L427.2 41.2L432 38.3L438.5 36.9L443.1 38.1L449.9 36.4L453.9 38.5L455.6 37.6L457.5 32.1L461 30.3L463.4 28.1L469.1 28.3L474.2 25.6L475.2 26.8L481.7 26.5L503.3 22.1L507.2 20.6L517.9 19L521.2 16.4L529.2 15.2L530.5 14.2L531.4 12.4L530.5 8.4L532.8 7.5L538.3 6.8L542.9 3L549.4 0L562.1 1.2L568.1 3L574.1 7L579 8.3L583.6 6.5L586.5 3.9L592.6 3.1L596.9 9.6L603.6 29L603 31.2L602.8 37.6L600.4 41.4L601.4 43.2L607.3 45.2L615.7 44.5L620.9 42.9L623.8 43.5L625.3 42.5L626.2 39.7L628.2 39.1L630.3 41L633.2 46.5L633.6 52.3L634.6 53.1L638 51.2L638.4 50.2L637.5 47.7L638 46.5L638.9 46.1L646.1 47.1L651.1 51.7L653.9 52.6L657.6 52.4L660.6 51L663.4 48.5L665.7 49.5L665.8 51.1L664.9 53.6L658 57.9L655.7 61.8L655.2 65.7L657.1 69.1L657.3 71L658.2 71.3L664 66.6L669.3 65L674.5 65.3L677.9 66.6L681.4 69.8L682.7 69.2L683.9 64L693.3 57.4L698.6 57.4L702.7 54.9L706.6 52.1L707.1 48.5L708.1 47.7L714.3 46.8L728.4 39.6L734.1 38.7L740.5 35L742.5 34.8L741.3 39.2L739.2 44.3L738 45.7L732.2 45.4L732.3 46.8L733.8 50.2L736 53.1L763.8 73.8L767.6 77.8L782.7 101L807.1 143L819.8 169.4L821.8 170L822.3 167L825.5 164.4L828.6 164.1L830.5 163.1L831.2 161.2L830.5 156.1L831.1 154.4L835 152.9L836.1 150.9L838.2 150.4L841.7 150.8L843.1 152.2L843.9 154.2L847.8 154.1L848.2 155.7L846.5 162.3L847.8 163.1L852.5 162.4L854.2 162.7L855.8 167.6L855.3 169.5L856.1 170.7L867.6 169.7L871.7 171.7L877.3 170.6L881.4 171.1L884.3 169.5L887.9 165L894.3 164.9L896.1 162.6L897.8 161.5L902.6 161.3L911.5 165.3L917 169.4L918.4 173L922.7 178.7L924.7 187.3L926.3 189.1L933.3 190.4L939 194.5L941.1 194.6L942.7 195.6L942.9 197.5L942.3 199.6L943 201.7L948.1 210.1L948.7 211.9L950.1 212.5L952.1 211.6L965.9 214.3L966.9 216.2L972 216.2L974.7 213L977.8 211.1L982.5 206.3L984.1 206L985.4 207.1L985.5 209L982.6 212.2L982.9 213.9L985.1 214L987.5 216.6L992.1 224L997.8 226.6L999.4 229.1L1000 231.4L993.3 230.5L989.3 231.2L987.4 232.7L986 234.2L985.4 236.8L986.1 239.7L985.1 245.7L981 251.8L974 254.6L963.3 256.3L961.4 257.1L958.3 263.8L955.9 274.3L957.4 289.8L959.4 295.5L959.1 298.6L957.1 301L956 304.3L954.9 305.6L948.7 306.6L943.2 311.3L937.7 314.2L936.7 312.9L936.1 310.2L934.8 309L926.7 308.1L918.8 309L911.4 307.2L896 300.3L894.5 301.1L893.9 306.7L893.2 309.2L886.3 330.5L882.9 338.8L879.8 351.6L877 359.5L877.3 362.3L884.3 365.8L884.5 370.6L883.9 373.4L882.1 376.8L881 376.8L875.8 373.3L867.9 375.5L864.1 373.1L863.3 370L861.7 368.5L859.5 370L841.1 376.6L835.7 376.7L821.6 381.1L817 385.6L817.1 386.5L820.1 388.8L826.4 388.4L831.3 390.7L832 391.8L831.3 393L830 393.2L829.5 394L829.7 395.1L828.9 397.8L828.4 402L829.1 409.9L828.9 414.5L829.9 416.3L830.7 419.8L832.3 422L836.1 434.1L837.4 439.1L836.5 441.8L836.5 443.4L838.1 444.7L839.4 448.8L839.2 450.4L838.6 451L835.3 450.1L829.7 453.2L829.3 454.9L829.6 455.7L833.5 458L833.4 459.4L830.6 460.1L826.3 462.2L825.1 464.5L824.1 468.5L825.2 476.8L826.5 482.8L825.3 484.5L818.2 476.3L815.3 475.4L807.6 474.7L806.1 473.7L800.6 467L799.6 463.6L798.7 463L792.8 463L783.9 459.7L771.6 460L766.1 458.6L752.2 458L747.9 455.9L746.2 455.7L734.4 457.8L718 457.1L716.7 457.2L714.1 461L712.9 461.6L706.3 460.8L698.5 458.3L692.8 455.6L677.9 446L677.4 447.2L676.4 447.7L671.5 447.6L670 449.9L663.2 453L661.9 454.7L658.6 469.7L660.3 476.5L658.3 476.1L656 474.3L655.2 473L644.6 470.9L642.1 468.1L637 466.6L630.4 463.7L617.8 461.3L611.7 463.3L609.4 462.7L605.4 464.6L599.6 471.8L599.1 474.6L596.5 479L596.5 480.7L597.8 482.4Z"/><g class="rays"><line x1="610.6" y1="155.2" x2="559.4" y2="77.3"/><line x1="610.6" y1="155.2" x2="553.6" y2="19.2"/><line x1="610.6" y1="155.2" x2="417.9" y2="79.8"/><line x1="610.6" y1="155.2" x2="116.9" y2="152.6"/><line x1="610.6" y1="155.2" x2="112.7" y2="431.2"/><line x1="610.6" y1="155.2" x2="564.7" y2="480.5"/><line x1="610.6" y1="155.2" x2="780.2" y2="380.8"/><line x1="610.6" y1="155.2" x2="884.7" y2="199.7"/></g><circle cx="610.6" cy="155.2" r="17" class="hubring"/><circle cx="610.6" cy="155.2" r="9" class="pt hub" data-pt="Астана"/><text x="630.6" y="162.2" text-anchor="start" class="lbl hub">Астана</text><circle cx="559.4" cy="77.3" r="5.5" class="pt" data-pt="Кокшетау"/><text x="575.9" y="84.3" text-anchor="start" class="lbl">Кокшетау</text><circle cx="553.6" cy="19.2" r="5.5" class="pt" data-pt="Петропавловск"/><text x="537.1" y="26.2" text-anchor="end" class="lbl">Петропавловск</text><circle cx="417.9" cy="79.8" r="5.5" class="pt" data-pt="Костанай"/><text x="401.4" y="86.8" text-anchor="end" class="lbl">Костанай</text><circle cx="116.9" cy="152.6" r="5.5" class="pt" data-pt="Уральск"/><text x="133.4" y="159.6" text-anchor="start" class="lbl">Уральск</text><circle cx="112.7" cy="431.2" r="5.5" class="pt" data-pt="Актау"/><text x="129.2" y="438.2" text-anchor="start" class="lbl">Актау</text><circle cx="564.7" cy="480.5" r="5.5" class="pt" data-pt="Шымкент"/><text x="581.2" y="487.5" text-anchor="start" class="lbl">Шымкент</text><circle cx="780.2" cy="380.8" r="5.5" class="pt" data-pt="Талдыкорган"/><text x="763.7" y="387.8" text-anchor="end" class="lbl">Талдыкорган</text><circle cx="884.7" cy="199.7" r="5.5" class="pt" data-pt="Усть-Каменогорск"/><text x="868.2" y="206.7" text-anchor="end" class="lbl">Усть-Каменогорск</text></svg></div>
+      <ul class="city-list">
+        <li class="hq" data-city="Астана"><b>Астана — головной офис</b><span>ул. Асан кайгы, 41. Пн–Пт 09:00–19:00, дежурная часть круглосуточно</span></li>
+        <li data-city="Актау"><b>Актау</b><span>28 мкр, 72 здание, 4 этаж</span></li>
+        <li data-city="Кокшетау"><b>Кокшетау</b><span>ул. Б. Ашимова, 223</span></li>
+        <li data-city="Костанай"><b>Костанай</b><span>ул. Абая, 165</span></li>
+        <li data-city="Петропавловск"><b>Петропавловск</b><span>ул. Брусиловского, 1, каб. 14</span></li>
+        <li data-city="Талдыкорган"><b>Талдыкорган</b><span>ул. Назарбаева, 175а</span></li>
+        <li data-city="Уральск"><b>Уральск</b><span>ул. Астана, 45</span></li>
+        <li data-city="Усть-Каменогорск"><b>Усть-Каменогорск</b><span>ул. Казахстан, 112</span></li>
+        <li data-city="Шымкент"><b>Шымкент</b><span>мкр Куншыгыс, 42</span></li>
+      </ul>
+    </div>
+    </div>
+  <div class="strip" aria-label="Города присутствия"><div class="track"><figure><img src="../../../public/services/gbr-postroenie.jpg" alt="Построение экипажей ГБР в Астане" loading="lazy"><figcaption>Астана</figcaption></figure><figure><img src="../../../public/cities/aktau.jpg" alt="Побережье Каспийского моря в Актау" loading="lazy"><figcaption>Актау</figcaption></figure><figure><img src="../../../public/cities/kokshetau.jpg" alt="Озеро и сопки под Кокшетау" loading="lazy"><figcaption>Кокшетау</figcaption></figure><figure><img src="../../../public/cities/kostanay.jpg" alt="Въездные ворота Костаная" loading="lazy"><figcaption>Костанай</figcaption></figure><figure><img src="../../../public/cities/petropavlovsk.jpg" alt="Мечеть Нур в Петропавловске" loading="lazy"><figcaption>Петропавловск</figcaption></figure><figure><img src="../../../public/cities/taldykorgan.jpg" alt="Центр Талдыкоргана с высоты" loading="lazy"><figcaption>Талдыкорган</figcaption></figure><figure><img src="../../../public/cities/uralsk.jpg" alt="Храм Христа Спасителя в Уральске" loading="lazy"><figcaption>Уральск</figcaption></figure><figure><img src="../../../public/cities/ust-kamenogorsk.jpg" alt="Слияние Иртыша и Ульбы" loading="lazy"><figcaption>Усть-Каменогорск</figcaption></figure><figure><img src="../../../public/cities/shymkent.jpg" alt="Центральная мечеть Шымкента" loading="lazy"><figcaption>Шымкент</figcaption></figure><figure aria-hidden="true"><img src="../../../public/services/gbr-postroenie.jpg" alt="" loading="lazy"><figcaption>Астана</figcaption></figure><figure aria-hidden="true"><img src="../../../public/cities/aktau.jpg" alt="" loading="lazy"><figcaption>Актау</figcaption></figure><figure aria-hidden="true"><img src="../../../public/cities/kokshetau.jpg" alt="" loading="lazy"><figcaption>Кокшетау</figcaption></figure><figure aria-hidden="true"><img src="../../../public/cities/kostanay.jpg" alt="" loading="lazy"><figcaption>Костанай</figcaption></figure><figure aria-hidden="true"><img src="../../../public/cities/petropavlovsk.jpg" alt="" loading="lazy"><figcaption>Петропавловск</figcaption></figure><figure aria-hidden="true"><img src="../../../public/cities/taldykorgan.jpg" alt="" loading="lazy"><figcaption>Талдыкорган</figcaption></figure><figure aria-hidden="true"><img src="../../../public/cities/uralsk.jpg" alt="" loading="lazy"><figcaption>Уральск</figcaption></figure><figure aria-hidden="true"><img src="../../../public/cities/ust-kamenogorsk.jpg" alt="" loading="lazy"><figcaption>Усть-Каменогорск</figcaption></figure><figure aria-hidden="true"><img src="../../../public/cities/shymkent.jpg" alt="" loading="lazy"><figcaption>Шымкент</figcaption></figure></div></div>
+  <div class="wrap">
+  </div>
+</section>
+
+<!-- ═════════ АКЦИЯ ═════════ -->
+<div class="ticker-wrap"><div class="ticker" aria-hidden="true"><div class="track"><span>Оборудование и монтаж — 0 ₸</span><span>До 31 декабря 2026 года</span><span>Абонентская плата от 7 000 ₸</span><span>Звонок на 1456 бесплатный</span><span>Оборудование и монтаж — 0 ₸</span><span>До 31 декабря 2026 года</span><span>Абонентская плата от 7 000 ₸</span><span>Звонок на 1456 бесплатный</span><span>Оборудование и монтаж — 0 ₸</span><span>До 31 декабря 2026 года</span><span>Абонентская плата от 7 000 ₸</span><span>Звонок на 1456 бесплатный</span><span>Оборудование и монтаж — 0 ₸</span><span>До 31 декабря 2026 года</span><span>Абонентская плата от 7 000 ₸</span><span>Звонок на 1456 бесплатный</span></div></div></div>
+<section class="promo" id="akcii" aria-labelledby="h-promo">
+  <div class="wrap promo-in">
+    <div>
+      <p class="zero-big" aria-hidden="true">0<small>₸</small></p>
+      <h2 id="h-promo">Оборудование и монтаж — бесплатно</h2>
+      <p class="lead">Абонентская плата от 7 000 ₸ в месяц, оборудование и установка — за счёт холдинга.</p>
+    </div>
+    <div class="promo-card">
+      <div class="till"><svg viewBox="0 0 124 124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M60.0,0.0L59.5,1.3L58.3,2.5L57.0,3.7L56.4,4.9L56.8,6.2L57.8,7.6L58.8,9.1L59.1,10.4L58.4,11.6L56.9,12.6L55.5,13.6L54.7,14.7L54.8,16.0L55.6,17.5L56.3,19.1L56.4,20.5L55.5,21.6L53.9,22.3L52.3,23.0L51.3,23.9L51.2,25.3L51.7,26.9L52.2,28.6L52.0,30.0L50.9,30.9L49.2,31.3L47.5,31.7L46.4,32.5L46.1,33.8L46.3,35.5L46.4,37.2L46.0,38.6L44.7,39.2L43.0,39.4L41.3,39.5L40.1,40.1L39.5,41.3L39.4,43.0L39.2,44.7L38.6,46.0L37.2,46.4L35.5,46.3L33.8,46.1L32.5,46.4L31.7,47.5L31.3,49.2L30.9,50.9L30.0,52.0L28.6,52.2L26.9,51.7L25.3,51.2L23.9,51.3L23.0,52.3L22.3,53.9L21.6,55.5L20.5,56.4L19.1,56.3L17.5,55.6L16.0,54.8L14.7,54.7L13.6,55.5L12.6,56.9L11.6,58.4L10.4,59.1L9.1,58.8L7.6,57.8L6.2,56.8L4.9,56.4L3.7,57.0L2.5,58.3L1.3,59.5L0.0,60.0L-1.3,59.5L-2.5,58.3L-3.7,57.0L-4.9,56.4L-6.2,56.8L-7.6,57.8L-9.1,58.8L-10.4,59.1L-11.6,58.4L-12.6,56.9L-13.6,55.5L-14.7,54.7L-16.0,54.8L-17.5,55.6L-19.1,56.3L-20.5,56.4L-21.6,55.5L-22.3,53.9L-23.0,52.3L-23.9,51.3L-25.3,51.2L-26.9,51.7L-28.6,52.2L-30.0,52.0L-30.9,50.9L-31.3,49.2L-31.7,47.5L-32.5,46.4L-33.8,46.1L-35.5,46.3L-37.2,46.4L-38.6,46.0L-39.2,44.7L-39.4,43.0L-39.5,41.3L-40.1,40.1L-41.3,39.5L-43.0,39.4L-44.7,39.2L-46.0,38.6L-46.4,37.2L-46.3,35.5L-46.1,33.8L-46.4,32.5L-47.5,31.7L-49.2,31.3L-50.9,30.9L-52.0,30.0L-52.2,28.6L-51.7,26.9L-51.2,25.3L-51.3,23.9L-52.3,23.0L-53.9,22.3L-55.5,21.6L-56.4,20.5L-56.3,19.1L-55.6,17.5L-54.8,16.0L-54.7,14.7L-55.5,13.6L-56.9,12.6L-58.4,11.6L-59.1,10.4L-58.8,9.1L-57.8,7.6L-56.8,6.2L-56.4,4.9L-57.0,3.7L-58.3,2.5L-59.5,1.3L-60.0,0.0L-59.5,-1.3L-58.3,-2.5L-57.0,-3.7L-56.4,-4.9L-56.8,-6.2L-57.8,-7.6L-58.8,-9.1L-59.1,-10.4L-58.4,-11.6L-56.9,-12.6L-55.5,-13.6L-54.7,-14.7L-54.8,-16.0L-55.6,-17.5L-56.3,-19.1L-56.4,-20.5L-55.5,-21.6L-53.9,-22.3L-52.3,-23.0L-51.3,-23.9L-51.2,-25.3L-51.7,-26.9L-52.2,-28.6L-52.0,-30.0L-50.9,-30.9L-49.2,-31.3L-47.5,-31.7L-46.4,-32.5L-46.1,-33.8L-46.3,-35.5L-46.4,-37.2L-46.0,-38.6L-44.7,-39.2L-43.0,-39.4L-41.3,-39.5L-40.1,-40.1L-39.5,-41.3L-39.4,-43.0L-39.2,-44.7L-38.6,-46.0L-37.2,-46.4L-35.5,-46.3L-33.8,-46.1L-32.5,-46.4L-31.7,-47.5L-31.3,-49.2L-30.9,-50.9L-30.0,-52.0L-28.6,-52.2L-26.9,-51.7L-25.3,-51.2L-23.9,-51.3L-23.0,-52.3L-22.3,-53.9L-21.6,-55.5L-20.5,-56.4L-19.1,-56.3L-17.5,-55.6L-16.0,-54.8L-14.7,-54.7L-13.6,-55.5L-12.6,-56.9L-11.6,-58.4L-10.4,-59.1L-9.1,-58.8L-7.6,-57.8L-6.2,-56.8L-4.9,-56.4L-3.7,-57.0L-2.5,-58.3L-1.3,-59.5L-0.0,-60.0L1.3,-59.5L2.5,-58.3L3.7,-57.0L4.9,-56.4L6.2,-56.8L7.6,-57.8L9.1,-58.8L10.4,-59.1L11.6,-58.4L12.6,-56.9L13.6,-55.5L14.7,-54.7L16.0,-54.8L17.5,-55.6L19.1,-56.3L20.5,-56.4L21.6,-55.5L22.3,-53.9L23.0,-52.3L23.9,-51.3L25.3,-51.2L26.9,-51.7L28.6,-52.2L30.0,-52.0L30.9,-50.9L31.3,-49.2L31.7,-47.5L32.5,-46.4L33.8,-46.1L35.5,-46.3L37.2,-46.4L38.6,-46.0L39.2,-44.7L39.4,-43.0L39.5,-41.3L40.1,-40.1L41.3,-39.5L43.0,-39.4L44.7,-39.2L46.0,-38.6L46.4,-37.2L46.3,-35.5L46.1,-33.8L46.4,-32.5L47.5,-31.7L49.2,-31.3L50.9,-30.9L52.0,-30.0L52.2,-28.6L51.7,-26.9L51.2,-25.3L51.3,-23.9L52.3,-23.0L53.9,-22.3L55.5,-21.6L56.4,-20.5L56.3,-19.1L55.6,-17.5L54.8,-16.0L54.7,-14.7L55.5,-13.6L56.9,-12.6L58.4,-11.6L59.1,-10.4L58.8,-9.1L57.8,-7.6L56.8,-6.2L56.4,-4.9L57.0,-3.7L58.3,-2.5L59.5,-1.3L60.0,-0.0Z" fill="none" stroke="#ccb46c" stroke-width="1.6" transform="translate(62,62)"/>
+  <circle cx="62" cy="62" r="54" fill="#04291d"/>
+  <g transform="translate(62,62)"><path d="M44.0,0.0L43.7,1.4L42.9,2.7L41.6,3.9L39.9,5.0L38.0,6.0L35.9,6.9L33.9,7.6L32.2,8.3L30.7,8.9L29.6,9.6L29.0,10.4L28.8,11.4L29.1,12.6L29.8,14.0L30.7,15.6L31.7,17.4L32.7,19.4L33.6,21.3L34.3,23.3L34.6,25.1L34.5,26.7L33.9,28.0L32.9,29.0L31.5,29.6L29.7,29.7L27.8,29.6L25.7,29.1L23.6,28.5L21.6,27.8L19.7,27.1L18.1,26.6L16.8,26.4L15.7,26.5L14.9,27.1L14.3,28.1L13.9,29.5L13.5,31.2L13.2,33.2L12.7,35.4L12.2,37.5L11.5,39.5L10.6,41.2L9.5,42.4L8.2,43.2L6.9,43.4L5.4,43.0L4.0,42.2L2.6,40.9L1.2,39.2L0.0,37.4L-1.1,35.5L-2.1,33.8L-3.1,32.3L-3.9,31.2L-4.8,30.5L-5.8,30.3L-6.8,30.6L-8.0,31.3L-9.4,32.4L-10.9,33.6L-12.6,35.0L-14.4,36.3L-16.2,37.4L-18.0,38.2L-19.6,38.6L-21.1,38.5L-22.4,37.8L-23.3,36.8L-24.0,35.2L-24.3,33.4L-24.3,31.3L-24.1,29.1L-23.8,27.0L-23.4,24.9L-23.1,23.1L-23.0,21.6L-23.2,20.5L-23.7,19.6L-24.6,19.1L-25.9,18.8L-27.6,18.7L-29.5,18.7L-31.7,18.7L-33.9,18.6L-36.0,18.3L-37.9,17.8L-39.5,17.1L-40.7,16.1L-41.4,14.9L-41.5,13.5L-41.2,12.0L-40.3,10.3L-39.1,8.7L-37.6,7.2L-35.9,5.7L-34.3,4.3L-32.9,3.1L-31.8,2.0L-31.0,1.0L-30.8,0.0L-31.0,-1.0L-31.8,-2.0L-32.9,-3.1L-34.3,-4.3L-35.9,-5.7L-37.6,-7.2L-39.1,-8.7L-40.3,-10.3L-41.2,-12.0L-41.5,-13.5L-41.4,-14.9L-40.7,-16.1L-39.5,-17.1L-37.9,-17.8L-36.0,-18.3L-33.9,-18.6L-31.7,-18.7L-29.5,-18.7L-27.6,-18.7L-25.9,-18.8L-24.6,-19.1L-23.7,-19.6L-23.2,-20.5L-23.0,-21.6L-23.1,-23.1L-23.4,-24.9L-23.8,-27.0L-24.1,-29.1L-24.3,-31.3L-24.3,-33.4L-24.0,-35.2L-23.3,-36.8L-22.4,-37.8L-21.1,-38.5L-19.6,-38.6L-18.0,-38.2L-16.2,-37.4L-14.4,-36.3L-12.6,-35.0L-10.9,-33.6L-9.4,-32.4L-8.0,-31.3L-6.8,-30.6L-5.8,-30.3L-4.8,-30.5L-3.9,-31.2L-3.1,-32.3L-2.1,-33.8L-1.1,-35.5L-0.0,-37.4L1.2,-39.2L2.6,-40.9L4.0,-42.2L5.4,-43.0L6.9,-43.4L8.2,-43.2L9.5,-42.4L10.6,-41.2L11.5,-39.5L12.2,-37.5L12.7,-35.4L13.2,-33.2L13.5,-31.2L13.9,-29.5L14.3,-28.1L14.9,-27.1L15.7,-26.5L16.8,-26.4L18.1,-26.6L19.7,-27.1L21.6,-27.8L23.6,-28.5L25.7,-29.1L27.8,-29.6L29.7,-29.7L31.5,-29.6L32.9,-29.0L33.9,-28.0L34.5,-26.7L34.6,-25.1L34.3,-23.3L33.6,-21.3L32.7,-19.4L31.7,-17.4L30.7,-15.6L29.8,-14.0L29.1,-12.6L28.8,-11.4L29.0,-10.4L29.6,-9.6L30.7,-8.9L32.2,-8.3L33.9,-7.6L35.9,-6.9L38.0,-6.0L39.9,-5.0L41.6,-3.9L42.9,-2.7L43.7,-1.4L44.0,-0.0Z" fill="none" stroke="#ccb46c" stroke-width="0.9" opacity="0.28"/><path d="M29.3,0.0L28.1,0.9L27.1,1.7L26.5,2.5L26.3,3.3L26.5,4.2L27.2,5.2L28.1,6.3L29.2,7.5L30.5,8.9L31.7,10.3L32.8,11.8L33.6,13.3L34.1,14.7L34.1,16.0L33.7,17.2L32.9,18.1L31.7,18.7L30.1,19.1L28.4,19.3L26.5,19.3L24.6,19.1L22.8,18.9L21.2,18.7L19.9,18.7L18.9,18.9L18.1,19.3L17.7,20.1L17.5,21.1L17.5,22.5L17.5,24.2L17.6,26.0L17.7,27.9L17.6,29.7L17.3,31.4L16.8,32.9L16.0,34.0L15.0,34.7L13.9,35.0L12.5,34.8L11.1,34.2L9.7,33.3L8.2,32.1L6.9,30.8L5.6,29.4L4.5,28.2L3.4,27.3L2.5,26.7L1.7,26.4L0.8,26.6L0.0,27.2L-0.9,28.2L-1.9,29.5L-2.9,30.9L-4.1,32.4L-5.3,33.8L-6.7,35.0L-8.0,35.8L-9.3,36.3L-10.6,36.3L-11.7,35.9L-12.6,35.0L-13.3,33.7L-13.9,32.1L-14.2,30.3L-14.5,28.4L-14.6,26.5L-14.7,24.9L-14.9,23.4L-15.1,22.3L-15.6,21.5L-16.3,21.0L-17.3,20.9L-18.5,21.0L-20.0,21.3L-21.7,21.7L-23.5,22.1L-25.4,22.4L-27.2,22.5L-28.8,22.4L-30.2,22.0L-31.3,21.2L-31.9,20.2L-32.1,19.0L-32.0,17.6L-31.4,16.0L-30.6,14.4L-29.6,12.8L-28.5,11.3L-27.4,9.9L-26.6,8.6L-26.0,7.5L-25.7,6.6L-25.9,5.8L-26.5,5.0L-27.4,4.3L-28.7,3.6L-30.2,2.9L-31.9,2.0L-33.5,1.1L-35.0,0.0L-36.2,-1.1L-37.1,-2.3L-37.6,-3.6L-37.5,-4.7L-37.0,-5.9L-36.0,-6.9L-34.7,-7.8L-33.1,-8.5L-31.3,-9.1L-29.5,-9.6L-27.7,-10.0L-26.2,-10.4L-25.0,-10.8L-24.1,-11.3L-23.6,-12.0L-23.5,-12.9L-23.7,-14.0L-24.2,-15.3L-24.8,-16.9L-25.5,-18.6L-26.2,-20.3L-26.7,-22.1L-27.0,-23.8L-27.0,-25.3L-26.6,-26.6L-25.9,-27.6L-24.9,-28.2L-23.5,-28.4L-22.0,-28.3L-20.3,-27.9L-18.5,-27.2L-16.8,-26.5L-15.2,-25.7L-13.7,-24.9L-12.4,-24.4L-11.4,-24.2L-10.5,-24.3L-9.8,-24.8L-9.3,-25.7L-8.8,-27.0L-8.3,-28.5L-7.8,-30.2L-7.2,-32.0L-6.4,-33.8L-5.6,-35.3L-4.6,-36.5L-3.5,-37.4L-2.4,-37.8L-1.2,-37.7L-0.0,-37.1L1.1,-36.1L2.2,-34.7L3.1,-33.1L4.0,-31.4L4.7,-29.8L5.4,-28.2L6.0,-26.9L6.7,-26.0L7.4,-25.5L8.2,-25.3L9.2,-25.6L10.3,-26.1L11.7,-27.0L13.1,-27.9L14.7,-28.9L16.4,-29.8L18.0,-30.5L19.6,-30.9L21.0,-30.9L22.2,-30.6L23.1,-29.8L23.7,-28.7L24.0,-27.3L24.0,-25.6L23.8,-23.8L23.4,-21.9L22.9,-20.1L22.4,-18.5L22.0,-17.1L21.8,-15.9L22.0,-14.9L22.4,-14.2L23.2,-13.7L24.4,-13.4L25.9,-13.2L27.6,-13.0L29.5,-12.8L31.3,-12.4L33.1,-11.9L34.6,-11.2L35.8,-10.4L36.6,-9.4L36.9,-8.2L36.7,-7.0L36.1,-5.7L35.1,-4.4L33.8,-3.2L32.3,-2.0L30.8,-1.0L29.3,-0.0Z" fill="none" stroke="#ccb46c" stroke-width="0.9" opacity="0.28"/><path d="M24.6,0.0L25.8,0.8L27.1,1.7L28.3,2.7L29.4,3.7L30.2,4.8L30.8,5.9L30.9,6.9L30.6,7.9L30.0,8.7L29.0,9.4L27.7,10.0L26.2,10.4L24.7,10.7L23.1,10.9L21.7,11.1L20.4,11.2L19.5,11.5L18.8,11.9L18.4,12.5L18.3,13.3L18.4,14.3L18.7,15.5L19.1,16.9L19.6,18.4L19.9,19.9L20.1,21.4L20.1,22.8L19.9,24.0L19.4,25.0L18.6,25.6L17.6,25.9L16.4,25.9L15.1,25.5L13.7,25.0L12.3,24.2L11.0,23.4L9.8,22.6L8.7,21.9L7.7,21.4L6.9,21.2L6.2,21.3L5.6,21.8L5.0,22.6L4.5,23.6L3.9,24.9L3.3,26.3L2.6,27.7L1.8,29.1L0.9,30.2L0.0,31.0L-1.0,31.5L-2.0,31.6L-3.0,31.3L-3.9,30.6L-4.7,29.6L-5.4,28.3L-6.0,26.8L-6.5,25.3L-6.9,23.9L-7.3,22.6L-7.8,21.5L-8.2,20.8L-8.8,20.4L-9.5,20.2L-10.4,20.4L-11.5,20.9L-12.7,21.5L-14.1,22.1L-15.5,22.8L-17.0,23.3L-18.4,23.7L-19.7,23.8L-20.8,23.6L-21.7,23.1L-22.3,22.3L-22.6,21.2L-22.6,19.9L-22.4,18.5L-21.9,17.0L-21.4,15.5L-20.8,14.1L-20.2,12.8L-19.8,11.7L-19.7,10.8L-19.8,10.1L-20.2,9.5L-20.9,9.1L-21.9,8.7L-23.2,8.4L-24.7,8.0L-26.2,7.6L-27.7,7.1L-29.0,6.5L-30.2,5.8L-31.0,4.9L-31.4,4.0L-31.4,3.0L-31.1,2.0L-30.3,1.0L-29.3,0.0L-28.0,-0.9L-26.7,-1.7L-25.3,-2.4L-24.0,-3.0L-22.9,-3.6L-22.1,-4.2L-21.7,-4.8L-21.5,-5.5L-21.8,-6.3L-22.3,-7.2L-23.0,-8.3L-23.8,-9.4L-24.8,-10.7L-25.6,-12.1L-26.3,-13.4L-26.7,-14.7L-26.9,-15.9L-26.7,-16.9L-26.2,-17.8L-25.3,-18.4L-24.1,-18.7L-22.8,-18.8L-21.3,-18.7L-19.7,-18.5L-18.2,-18.2L-16.7,-17.8L-15.5,-17.6L-14.5,-17.5L-13.6,-17.6L-13.1,-18.0L-12.7,-18.6L-12.4,-19.6L-12.3,-20.8L-12.2,-22.2L-12.1,-23.8L-11.9,-25.3L-11.6,-26.9L-11.2,-28.2L-10.5,-29.3L-9.8,-30.0L-8.8,-30.4L-7.8,-30.4L-6.7,-30.0L-5.6,-29.3L-4.5,-28.3L-3.4,-27.1L-2.4,-25.9L-1.6,-24.7L-0.7,-23.6L-0.0,-22.8L0.7,-22.3L1.4,-22.1L2.1,-22.3L2.9,-22.8L3.7,-23.6L4.7,-24.6L5.8,-25.7L6.9,-26.8L8.1,-27.8L9.3,-28.6L10.5,-29.1L11.6,-29.3L12.6,-29.1L13.4,-28.5L14.0,-27.5L14.5,-26.3L14.7,-24.9L14.8,-23.3L14.8,-21.7L14.7,-20.2L14.6,-18.9L14.6,-17.7L14.8,-16.8L15.2,-16.2L15.8,-15.8L16.7,-15.7L17.8,-15.7L19.1,-15.8L20.6,-16.0L22.2,-16.1L23.8,-16.1L25.2,-16.0L26.5,-15.7L27.5,-15.1L28.2,-14.4L28.6,-13.4L28.5,-12.3L28.1,-11.1L27.4,-9.9L26.5,-8.6L25.5,-7.4L24.5,-6.3L23.5,-5.3L22.7,-4.3L22.2,-3.5L22.0,-2.8L22.2,-2.1L22.7,-1.4L23.5,-0.7L24.6,-0.0Z" fill="none" stroke="#ccb46c" stroke-width="0.9" opacity="0.28"/></g>
+  <circle cx="62" cy="62" r="49" fill="none" stroke="#ccb46c" stroke-width="1" opacity="0.5"/>
+  <g transform="translate(62,62) scale(0.68) translate(-50,-50)"><path transform="translate(1.55,92) scale(0.10244)" d="M326 0L326-21L418-36L418-140Q224-141 133-210.50Q42-280 42-420Q42-562 133.50-631Q225-700 418-700L418-784L326-798L326-820L620-820L620-798L528-784L528-700Q721-700 812.50-631Q904-562 904-420Q904-280 813-210.50Q722-141 528-140L528-36L620-21L620 0L326 0M418-163L418-677Q296-677 231-614.50Q166-552 166-447L166-393Q166-288 231-226Q296-164 418-163M528-163Q650-164 715-226Q780-288 780-393L780-447Q780-552 715-614.50Q650-677 528-677" fill="#f2f2ea"/></g>
+  </svg><div><small>Акция действует</small><b>до 31 декабря <span class="nb">2026 года</span></b></div></div>
+      <p class="fine">При заключении договора на пультовую охрану.</p>
+      <a class="btn btn-ink" href="#zayavka">Оставить заявку</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ЗАЯВКА ═════════ -->
+<section class="lead-sec on-night" id="zayavka" aria-labelledby="h-lead">
+  <div class="lead-bg" aria-hidden="true"><svg viewBox="0 0 100 118"><path d="M5,3 L95,3 L95,62 C95,89 74,106 50,115 C26,106 5,89 5,62 Z"/><path d="M12,10 L88,10 L88,61.5 C88,84 70,98.5 50,106.5 C30,98.5 12,84 12,61.5 Z" opacity=".6"/><path d="M19,17 L81,17 L81,61 C81,79 66,91 50,98 C34,91 19,79 19,61 Z" opacity=".35"/></svg></div>
+  <div class="wrap lead-in">
+    <div>
+      <h2 id="h-lead">Поставим ваш объект под охрану</h2>
+      <p class="lead">Ответим на вопросы, посчитаем стоимость и пришлём инженера на бесплатный осмотр.</p>
+      <a class="big1456" href="tel:1456"><b>1456</b><span>Единый номер. Бесплатно с любого оператора, круглосуточно</span></a><br>
+      <a class="wa" href="https://wa.me/77023537893"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Написать в WhatsApp</a>
+    </div>
+    <form class="form" id="lead-form" novalidate>
+      <div><label class="l" for="f-name">Имя</label><input class="fld" id="f-name" name="name" placeholder="Как к вам обращаться" autocomplete="given-name"></div>
+      <div><label class="l" for="f-phone">Телефон</label><input class="fld" id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" aria-describedby="lead-msg"></div>
+      <div><label class="l" for="f-obj">Тип объекта</label>
+        <select class="fld" id="f-obj" name="object"><option>Квартира</option><option>Частный дом</option><option>Офис</option><option>Магазин</option><option>Склад</option><option>Детский сад</option><option>Банк, МФО или ломбард</option><option>Другое</option></select></div>
+      <div><label class="l" for="f-city">Город</label>
+        <select class="fld" id="f-city" name="city"><option>Астана</option><option>Актау</option><option>Кокшетау</option><option>Костанай</option><option>Петропавловск</option><option>Талдыкорган</option><option>Уральск</option><option>Усть-Каменогорск</option><option>Шымкент</option></select></div>
+      <div class="full"><label class="l" for="f-com">Комментарий, если нужно</label><textarea class="fld" id="f-com" name="comment" placeholder="Что охранять и есть ли особые условия"></textarea></div>
+      <label class="consent full"><input type="checkbox" name="consent" checked><span>Согласен на обработку персональных данных и ознакомлен с <a href="/politika-konfidencialnosti">политикой конфиденциальности</a></span></label>
+      <div class="send full">
+        <button class="btn btn-gold" type="submit">Отправить заявку</button>
+        <p>Номер не передаём третьим лицам и не звоним с рекламой.</p>
+      </div>
+      <p class="msg full" id="lead-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ═════════ ПОДВАЛ ═════════ -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <svg viewBox="0 0 13855 800" class="slovo" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Фаворит Секьюрити">
+  <path transform="translate(0,800)" d="M326 0L326-21L418-36L418-140Q224-141 133-210.50Q42-280 42-420Q42-562 133.50-631Q225-700 418-700L418-784L326-798L326-820L620-820L620-798L528-784L528-700Q721-700 812.50-631Q904-562 904-420Q904-280 813-210.50Q722-141 528-140L528-36L620-21L620 0L326 0M418-163L418-677Q296-677 231-614.50Q166-552 166-447L166-393Q166-288 231-226Q296-164 418-163M528-163Q650-164 715-226Q780-288 780-393L780-447Q780-552 715-614.50Q650-677 528-677 M1187 0L973 0L973-21L1071-61L1360-820L1376-820L1649-36L1741-21L1741 0L1447 0L1447-21L1529-34L1444-271L1178-271L1097-61L1187-21L1187 0M1317-644L1186-292L1437-292 M1815 0L1815-21L1907-36L1907-764L1815-778L1815-800L2120-800Q2228-800 2292-780Q2356-760 2385-719.50Q2414-679 2414-613Q2414-469 2232-429L2232-424Q2343-409 2404.50-358Q2466-307 2466-216Q2466-106 2385.50-53Q2305 0 2168 0L1815 0M2017-432L2128-432Q2208-432 2251-477Q2294-522 2294-605L2294-611Q2294-775 2120-775L2017-775L2017-432M2017-24L2168-24Q2253-24 2300-73.50Q2347-123 2347-215L2347-226Q2347-317 2300.50-362Q2254-407 2168-407L2017-407 M3006 20Q2897 20 2811-33Q2725-86 2677-181.50Q2629-277 2629-400Q2629-523 2677-618.50Q2725-714 2811-767Q2897-820 3006-820Q3115-820 3201-767Q3287-714 3335-618.50Q3383-523 3383-400Q3383-277 3335-181.50Q3287-86 3201-33Q3115 20 3006 20M3006-3Q3078-3 3135.50-41Q3193-79 3226-151.50Q3259-224 3259-323L3259-477Q3259-576 3226-648.50Q3193-721 3135.50-759Q3078-797 3006-797Q2933-797 2876-759Q2819-721 2786-648.50Q2753-576 2753-477L2753-323Q2753-224 2786-151.50Q2819-79 2876-41Q2933-3 3006-3 M3532 0L3532-21L3624-36L3624-764L3532-778L3532-800L3846-800Q3994-800 4066-737Q4138-674 4138-555Q4138-436 4066-373Q3994-310 3846-310L3734-310L3734-36L3826-21L3826 0L3532 0M3734-334L3832-334Q4017-334 4017-535L4017-575Q4017-775 3832-775L3734-775 M4560 0L4266 0L4266-21L4358-36L4358-764L4266-778L4266-800L4560-800L4560-778L4468-764L4468-116L4858-736L4858-764L4765-778L4765-800L5061-800L5061-778L4968-764L4968-36L5061-21L5061 0L4765 0L4765-21L4858-36L4858-689L4468-69L4468-36L4560-21 M5648 0L5354 0L5354-21L5446-36L5446-775L5281-775L5205-577L5176-577L5176-800L5827-800L5827-577L5797-577L5722-775L5556-775L5556-36L5648-21  M6616 20Q6507 20 6425-33Q6343-86 6298.50-181Q6254-276 6254-400Q6254-524 6299.50-619.50Q6345-715 6428.50-767.50Q6512-820 6621-820Q6664-820 6708.50-805Q6753-790 6789-763L6856-820L6877-820L6877-572L6856-572L6794-727Q6759-759 6712.50-778Q6666-797 6621-797Q6551-797 6497.50-761Q6444-725 6414-656Q6384-587 6384-492L6384-309Q6384-214 6413-145Q6442-76 6494-39.50Q6546-3 6616-3Q6667-3 6718-25.50Q6769-48 6803-86L6861-247L6882-247L6882 10L6861 10L6789-41Q6753-12 6707 4Q6661 20 6616 20 M7664 0L7040 0L7040-21L7132-36L7132-764L7040-778L7040-800L7642-800L7642-571L7615-571L7538-775L7242-775L7242-415L7372-415L7431-560L7457-560L7457-244L7431-244L7371-391L7242-391L7242-24L7556-24L7638-244L7664-244 M8397 10Q8341 10 8313-17Q8285-44 8275-109L8251-278Q8241-349 8208-381Q8175-413 8102-413L8018-413L8018-36L8110-21L8110 0L7816 0L7816-21L7908-36L7908-764L7816-778L7816-800L8110-800L8110-778L8018-764L8018-437L8123-437Q8171-438 8205-474.50Q8239-511 8254-572L8285-698Q8299-754 8327.50-782Q8356-810 8396-810Q8429-810 8453.50-791Q8478-772 8478-741Q8478-712 8461.50-694Q8445-676 8418-676L8398-676Q8382-719 8348-719Q8315-719 8307-685L8276-559Q8264-512 8241-479.50Q8218-447 8188-433Q8271-423 8315-385Q8359-347 8369-282L8392-131Q8400-80 8409-60Q8418-40 8435-36Q8438-35 8444-35Q8474-35 8507-69L8524-51Q8470 10 8397 10 M8609 0L8609-22L8701-36L8701-764L8609-779L8609-800L8903-800L8903-779L8811-764L8811-450L8953-450Q9100-450 9172.50-394.50Q9245-339 9245-225Q9245-111 9172.50-55.50Q9100 0 8953 0L8609 0M8811-25L8939-25Q9032-25 9078-69Q9124-113 9124-205L9124-245Q9124-337 9078-381.50Q9032-426 8939-426L8811-426 M10094 20Q9986 20 9901-33.50Q9816-87 9768.50-182.50Q9721-278 9721-400L9721-401L9576-401L9576-36L9668-21L9668 0L9374 0L9374-21L9466-36L9466-764L9374-778L9374-800L9668-800L9668-778L9576-764L9576-426L9721-426Q9726-542 9775-631.50Q9824-721 9907-770.50Q9990-820 10094-820Q10202-820 10287-766.50Q10372-713 10419.50-617.50Q10467-522 10467-400Q10467-279 10419.50-183.50Q10372-88 10287.50-34Q10203 20 10094 20M10094-3Q10167-3 10223.50-42Q10280-81 10311.50-153.50Q10343-226 10343-323L10343-477Q10343-573 10311-645.50Q10279-718 10222.50-757.50Q10166-797 10094-797Q10022-797 9965.50-757.50Q9909-718 9877-645.50Q9845-573 9845-477L9845-323Q9845-226 9876.50-153.50Q9908-81 9964.50-42Q10021-3 10094-3 M10616 0L10616-21L10708-36L10708-764L10616-778L10616-800L10930-800Q11078-800 11150-737Q11222-674 11222-555Q11222-436 11150-373Q11078-310 10930-310L10818-310L10818-36L10910-21L10910 0L10616 0M10818-334L10916-334Q11101-334 11101-535L11101-575Q11101-775 10916-775L10818-775 M11644 0L11350 0L11350-21L11442-36L11442-764L11350-778L11350-800L11644-800L11644-778L11552-764L11552-116L11942-736L11942-764L11849-778L11849-800L12145-800L12145-778L12052-764L12052-36L12145-21L12145 0L11849 0L11849-21L11942-36L11942-689L11552-69L11552-36L11644-21 M12732 0L12438 0L12438-21L12530-36L12530-775L12365-775L12289-577L12260-577L12260-800L12911-800L12911-577L12881-577L12806-775L12640-775L12640-36L12732-21 M13319 0L13025 0L13025-21L13117-36L13117-764L13025-778L13025-800L13319-800L13319-778L13227-764L13227-116L13617-736L13617-764L13524-778L13524-800L13820-800L13820-778L13727-764L13727-36L13820-21L13820 0L13524 0L13524-21L13617-36L13617-689L13227-69L13227-36L13319-21" fill="currentColor"/></svg>
+      <p>Охранный холдинг в Казахстане</p>
+    </div>
+    <div class="cols">
+      <div><h3>Что охраняем</h3><ul>
+        <li><a href="/ohrana/kvartiry">Квартира</a></li><li><a href="/ohrana/chastnogo-doma">Частный дом</a></li><li><a href="/ohrana/ofisa">Офис</a></li><li><a href="/ohrana/magazina">Магазин</a></li><li><a href="/ohrana/sklada">Склад</a></li><li><a href="/ohrana/detskogo-sada">Детский сад</a></li><li><a href="/ohrana/bankov-i-lombardov">Банк, МФО, ломбард</a></li></ul></div>
+      <div><h3>Услуги</h3><ul>
+        <li><a href="/uslugi">Пультовая охрана</a></li><li><a href="/uslugi">Физическая охрана</a></li><li><a href="/uslugi">Охранная сигнализация</a></li><li><a href="/uslugi">Пожарная сигнализация</a></li><li><a href="/uslugi">Сопровождение грузов</a></li><li><a href="/uslugi">Мобильное приложение</a></li></ul></div>
+      <div><h3>Компания</h3><ul>
+        <li><a href="/o-kompanii">О холдинге</a></li><li><a href="/otzyvy">Отзывы и клиенты</a></li><li><a href="/ceny">Стоимость</a></li><li><a href="/akcii">Акции</a></li><li><a href="/kontakty">Контакты</a></li><li><a href="kabinet.html">Личный кабинет</a></li></ul></div>
+      <div><h3>Дежурная часть</h3><ul class="duty">
+        <li class="t1456"><a href="tel:1456"><b>1456</b></a><span>бесплатно с любого оператора</span></li>
+        <li><a href="tel:+77023537893"><b>+7 702 353 78 93</b></a><span>Астана, круглосуточно</span></li>
+        <li><a href="tel:+77023530392"><b>+7 702 353 03 92</b></a><span>филиалы, круглосуточно</span></li>
+        <li><span>г. Астана, ул. Асан кайгы, 41 (ул. Иманова, 26, НП 17)</span></li></ul></div>
+    </div>
+    <div class="bot">
+      <p>© 2026 Охранный холдинг «Фаворит Секьюрити»</p>
+      <nav aria-label="Правовая информация"><a href="/politika-konfidencialnosti">Политика конфиденциальности</a><a href="/oferta">Публичная оферта</a></nav>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn btn-ghost" href="tel:1456" aria-label="Позвонить 1456"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>1456</a>
+  <a class="btn btn-gold" href="#kalkulyator">Рассчитать стоимость</a>
+</div>
+
+<script>
+(function(){
+  var shot=/shot/.test(location.search);if(shot){document.documentElement.classList.add('shot');addEventListener('load',function(){setTimeout(function(){document.documentElement.setAttribute('data-h',document.documentElement.scrollHeight);document.documentElement.setAttribute('data-w',innerWidth+'x'+document.documentElement.scrollWidth)},300)})}
+  var reduce=shot||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(id){return document.getElementById(id)};
+
+  /* часы Астаны (UTC+5) */
+  function clock(){var d=new Date(Date.now()+5*3600e3);$('clock').textContent=String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')}
+  clock();setInterval(clock,15000);
+
+  /* шапка и нижняя панель на телефоне */
+  var hdr=$('hdr'),mbar=$('mbar');
+  function onScroll(){var y=scrollY;hdr.classList.toggle('solid',y>40);mbar.classList.toggle('show',y>innerHeight*.7)}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var burger=$('burger'),nav=$('nav');
+  burger.addEventListener('click',function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню')});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+
+  /* ── калькулятор: сетка из calculator_pricing (миграции 004, 009, 010), логика как в lib/content/calculator.ts ── */
+  var PRICING={
+    residential:{small:{panic_only:7000,alarm_only:7000,alarm_plus_one:10000,alarm_plus_all:10000},
+                 large:{panic_only:7000,alarm_only:10000,alarm_plus_one:13000,alarm_plus_all:14000}},
+    commercial:{small:{panic_only:10000,alarm_only:10000,alarm_plus_one:12000,alarm_plus_all:12000},
+                medium:{panic_only:10000,alarm_only:12000,alarm_plus_one:15000,alarm_plus_all:15000},
+                large:{panic_only:10000,alarm_only:15000,alarm_plus_one:15000,alarm_plus_all:17000}}};
+  var OBJECTS=[{id:'kvartiry',t:'Квартира',g:'residential'},{id:'chastnogo-doma',t:'Частный дом',g:'residential'},
+    {id:'ofisa',t:'Офис',g:'commercial'},{id:'magazina',t:'Магазин',g:'commercial'},{id:'sklada',t:'Склад',g:'commercial'},
+    {id:'detskogo-sada',t:'Детский сад',g:'commercial'},{id:'bankov-i-lombardov',t:'Банк, МФО, ломбард',g:'commercial'}];
+  var AREAS=[{id:'to-50',t:'до 50 м²',residential:'small',commercial:'small'},{id:'50-80',t:'50–80 м²',residential:'small',commercial:'small'},
+    {id:'80-100',t:'80–100 м²',residential:'small',commercial:'medium'},{id:'100-150',t:'100–150 м²',residential:'large',commercial:'large'},
+    {id:'from-150',t:'более 150 м²',residential:'large',commercial:'large'}];
+  var SERVICES=[{id:'alarm',t:'Охранная сигнализация'},{id:'fire',t:'Пожарная сигнализация'},{id:'panic',t:'Тревожная кнопка'},{id:'cou',t:'Подключение к ЦОУ',extra:true}];
+  var CITIES=['Астана','Актау','Кокшетау','Костанай','Петропавловск','Талдыкорган','Уральск','Усть-Каменогорск','Шымкент'];
+  var st={obj:'kvartiry',area:'50-80',svc:{alarm:true},city:'Астана'};
+  function find(a,id){for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i]}
+  function combo(){var ex=(st.svc.fire?1:0)+(st.svc.panic?1:0);if(!st.svc.alarm)return st.svc.panic?'panic_only':null;return ex===0?'alarm_only':ex===1?'alarm_plus_one':'alarm_plus_all'}
+  function price(){var c=combo();if(!c)return null;var o=find(OBJECTS,st.obj),a=find(AREAS,st.area);var r=PRICING[o.g][a[o.g]];return r&&r[c]||null}
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+  function chips(host,items,isOn,onClick,multi){host.innerHTML='';items.forEach(function(it){var b=document.createElement('button');b.type='button';b.className='chip'+(multi?' multi':'')+(it.extra?' ext':'');b.textContent=it.t||it;b.setAttribute('aria-pressed',isOn(it)?'true':'false');b.addEventListener('click',function(){onClick(it);render(true);b=null});host.appendChild(b)})}
+  var last=null;
+  function render(focusKeep){
+    var active=document.activeElement,label=active&&active.classList.contains('chip')?active.textContent:null,group=active&&active.parentNode&&active.parentNode.id;
+    chips($('c-obj'),OBJECTS,function(o){return st.obj===o.id},function(o){st.obj=o.id});
+    chips($('c-area'),AREAS,function(a){return st.area===a.id},function(a){st.area=a.id});
+    chips($('c-svc'),SERVICES,function(s){return !!st.svc[s.id]},function(s){st.svc[s.id]=!st.svc[s.id]},true);
+    chips($('c-city'),CITIES,function(c){return st.city===c},function(c){st.city=c});
+    if(focusKeep&&label&&group){var bs=$(group).children;for(var i=0;i<bs.length;i++)if(bs[i].textContent===label)bs[i].focus()}
+    var p=price(),el=$('price');
+    if(p){el.className='price';el.innerHTML='<span class="from">от</span><span class="n tnum'+(last!==null&&last!==p?' tick':'')+'">'+fmt(p)+'</span><span class="u">₸ в месяц</span>'}
+    else{el.className='price none';el.textContent=(st.svc.alarm||st.svc.fire||st.svc.panic)?'Для такого набора цену назовёт инженер после бесплатного осмотра.':'Выберите хотя бы одну услугу'}
+    last=p;
+    var o=find(OBJECTS,st.obj),a=find(AREAS,st.area);
+    var sv=SERVICES.filter(function(s){return st.svc[s.id]&&!s.extra}).map(function(s){return s.t.toLowerCase()});
+    $('sumline').textContent=o.t+', '+a.t+(sv.length?', '+sv.join(' и '):'')+', '+st.city+'. Точную сумму инженер назовёт после бесплатного осмотра.';
+    $('extra').hidden=!st.svc.cou;
+  }
+  render(false);
+  document.querySelectorAll('.obj[data-obj]').forEach(function(b){b.addEventListener('click',function(){st.obj=b.dataset.obj;render(false);$('kalkulyator').scrollIntoView({behavior:reduce?'auto':'smooth'})})});
+
+  /* формы макета никуда не отправляют данные */
+  function mock(formId,msgId,phoneId){$(formId).addEventListener('submit',function(e){e.preventDefault();var ph=$(phoneId),ok=ph.value.replace(/\D/g,'').length>=10,m=$(msgId);ph.setAttribute('aria-invalid',ok?'false':'true');m.className='msg '+(ok?'ok':'err')+(m.classList.contains('full')?' full':'');m.textContent=ok?'Заявка принята. Специалист перезвонит вам. (Макет: данные никуда не отправлены.)':'Укажите номер телефона полностью — или позвоните 1456, это бесплатно.';if(!ok)ph.focus()})}
+  mock('calc-form','calc-msg','calc-phone');mock('lead-form','lead-msg','f-phone');
+
+  /* счётчики, проявление кадров, шаги, маршрут ГБР */
+  function count(el){var to=+el.dataset.count;if(reduce){el.textContent=to;return}var t0=null,d=1600;function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/d);k=1-Math.pow(1-k,3);el.textContent=Math.round(to*k);if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  document.querySelectorAll('[data-count]').forEach(function(el){if(shot)return;setTimeout(function(){count(el)},700)});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;io.unobserve(t);
+      if(t.classList.contains('reveal'))t.classList.add('in');
+      if(t.id==='route'){t.classList.add('go');if(shot)return;var tm=$('timer'),n=0;if(!reduce){var iv=setInterval(function(){n++;tm.textContent=n;if(n>=12)clearInterval(iv)},260);tm.textContent='0'}}
+    })},{threshold:.25});
+    document.querySelectorAll('.reveal,#route').forEach(function(el){io.observe(el)});
+  }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
+  var steps=$('steps'),items=steps.querySelectorAll('li'),fill=steps.querySelector('.fill');
+  function stepScroll(){var r=steps.getBoundingClientRect(),mid=innerHeight*.62;var p=Math.max(0,Math.min(1,(mid-r.top)/r.height));fill.style.setProperty('--p',p.toFixed(3));items.forEach(function(li){li.classList.toggle('on',li.getBoundingClientRect().top<mid)})}
+  addEventListener('scroll',stepScroll,{passive:true});stepScroll();
+
+  /* подсветка точки на карте при наведении на город */
+  document.querySelectorAll('.city-list li').forEach(function(li){var pt=document.querySelector('.map [data-pt="'+li.dataset.city+'"]');if(!pt)return;
+    li.addEventListener('mouseenter',function(){pt.classList.add('hl')});li.addEventListener('mouseleave',function(){pt.classList.remove('hl')})});
+})();
+</script>
+</body>
+</html>
